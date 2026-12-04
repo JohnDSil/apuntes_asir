@@ -114,6 +114,7 @@ nav:
       - '1. Scripting en Bash y CLI': 2-curso/aso/01-scripting-bash.md
       - '2. Scripting Gráfico con Zenity': 2-curso/aso/02-zenity-gui-scripting.md
       - '3. Programación de Tareas (cron/systemd)': 2-curso/aso/03-programacion-tareas-cron-systemd.md
+      - '4. Directorio, Samba, NFS y Cuotas': 2-curso/aso/04-directorio-ldap-samba-nfs.md
   - '🗄️ Bases de Datos (ASGBD)':
       - 'Visión General': 2-curso/asgbd/index.md
       - '1. Docker y Contenedores': 2-curso/asgbd/01-docker-sgbd.md

@@ -83,8 +83,8 @@ En segundo curso se abordan las materias de especialización técnica: administr
 <tr markdown="1">
 <td><strong>Administración de Sistemas Operativos</strong></td>
 <td><span class="tag tag-blue">ASO</span></td>
-<td>Automatización en Linux con Bash scripting, creación de interfaces gráficas con Zenity y programación de tareas con Cron, Anacron y Systemd Timers.</td>
-<td><span class="tag tag-green">3 Unidades</span></td>
+<td>Automatización en Linux con Bash scripting, interfaces gráficas con Zenity, programación de tareas (Cron/Systemd) y servicios de directorio (OpenLDAP, Samba, NFS y cuotas).</td>
+<td><span class="tag tag-green">4 Unidades</span></td>
 <td markdown="span">[Ver temario :octicons-arrow-right-16:](2-curso/aso/index.md){ .module-link }</td>
 </tr>
 <tr markdown="1">

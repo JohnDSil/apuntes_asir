@@ -5,12 +5,13 @@
 
 ## 🗺️ Mapa de Contenidos
 
-El temario se organiza en 3 unidades didácticas progresivas:
+El temario se organiza en 4 unidades didácticas progresivas:
 
 ```mermaid
 flowchart LR
     U1["UT1: Scripting en Bash<br/>(Variables, Control, Funciones)"] --> U2["UT2: Interfaces con Zenity<br/>(Diálogos GTK, Formularios)"]
     U2 --> U3["UT3: Programación de Tareas<br/>(at, cron, anacron, systemd timers)"]
+    U3 --> U4["UT4: Directorio y Red<br/>(OpenLDAP, Samba, NFS, Cuotas)"]
 ```
 
 ---
@@ -48,6 +49,13 @@ flowchart LR
 <td>Planificación de ejecuciones únicas con <code>at</code>/<code>atd</code>, tareas periódicas con el demonio <code>cron</code> y tablas <code>crontab</code>, sincronización de equipos discontinuos con <code>anacron</code>, y servicios y temporizadores modernos mediante <strong>Systemd User Timers</strong>.</td>
 <td><span class="tag tag-green">Automatización</span></td>
 <td markdown="span">[Abrir tema :octicons-arrow-right-16:](03-programacion-tareas-cron-systemd.md){ .module-link }</td>
+</tr>
+<tr markdown="1">
+<td><strong>UT4</strong></td>
+<td><strong>Directorio, Compartición en Red y Cuotas</strong></td>
+<td>Administración de identidades con <strong>OpenLDAP</strong> (DIT/LDIF), carpetas compartidas multiplataforma con <strong>Samba (SMB)</strong>, exportaciones <strong>NFS</strong> y control de espacio con <strong>cuotas de disco</strong>.</td>
+<td><span class="tag tag-blue">Servicios en Red</span></td>
+<td markdown="span">[Abrir tema :octicons-arrow-right-16:](04-directorio-ldap-samba-nfs.md){ .module-link }</td>
 </tr>
 </tbody>
 </table>

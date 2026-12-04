@@ -209,6 +209,41 @@ sudo sshd -t && sudo systemctl reload ssh
 
 ---
 
+## 5. Correo Electrónico (SMTP, IMAP/POP3 y Seguridad DNS)
+
+El correo electrónico separa el envío (**MUA $\rightarrow$ MTA $\rightarrow$ MTA**, con **Postfix**) de la recepción (**MDA**, con **Dovecot**):
+
+| Protocolo | Función | Puerto sin cifrar | Puerto cifrado (TLS/STARTTLS) |
+| :--- | :--- | :---: | :---: |
+| **SMTP** | Envío y transferencia entre servidores (MTA) | `25` (entre servidores) | `465` (SMTPS) / `587` (Submission) |
+| **IMAP** | Lectura sincronizada en servidor (mantiene carpetas) | `143` | `993` (IMAPS) |
+| **POP3** | Descarga local de mensajes (borra del servidor por defecto) | `110` | `995` (POP3S) |
+
+### Registros DNS esenciales contra suplantación (*Anti-Spam*)
+
+- **`MX`:** indica qué servidor recibe el correo del dominio.
+- **`SPF` (TXT):** lista las IPs o servidores autorizados a enviar correo en nombre del dominio.
+- **`DKIM` (TXT):** firma criptográfica del mensaje con clave privada para verificar integridad y origen.
+- **`DMARC` (TXT):** política que indica qué hacer si fallan SPF o DKIM (`none`, `quarantine`, `reject`) y dónde enviar informes.
+
+---
+
+## 6. Servidores Proxy (Directo vs. Proxy Inverso)
+
+- **Proxy directo (ej. Squid, puerto `3128/TCP`):** se coloca delante de los **clientes** de la LAN para filtrar navegación web, aplicar ACLs por horario/dominio y cachear contenido estático.
+- **Proxy inverso (ej. Nginx / Nginx Proxy Manager):** se coloca delante de los **servidores** (DMZ) para terminar el cifrado TLS/HTTPS, ocultar las IPs internas y repartir tráfico (*load balancing*) hacia aplicaciones backend.
+
+```nginx
+# Ejemplo básico de proxy inverso en Nginx hacia aplicación interna en puerto 8080
+location / {
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+}
+```
+
+---
+
 ## 📝 Chuleta Rápida de Examen
 
 | Servicio | Puerto(s) | Comando de validación |
@@ -217,6 +252,21 @@ sudo sshd -t && sudo systemctl reload ssh
 | **DHCP** | `67/UDP` (srv) y `68/UDP` (cli) | `dhcpd -t` / `kea-dhcp4 -t` |
 | **HTTP / HTTPS** | `80/TCP` y `443/TCP` | `apache2ctl configtest` / `nginx -t` |
 | **SSH / SFTP** | `22/TCP` | `sshd -t` |
+| **SMTP / IMAPS** | `25, 587` / `993` | `postfix check` / `doveconf -n` |
+| **Proxy (Squid)** | `3128/TCP` | `squid -k parse` |
+
+---
+
+## ❓ Test de Autoevaluación
+
+??? question "¿Qué diferencia hay entre el puerto `25` y el puerto `587` en SMTP?"
+    **Respuesta**: El puerto **`25/TCP`** se usa para el intercambio de correo entre servidores (MTA a MTA), mientras que el puerto **`587/TCP`** (*Submission*) se utiliza para que los clientes de correo autenticados envíen mensajes hacia su servidor saliente.
+
+??? question "¿Qué registro DNS permite al servidor receptor comprobar que un correo no ha sido manipulado mediante firma criptográfica?"
+    **Respuesta**: El registro **`DKIM`** (complementado con **`SPF`** para autorizar la IP emisora y **`DMARC`** para definir la política ante fallos).
+
+??? question "¿Qué diferencia hay entre un proxy directo (Squid) y un proxy inverso (Nginx)?"
+    **Respuesta**: El **proxy directo** protege y controla a los **clientes internos** que salen a Internet; el **proxy inverso** protege y distribuye tráfico hacia los **servidores internos** publicados hacia el exterior.
 
 ---
 
