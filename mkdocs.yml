@@ -10,6 +10,7 @@ edit_uri: ""
 theme:
   name: material
   language: es
+  favicon: assets/favicon.svg
   font:
     text: Inter
     code: JetBrains Mono
@@ -136,4 +137,5 @@ nav:
       - 'Servicios de Red (SRI)': 2-curso/sri.md
       - 'Inglés Profesional': 2-curso/ingles.md
       - '⚡ Chuleta Maestra': chuleta-maestra.md
+      - '🧪 Supuestos de Examen': supuestos-examen.md
       - '🏷️ Etiquetas': tags.md

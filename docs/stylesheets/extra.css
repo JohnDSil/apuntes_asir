@@ -231,6 +231,34 @@
   }
 }
 
+/* Impresión limpia y exportación a PDF desde navegador */
+@media print {
+  .md-header,
+  .md-tabs,
+  .md-sidebar,
+  .md-footer,
+  .md-top,
+  .md-content__button {
+    display: none !important;
+  }
+
+  .md-main__inner {
+    margin: 0 !important;
+  }
+
+  .md-content {
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  pre,
+  table,
+  .admonition,
+  details {
+    break-inside: avoid;
+  }
+}
+
 /* Enlaces limpios con flecha */
 .module-link {
   font-weight: 700;
