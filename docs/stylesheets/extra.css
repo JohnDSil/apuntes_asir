@@ -35,28 +35,50 @@
   --md-primary-fg-color:        #3b82f6;
 }
 
-/* Banner superior limpio (Hero) */
+/* Banner superior moderno (Hero) */
 .hero-box {
-  background: var(--md-default-bg-color--light);
-  border: 1px solid var(--md-default-fg-color--lighter);
-  border-radius: 12px;
-  padding: 1.8rem 2rem;
-  margin-bottom: 2rem;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(14, 165, 233, 0.05) 100%);
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  border-radius: 14px;
+  padding: 2rem 2.2rem;
+  margin-bottom: 1.5rem;
+}
+
+[data-md-color-scheme="slate"] .hero-box {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.16) 0%, rgba(15, 23, 42, 0.85) 100%);
+  border-color: rgba(59, 130, 246, 0.35);
 }
 
 .hero-box h1 {
-  font-size: 1.8rem !important;
+  font-size: 2rem !important;
   font-weight: 800 !important;
-  margin: 0 0 0.5rem !important;
-  letter-spacing: -0.02em;
+  margin: 0 0 0.55rem !important;
+  letter-spacing: -0.025em;
 }
 
 .hero-box p {
   color: var(--md-default-fg-color--light);
   font-size: 1rem;
-  line-height: 1.5;
+  line-height: 1.55;
   margin: 0;
-  max-width: 750px;
+  max-width: 780px;
+}
+
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+}
+
+.hero-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  background: var(--md-default-bg-color);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: var(--md-default-fg-color);
 }
 
 /* Tablas de Temario Estructurado */
@@ -262,28 +284,28 @@
 /* Dashboard de estudiante (Portada) */
 .dashboard-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 0.9rem;
-  margin: 1.25rem 0 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.95rem;
+  margin: 1rem 0 1.6rem;
 }
 
 .dash-card {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  padding: 1rem 1.15rem;
-  border-radius: 10px;
-  border: 1px solid var(--md-default-fg-color--lighter);
+  gap: 0.4rem;
+  padding: 1.05rem 1.2rem;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
   background: var(--md-default-bg-color--light);
   text-decoration: none !important;
   color: inherit !important;
-  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .dash-card:hover {
   transform: translateY(-2px);
   border-color: var(--md-primary-fg-color);
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.12);
 }
 
 .dash-card-title {
@@ -295,7 +317,88 @@
 .dash-card-desc {
   font-size: 0.84rem;
   color: var(--md-default-fg-color--light);
-  line-height: 1.4;
+  line-height: 1.45;
+}
+
+/* Grid de Tarjetas de Asignatura */
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.course-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.2rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: var(--md-default-bg-color);
+  text-decoration: none !important;
+  color: inherit !important;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+[data-md-color-scheme="slate"] .course-card {
+  background: var(--md-default-bg-color--light);
+}
+
+.course-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--md-primary-fg-color);
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.14);
+}
+
+.course-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.65rem;
+}
+
+.course-card-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--md-default-fg-color--light);
+}
+
+.course-card-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-bottom: 0.4rem;
+  color: var(--md-default-fg-color);
+}
+
+.course-card-desc {
+  font-size: 0.85rem;
+  color: var(--md-default-fg-color--light);
+  line-height: 1.45;
+  margin-bottom: 0.9rem;
+  flex: 1;
+}
+
+.course-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.course-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb, #10b981);
+  transition: width 0.3s ease;
+}
+
+.course-card-cta {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--md-primary-fg-color);
 }
 
 /* Barra de progreso de estudio */

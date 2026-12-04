@@ -230,7 +230,30 @@
       }
     }
 
-    // 3. Mark completed unit links in syllabus tables
+    // 3. Update Course Cards on Home Dashboard
+    document.querySelectorAll(".course-card[data-module-id]").forEach((card) => {
+      const id = card.getAttribute("data-module-id");
+      const mod = MODULES.find((m) => m.id === id);
+      if (!mod) return;
+      const done = mod.units.filter((u) => progress[u]).length;
+      const total = mod.units.length;
+      const pct = Math.round((done / total) * 100);
+      const countEl = card.querySelector(".course-card-count");
+      const fillEl = card.querySelector(".course-progress-fill");
+      if (countEl) countEl.textContent = `${done} / ${total} unidades (${pct}%)`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+    });
+
+    document.querySelectorAll(".course-card[data-unit-path]").forEach((card) => {
+      const unitPath = card.getAttribute("data-unit-path");
+      const isDone = Boolean(progress[unitPath]);
+      const countEl = card.querySelector(".course-card-count");
+      const fillEl = card.querySelector(".course-progress-fill");
+      if (countEl) countEl.textContent = isDone ? "Completado ✅" : "Pendiente";
+      if (fillEl) fillEl.style.width = isDone ? "100%" : "0%";
+    });
+
+    // 4. Mark completed unit links in syllabus tables
     document.querySelectorAll("a.module-link").forEach((a) => {
       const href = a.getAttribute("href") || "";
       const clean = href.replace(/^\.\//, "");
