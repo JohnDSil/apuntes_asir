@@ -18,46 +18,46 @@ flowchart LR
 
 ## 📚 Unidades Didácticas de IAW
 
-<table class="syllabus-table">
-  <thead>
-    <tr>
-      <th>Unidad</th>
-      <th>Título del Tema</th>
-      <th>Conceptos y Prácticas Principales</th>
-      <th>Tipo de Contenido</th>
-      <th>Enlace</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>UT1</strong></td>
-      <td><strong>Fundamentos Web y Arquitectura Cliente-Servidor</strong></td>
-      <td>Cómo funciona la Web, ciclo de petición-respuesta, resolución DNS, estructura de una URL, separación estructura/estilo (HTML5/CSS3) y diferencias entre páginas estáticas y dinámicas.</td>
-      <td><span class="tag tag-blue">Teoría Base</span></td>
-      <td markdown="span">[Abrir tema :octicons-arrow-right-16:](01-fundamentos-web-arquitectura-cliente-servidor.md){ .module-link }</td>
-    </tr>
-    <tr>
-      <td><strong>UT2</strong></td>
-      <td><strong>Protocolo HTTP y Formularios Web</strong></td>
-      <td>Estructura interna del mensaje HTTP (línea de petición, cabeceras, códigos de estado 2xx/3xx/4xx/5xx), formularios HTML5, atributos <code>action</code>, <code>method</code> y comparativa exhaustiva entre <code>GET</code> y <code>POST</code>.</td>
-      <td><span class="tag tag-purple">Protocolo + Práctica</span></td>
-      <td markdown="span">[Abrir tema :octicons-arrow-right-16:](02-protocolo-http-formularios.md){ .module-link }</td>
-    </tr>
-    <tr>
-      <td><strong>UT3</strong></td>
-      <td><strong>Programación Backend con PHP</strong></td>
-      <td>Fundamentos del lenguaje PHP, arrays indexados y asociativos, variables superglobales (<code>$_GET</code>, <code>$_POST</code>, <code>$_SERVER</code>), control de sesiones y sanitización de datos contra vulnerabilidades XSS (<code>htmlspecialchars</code>).</td>
-      <td><span class="tag tag-green">Backend PHP</span></td>
-      <td markdown="span">[Abrir tema :octicons-arrow-right-16:](03-programacion-servidor-php.md){ .module-link }</td>
-    </tr>
-    <tr>
-      <td><strong>UT4</strong></td>
-      <td><strong>Despliegue Web y Contenedores Docker</strong></td>
-      <td>Arquitecturas LAMP y LEMP, Apache con <code>mod_php</code> frente a <code>php-fpm</code>, orquestación automatizada de servicios multicontenedor con Docker Compose (WordPress + MariaDB) y volúmenes persistentes.</td>
-      <td><span class="tag tag-green">Docker + Despliegue</span></td>
-      <td markdown="span">[Abrir tema :octicons-arrow-right-16:](04-despliegue-servidores-web-docker.md){ .module-link }</td>
-    </tr>
-  </tbody>
+<table class="syllabus-table" markdown="1">
+<thead>
+<tr>
+<th>Unidad</th>
+<th>Título del Tema</th>
+<th>Conceptos y Prácticas Principales</th>
+<th>Tipo de Contenido</th>
+<th>Enlace</th>
+</tr>
+</thead>
+<tbody markdown="1">
+<tr markdown="1">
+<td><strong>UT1</strong></td>
+<td><strong>Fundamentos Web y Arquitectura Cliente-Servidor</strong></td>
+<td>Cómo funciona la Web, ciclo de petición-respuesta, resolución DNS, estructura de una URL, separación estructura/estilo (HTML5/CSS3) y diferencias entre páginas estáticas y dinámicas.</td>
+<td><span class="tag tag-blue">Teoría Base</span></td>
+<td markdown="span">[Abrir tema :octicons-arrow-right-16:](01-fundamentos-web-arquitectura-cliente-servidor.md){ .module-link }</td>
+</tr>
+<tr markdown="1">
+<td><strong>UT2</strong></td>
+<td><strong>Protocolo HTTP y Formularios Web</strong></td>
+<td>Estructura interna del mensaje HTTP (línea de petición, cabeceras, códigos de estado 2xx/3xx/4xx/5xx), formularios HTML5, atributos <code>action</code>, <code>method</code> y comparativa exhaustiva entre <code>GET</code> y <code>POST</code>.</td>
+<td><span class="tag tag-purple">Protocolo + Práctica</span></td>
+<td markdown="span">[Abrir tema :octicons-arrow-right-16:](02-protocolo-http-formularios.md){ .module-link }</td>
+</tr>
+<tr markdown="1">
+<td><strong>UT3</strong></td>
+<td><strong>Programación Backend con PHP</strong></td>
+<td>Fundamentos del lenguaje PHP, arrays indexados y asociativos, variables superglobales (<code>$_GET</code>, <code>$_POST</code>, <code>$_SERVER</code>), control de sesiones y sanitización de datos contra vulnerabilidades XSS (<code>htmlspecialchars</code>).</td>
+<td><span class="tag tag-green">Backend PHP</span></td>
+<td markdown="span">[Abrir tema :octicons-arrow-right-16:](03-programacion-servidor-php.md){ .module-link }</td>
+</tr>
+<tr markdown="1">
+<td><strong>UT4</strong></td>
+<td><strong>Despliegue Web y Contenedores Docker</strong></td>
+<td>Arquitecturas LAMP y LEMP, Apache con <code>mod_php</code> frente a <code>php-fpm</code>, orquestación automatizada de servicios multicontenedor con Docker Compose (WordPress + MariaDB) y volúmenes persistentes.</td>
+<td><span class="tag tag-green">Docker + Despliegue</span></td>
+<td markdown="span">[Abrir tema :octicons-arrow-right-16:](04-despliegue-servidores-web-docker.md){ .module-link }</td>
+</tr>
+</tbody>
 </table>
 
 ---

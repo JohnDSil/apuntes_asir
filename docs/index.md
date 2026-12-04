@@ -7,53 +7,53 @@
 
 Materias fundamentales de primer curso que sientan la base del ciclo:
 
-<table class="syllabus-table">
-  <thead>
-    <tr>
-      <th>Módulo</th>
-      <th>Código</th>
-      <th>Contenidos y Competencias Principales</th>
-      <th>Área Técnica</th>
-      <th>Acceso</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Implantación de Sistemas Operativos</strong></td>
-      <td><span class="tag tag-purple">ISO</span></td>
-      <td>Instalación de distribuciones Linux (Debian/Ubuntu) y Windows Server, sistemas de archivos, particionado LVM/GPT, gestión de usuarios, permisos y procesos.</td>
-      <td><span class="tag tag-blue">Sistemas</span></td>
-      <td markdown="span">[Ver apuntes :octicons-arrow-right-16:](1-curso/iso.md){ .module-link }</td>
-    </tr>
-    <tr>
-      <td><strong>Planificación y Administración de Redes</strong></td>
-      <td><span class="tag tag-purple">PAR</span></td>
-      <td>Subnetting VLSM IPv4 e IPv6, modelo OSI y TCP/IP, cableado estructurado, conmutación en switches, configuración de VLANs y enrutamiento estático/dinámico.</td>
-      <td><span class="tag tag-green">Redes</span></td>
-      <td markdown="span">[Ver apuntes :octicons-arrow-right-16:](1-curso/redes.md){ .module-link }</td>
-    </tr>
-    <tr>
-      <td><strong>Gestión de Bases de Datos</strong></td>
-      <td><span class="tag tag-purple">GBD</span></td>
-      <td>Modelado conceptual Entidad-Relación, reglas de normalización (1FN a 3FN), álgebra relacional, DDL y DML en lenguaje SQL relacional (MySQL/MariaDB).</td>
-      <td><span class="tag tag-purple">Bases de Datos</span></td>
-      <td markdown="span">[Ver apuntes :octicons-arrow-right-16:](1-curso/bbdd.md){ .module-link }</td>
-    </tr>
-    <tr>
-      <td><strong>Fundamentos de Hardware</strong></td>
-      <td><span class="tag tag-purple">FH</span></td>
-      <td>Arquitectura de computadores von Neumann, buses, microprocesadores multinúcleo, tecnologías de memoria RAM, fuentes de alimentación y firmware BIOS/UEFI.</td>
-      <td><span class="tag tag-gray">Hardware</span></td>
-      <td markdown="span">[Ver apuntes :octicons-arrow-right-16:](1-curso/hardware.md){ .module-link }</td>
-    </tr>
-    <tr>
-      <td><strong>Lenguajes de Marcas y Sistemas de Gestión</strong></td>
-      <td><span class="tag tag-purple">LMSGI</span></td>
-      <td>Estructura y semántica HTML5, hojas de estilo CSS3, almacenamiento estructurado con XML, validación mediante DTD y XML Schema (XSD), y consultas XPath.</td>
-      <td><span class="tag tag-green">Web & Marcas</span></td>
-      <td markdown="span">[Ver apuntes :octicons-arrow-right-16:](1-curso/marcas.md){ .module-link }</td>
-    </tr>
-  </tbody>
+<table class="syllabus-table" markdown="1">
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Código</th>
+<th>Contenidos y Competencias Principales</th>
+<th>Área Técnica</th>
+<th>Acceso</th>
+</tr>
+</thead>
+<tbody markdown="1">
+<tr markdown="1">
+<td><strong>Implantación de Sistemas Operativos</strong></td>
+<td><span class="tag tag-purple">ISO</span></td>
+<td>Instalación de distribuciones Linux (Debian/Ubuntu) y Windows Server, sistemas de archivos, particionado LVM/GPT, gestión de usuarios, permisos y procesos.</td>
+<td><span class="tag tag-blue">Sistemas</span></td>
+<td markdown="span">[Ver apuntes :octicons-arrow-right-16:](1-curso/iso.md){ .module-link }</td>
+</tr>
+<tr markdown="1">
+<td><strong>Planificación y Administración de Redes</strong></td>
+<td><span class="tag tag-purple">PAR</span></td>
+<td>Subnetting VLSM IPv4 e IPv6, modelo OSI y TCP/IP, cableado estructurado, conmutación en switches, configuración de VLANs y enrutamiento estático/dinámico.</td>
+<td><span class="tag tag-green">Redes</span></td>
+<td markdown="span">[Ver apuntes :octicons-arrow-right-16:](1-curso/redes.md){ .module-link }</td>
+</tr>
+<tr markdown="1">
+<td><strong>Gestión de Bases de Datos</strong></td>
+<td><span class="tag tag-purple">GBD</span></td>
+<td>Modelado conceptual Entidad-Relación, reglas de normalización (1FN a 3FN), álgebra relacional, DDL y DML en lenguaje SQL relacional (MySQL/MariaDB).</td>
+<td><span class="tag tag-purple">Bases de Datos</span></td>
+<td markdown="span">[Ver apuntes :octicons-arrow-right-16:](1-curso/bbdd.md){ .module-link }</td>
+</tr>
+<tr markdown="1">
+<td><strong>Fundamentos de Hardware</strong></td>
+<td><span class="tag tag-purple">FH</span></td>
+<td>Arquitectura de computadores von Neumann, buses, microprocesadores multinúcleo, tecnologías de memoria RAM, fuentes de alimentación y firmware BIOS/UEFI.</td>
+<td><span class="tag tag-gray">Hardware</span></td>
+<td markdown="span">[Ver apuntes :octicons-arrow-right-16:](1-curso/hardware.md){ .module-link }</td>
+</tr>
+<tr markdown="1">
+<td><strong>Lenguajes de Marcas y Sistemas de Gestión</strong></td>
+<td><span class="tag tag-purple">LMSGI</span></td>
+<td>Estructura y semántica HTML5, hojas de estilo CSS3, almacenamiento estructurado con XML, validación mediante DTD y XML Schema (XSD), y consultas XPath.</td>
+<td><span class="tag tag-green">Web & Marcas</span></td>
+<td markdown="span">[Ver apuntes :octicons-arrow-right-16:](1-curso/marcas.md){ .module-link }</td>
+</tr>
+</tbody>
 </table>
 
 ---
@@ -62,67 +62,67 @@ Materias fundamentales de primer curso que sientan la base del ciclo:
 
 En segundo curso se abordan las materias de especialización técnica: administración avanzada, ciberseguridad, gestión de bases de datos y desarrollo web.
 
-<table class="syllabus-table">
-  <thead>
-    <tr>
-      <th>Módulo</th>
-      <th>Código</th>
-      <th>Contenidos Clave</th>
-      <th>Estado</th>
-      <th>Acceso</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Seguridad y Alta Disponibilidad</strong></td>
-      <td><span class="tag tag-blue">SAD</span></td>
-      <td>Modelo CIDAN, dimensionado de SAIs, copias de seguridad 3-2-1, RAID, criptografía (AES/RSA/PKI), cortafuegos, análisis forense digital y marco legal RGPD/AEPD.</td>
-      <td><span class="tag tag-green">5 Unidades</span></td>
-      <td markdown="span">[Ver temario :octicons-arrow-right-16:](2-curso/sad/index.md){ .module-link }</td>
-    </tr>
-    <tr>
-      <td><strong>Administración de Sistemas Operativos</strong></td>
-      <td><span class="tag tag-blue">ASO</span></td>
-      <td>Automatización en Linux con Bash scripting, creación de interfaces gráficas con Zenity y programación de tareas con Cron, Anacron y Systemd Timers.</td>
-      <td><span class="tag tag-green">3 Unidades</span></td>
-      <td markdown="span">[Ver temario :octicons-arrow-right-16:](2-curso/aso/index.md){ .module-link }</td>
-    </tr>
-    <tr>
-      <td><strong>Adm. Gestores de Bases de Datos</strong></td>
-      <td><span class="tag tag-blue">ASGBD</span></td>
-      <td>Despliegue de bases de datos con Docker, Oracle Database, DDL, DML, transacciones ACID, consultas multitabla (JOINs), subconsultas y procedimientos PL/SQL.</td>
-      <td><span class="tag tag-green">7 Unidades</span></td>
-      <td markdown="span">[Ver temario :octicons-arrow-right-16:](2-curso/asgbd/index.md){ .module-link }</td>
-    </tr>
-    <tr>
-      <td><strong>Implantación de Aplicaciones Web</strong></td>
-      <td><span class="tag tag-blue">IAW</span></td>
-      <td>Arquitectura cliente-servidor, protocolo HTTP, formularios web, programación backend en PHP y despliegue de pilas web en contenedores Docker.</td>
-      <td><span class="tag tag-green">4 Unidades</span></td>
-      <td markdown="span">[Ver temario :octicons-arrow-right-16:](2-curso/iaw/index.md){ .module-link }</td>
-    </tr>
-    <tr>
-      <td><strong>Herramientas DevOps</strong></td>
-      <td><span class="tag tag-blue">DEVOPS</span></td>
-      <td>Control de versiones profesional con Git y GitHub, flujo de trabajo colaborativo, documentación en Markdown y monitorización con Prometheus y Grafana.</td>
-      <td><span class="tag tag-green">3 Unidades</span></td>
-      <td markdown="span">[Ver temario :octicons-arrow-right-16:](2-curso/devops/index.md){ .module-link }</td>
-    </tr>
-    <tr>
-      <td><strong>Servicios de Red e Internet</strong></td>
-      <td><span class="tag tag-blue">SRI</span></td>
-      <td>Servicios de infraestructura de red: servidores DNS (Bind9), asignación dinámica DHCP, servidores web (Apache/Nginx), FTP y acceso remoto seguro SSH.</td>
-      <td><span class="tag tag-gray">Temario</span></td>
-      <td markdown="span">[Ver temario :octicons-arrow-right-16:](2-curso/sri.md){ .module-link }</td>
-    </tr>
-    <tr>
-      <td><strong>Inglés Profesional</strong></td>
-      <td><span class="tag tag-blue">ING</span></td>
-      <td>Vocabulario técnico de sistemas, redes y ciberseguridad, redacción de informes de incidencias, correos profesionales y documentación IT en inglés.</td>
-      <td><span class="tag tag-gray">Temario</span></td>
-      <td markdown="span">[Ver temario :octicons-arrow-right-16:](2-curso/ingles.md){ .module-link }</td>
-    </tr>
-  </tbody>
+<table class="syllabus-table" markdown="1">
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Código</th>
+<th>Contenidos Clave</th>
+<th>Estado</th>
+<th>Acceso</th>
+</tr>
+</thead>
+<tbody markdown="1">
+<tr markdown="1">
+<td><strong>Seguridad y Alta Disponibilidad</strong></td>
+<td><span class="tag tag-blue">SAD</span></td>
+<td>Modelo CIDAN, dimensionado de SAIs, copias de seguridad 3-2-1, RAID, criptografía (AES/RSA/PKI), cortafuegos, análisis forense digital y marco legal RGPD/AEPD.</td>
+<td><span class="tag tag-green">5 Unidades</span></td>
+<td markdown="span">[Ver temario :octicons-arrow-right-16:](2-curso/sad/index.md){ .module-link }</td>
+</tr>
+<tr markdown="1">
+<td><strong>Administración de Sistemas Operativos</strong></td>
+<td><span class="tag tag-blue">ASO</span></td>
+<td>Automatización en Linux con Bash scripting, creación de interfaces gráficas con Zenity y programación de tareas con Cron, Anacron y Systemd Timers.</td>
+<td><span class="tag tag-green">3 Unidades</span></td>
+<td markdown="span">[Ver temario :octicons-arrow-right-16:](2-curso/aso/index.md){ .module-link }</td>
+</tr>
+<tr markdown="1">
+<td><strong>Adm. Gestores de Bases de Datos</strong></td>
+<td><span class="tag tag-blue">ASGBD</span></td>
+<td>Despliegue de bases de datos con Docker, Oracle Database, DDL, DML, transacciones ACID, consultas multitabla (JOINs), subconsultas y procedimientos PL/SQL.</td>
+<td><span class="tag tag-green">7 Unidades</span></td>
+<td markdown="span">[Ver temario :octicons-arrow-right-16:](2-curso/asgbd/index.md){ .module-link }</td>
+</tr>
+<tr markdown="1">
+<td><strong>Implantación de Aplicaciones Web</strong></td>
+<td><span class="tag tag-blue">IAW</span></td>
+<td>Arquitectura cliente-servidor, protocolo HTTP, formularios web, programación backend en PHP y despliegue de pilas web en contenedores Docker.</td>
+<td><span class="tag tag-green">4 Unidades</span></td>
+<td markdown="span">[Ver temario :octicons-arrow-right-16:](2-curso/iaw/index.md){ .module-link }</td>
+</tr>
+<tr markdown="1">
+<td><strong>Herramientas DevOps</strong></td>
+<td><span class="tag tag-blue">DEVOPS</span></td>
+<td>Control de versiones profesional con Git y GitHub, flujo de trabajo colaborativo, documentación en Markdown y monitorización con Prometheus y Grafana.</td>
+<td><span class="tag tag-green">3 Unidades</span></td>
+<td markdown="span">[Ver temario :octicons-arrow-right-16:](2-curso/devops/index.md){ .module-link }</td>
+</tr>
+<tr markdown="1">
+<td><strong>Servicios de Red e Internet</strong></td>
+<td><span class="tag tag-blue">SRI</span></td>
+<td>Servicios de infraestructura de red: servidores DNS (Bind9), asignación dinámica DHCP, servidores web (Apache/Nginx), FTP y acceso remoto seguro SSH.</td>
+<td><span class="tag tag-gray">Temario</span></td>
+<td markdown="span">[Ver temario :octicons-arrow-right-16:](2-curso/sri.md){ .module-link }</td>
+</tr>
+<tr markdown="1">
+<td><strong>Inglés Profesional</strong></td>
+<td><span class="tag tag-blue">ING</span></td>
+<td>Vocabulario técnico de sistemas, redes y ciberseguridad, redacción de informes de incidencias, correos profesionales y documentación IT en inglés.</td>
+<td><span class="tag tag-gray">Temario</span></td>
+<td markdown="span">[Ver temario :octicons-arrow-right-16:](2-curso/ingles.md){ .module-link }</td>
+</tr>
+</tbody>
 </table>
 
 ---
