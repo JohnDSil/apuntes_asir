@@ -22,7 +22,7 @@
                   {% for sub in child.children %}
                   {
                     title: {{ sub.title | tojson }},
-                    url: {{ (sub.url | url) if sub.url else "" | tojson }}
+                    url: {{ ((sub.url | url) if sub.url else "") | tojson }}
                   }{% if not loop.last %},{% endif %}
                   {% endfor %}
                 {% endif %}
