@@ -26,5 +26,8 @@ jobs:
           pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Validar compilación estricta
+        run: mkdocs build --strict
+
       - name: Compilar y desplegar en GitHub Pages
         run: mkdocs gh-deploy --force

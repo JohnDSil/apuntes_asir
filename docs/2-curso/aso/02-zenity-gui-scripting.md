@@ -369,3 +369,23 @@ case "$ACCION" in
         ;;
 esac
 ```
+
+---
+
+## 📝 Chuleta Rápida de Examen
+
+| Opción / Código | Función |
+| :--- | :--- |
+| **`$? = 0` / `$? = 1`** | `0` = usuario pulsó Aceptar/OK; `1` = Cancelar o cerró la ventana. |
+| **`--auto-close`** | Cierra la barra `--progress` automáticamente al recibir `100` por `stdin`. |
+| **`--pulsate`** | Mueve la barra de progreso de lado a lado cuando se desconoce la duración exacta. |
+
+---
+
+## ❓ Test de Autoevaluación
+
+??? question "¿Por qué en un diálogo `--progress --auto-close` el mensaje `# Finalizado` debe enviarse ANTES de `echo 100`?"
+    **Respuesta**: Porque en cuanto Zenity lee `100` con `--auto-close` activo, cierra la ventana inmediatamente, de modo que cualquier texto enviado después nunca llega a mostrarse.
+
+??? question "¿Qué requisito de entorno gráfico necesita un script con Zenity para funcionar en Linux?"
+    **Respuesta**: Debe ejecutarse dentro de una sesión gráfica activa (con la variable `$DISPLAY` en X11 o `$WAYLAND_DISPLAY` en Wayland definida); si se lanza en una sesión SSH sin reenvío X11 o en `cron`, fallará.

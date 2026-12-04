@@ -175,3 +175,13 @@ La automatización en entornos DevOps consiste en sustituir tareas operativas ma
 - **Actualización y mantenimiento:** Instalación de parches de seguridad periódicos en flotas de servidores.
 - **Supervisión y respuesta a incidentes:** Generación automática de alertas ante caídas de métricas y autorreparación (*auto-healing*).
 - **Copias de seguridad y restauración:** Programación, verificación de integridad y pruebas de recuperación de bases de datos y volúmenes.
+
+---
+
+## ❓ Test de Autoevaluación
+
+??? question "¿Qué problema organizativo resuelve la cultura DevOps respecto al modelo tradicional de silos?"
+    **Respuesta**: Elimina la barrera entre el equipo de **Desarrollo** (que busca rapidez en los cambios) y el de **Operaciones** (que busca estabilidad), unificando responsabilidades con automatización, CI/CD y monitorización continua.
+
+??? question "¿En qué se diferencia la Entrega Continua (*Continuous Delivery*) del Despliegue Continuo (*Continuous Deployment*)?"
+    **Respuesta**: En la **Entrega Continua** el paso a producción requiere una **aprobación manual**, mientras que en el **Despliegue Continuo** cada cambio que supera todos los tests automáticos se publica directamente en producción sin intervención humana.

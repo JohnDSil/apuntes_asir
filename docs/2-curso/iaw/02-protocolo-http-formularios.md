@@ -189,3 +189,23 @@ Una vez que Apache recibe el mensaje HTTP y comprueba que el recurso solicitado 
     - Si el formulario utilizó `method="POST"`, los parámetros se extraen del cuerpo del mensaje y se guardan en el array `$_POST`.
 
 En la siguiente unidad aprenderemos a programar scripts en PHP para procesar estos datos, validarlos y construir respuestas dinámicas personalizadas.
+
+---
+
+## 📝 Chuleta Rápida de Examen
+
+| Concepto | Clave rápida |
+| :--- | :--- |
+| **`id` vs `name` en `<input>`** | `id` es para CSS/JS/`<label>`; **`name`** es obligatorio para enviar el campo al servidor. |
+| **`GET` vs `POST`** | `GET` = parámetros en URL (consultas); `POST` = parámetros en el cuerpo HTTP (login, archivos). |
+| **Subida de ficheros** | Requiere `method="POST"` y `enctype="multipart/form-data"`. |
+
+---
+
+## ❓ Test de Autoevaluación
+
+??? question "Un formulario tiene `<input type=\"text\" id=\"email\">` sin atributo `name`. ¿Qué recibirá PHP en `$_POST`?"
+    **Respuesta**: **Nada**. Sin el atributo `name`, el navegador omite ese campo por completo al construir el cuerpo de la petición HTTP.
+
+??? question "¿Para qué sirve el patrón Post/Redirect/Get (PRG) con un código `302 Found` tras procesar un `POST`?"
+    **Respuesta**: Evita que el navegador vuelva a reenviar los mismos datos del formulario si el usuario recarga la página (F5), impidiendo registros o pagos duplicados.

@@ -212,6 +212,25 @@
   border-color: rgba(192, 132, 252, 0.35);
 }
 
+/* Tablas de temario adaptables en móvil */
+@media screen and (max-width: 768px) {
+  .syllabus-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .syllabus-table th,
+  .syllabus-table td {
+    white-space: nowrap;
+  }
+
+  .syllabus-table td:nth-child(3) {
+    white-space: normal;
+    min-width: 240px;
+  }
+}
+
 /* Enlaces limpios con flecha */
 .module-link {
   font-weight: 700;

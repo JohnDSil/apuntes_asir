@@ -174,3 +174,23 @@ Cuando se gestionan aplicaciones web sobre Apache/PHP (ya sea en Docker o en el 
     sudo find /var/www/miapp -type d -exec chmod 755 {} \;
     sudo find /var/www/miapp -type f -exec chmod 644 {} \;
     ```
+
+---
+
+## 📝 Chuleta Rápida de Examen
+
+| Comando / Concepto | Función |
+| :--- | :--- |
+| **`docker compose up -d`** | Crea e inicia los contenedores en segundo plano. |
+| **`docker compose down` vs `down -v`** | `down` conserva los volúmenes de datos; `down -v` **borra los volúmenes** (pérdida de datos). |
+| **Permisos web Debian/Ubuntu** | Propietario `www-data:www-data`, `755` en directorios y `644` en archivos. |
+
+---
+
+## ❓ Test de Autoevaluación
+
+??? question "En `docker-compose.yml`, ¿por qué WordPress se conecta a `WORDPRESS_DB_HOST: db:3306` en lugar de `localhost:3306`?"
+    **Respuesta**: Porque cada contenedor tiene su propia interfaz de red aislada; `localhost` apuntaría al propio contenedor de WordPress. Al compartir la red bridge `red_iaw`, el DNS interno de Docker resuelve el nombre del servicio `db` a la IP del contenedor MariaDB.
+
+??? question "¿Qué ocurre con los datos de MariaDB si ejecutas `docker compose down` y vuelves a levantar el stack con `docker compose up -d`?"
+    **Respuesta**: Los datos **se conservan intactos** porque están almacenados en el volumen persistente `db_data` (`/var/lib/mysql`), que `docker compose down` no elimina (a diferencia de `down -v`).

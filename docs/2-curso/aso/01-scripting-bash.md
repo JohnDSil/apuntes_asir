@@ -526,3 +526,26 @@ fi
 3. **Comillas en variables**: Siempre que una variable pueda contener espacios o nombres de archivos, enciérrala entre comillas dobles: `"$FICHERO"`.
 4. **Comprobación de privilegios**: Verifica si el script requiere privilegios mediante `if [ "$EUID" -ne 0 ]`.
 5. **Códigos de salida significativos**: Termina con `exit 0` en ejecuciones exitosas y códigos `1..255` documentados en caso de error.
+
+---
+
+## 📝 Chuleta Rápida de Examen
+
+| Concepto | Clave rápida |
+| :--- | :--- |
+| **¿Qué contiene `$?` tras un comando?** | El código de salida (`0` = éxito, distinto de `0` = error). |
+| **¿Diferencia entre `"$*"` y `"$@"`?** | `"$*"` une todos los argumentos en una sola cadena; `"$@"` conserva cada argumento por separado. |
+| **¿Cómo leer líneas sin perder espacios ni `\`?** | `while IFS= read -r linea; do ... done < fichero` |
+
+---
+
+## ❓ Test de Autoevaluación
+
+??? question "¿Por qué en Bash falla el código `VAR = \"hola\"` con espacios alrededor del `=`?"
+    **Respuesta**: Porque la shell interpreta `VAR` como el nombre de un comando o programa y le pasa `=` y `"hola"` como argumentos. En Bash la asignación debe ir siempre sin espacios: `VAR="hola"`.
+
+??? question "¿Qué diferencia hay entre `bash -n script.sh` y `bash -x script.sh`?"
+    **Respuesta**: `bash -n` solo comprueba la **sintaxis** sin ejecutar ningún comando (`noexec`), mientras que `bash -x` ejecuta el script mostrando por pantalla cada comando **tras expandir sus variables** (`xtrace`).
+
+??? question "¿Por qué debemos usar `USER_ID` en lugar de `UID` como variable en un bucle `read`?"
+    **Respuesta**: Porque en Bash `UID` es una variable de solo lectura (`readonly`) reservada por el sistema con el identificador del usuario actual; intentar sobrescribirla provoca un error y aborta la lectura.

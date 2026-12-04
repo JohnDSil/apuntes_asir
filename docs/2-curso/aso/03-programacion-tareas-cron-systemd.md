@@ -433,3 +433,27 @@ journalctl --user -u aviso-mantenimiento.service
 - **`gnome-schedule`**: Histórica interfaz gráfica para gestionar cron y at en GNOME. **Quedó obsoleta y fue eliminada** de los repositorios oficiales de Debian 12/13.
 - **`kcm_cron`**: Módulo del centro de control de KDE Plasma para la configuración gráfica de tareas programadas (`kcmshell6 kcm_cron` en entornos KDE).
 - **Entorno moderno**: En escritorios corporativos actuales se recomienda el uso de scripts con Zenity combinados con **Systemd Timers** para proporcionar notificaciones programadas fiables y robustas.
+
+---
+
+## 📝 Chuleta Rápida de Examen
+
+| Herramienta | Cuándo usarla |
+| :--- | :--- |
+| **`at`** | Tareas **puntuales** una sola vez en el futuro. |
+| **`cron`** | Tareas **periódicas** en equipos encendidos 24/7 (5 campos en usuario; 6 con usuario en `/etc/crontab`). |
+| **`anacron`** | Tareas diarias/semanales/mensuales en equipos que **se apagan** (recupera ejecuciones perdidas). |
+| **`systemd timers`** | Alternativa moderna a `cron` con logs integrados en `journalctl`, dependencias y `Persistent=true`. |
+
+---
+
+## ❓ Test de Autoevaluación
+
+??? question "Si existen simultáneamente `/etc/at.allow` y `/etc/at.deny`, ¿cuál aplica el sistema?"
+    **Respuesta**: Prevalece siempre **`/etc/at.allow`** y `/etc/at.deny` queda completamente ignorado. Solo podrán usar `at` los usuarios listados en `at.allow`.
+
+??? question "¿Por qué un script llamado `/etc/cron.daily/backup.sh` nunca se ejecuta en Debian/Ubuntu?"
+    **Respuesta**: Porque `/etc/cron.daily` se procesa con **`run-parts`**, que ignora silenciosamente cualquier archivo cuyo nombre contenga un punto (`.sh`, `.py`, etc.). El archivo debe llamarse simplemente `backup` y tener permiso `+x`.
+
+??? question "¿Qué opción de un archivo `.timer` de systemd equivale al comportamiento de `anacron` si el servidor estuvo apagado a la hora programada?"
+    **Respuesta**: La directiva **`Persistent=true`** dentro de la sección `[Timer]`, que ejecuta la unidad inmediatamente al arrancar si se perdió la última ventana programada.

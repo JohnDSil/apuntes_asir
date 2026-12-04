@@ -163,3 +163,23 @@ Para habilitar este flujo bidireccional entran en juego dos tecnologías clave q
 
 1. **En el cliente**: La etiqueta HTML `<form>` y sus controles de entrada.
 2. **En la red**: Los métodos y estructuras de empaquetado del **protocolo HTTP** (`GET` vs `POST`).
+
+---
+
+## 📝 Chuleta Rápida de Examen
+
+| Concepto | Clave rápida |
+| :--- | :--- |
+| **Puertos estándar Web** | `80/TCP` (HTTP) y `443/TCP` (HTTPS). |
+| **Saludo inicial TCP** | *Three-Way Handshake*: `SYN` $\rightarrow$ `SYN-ACK` $\rightarrow$ `ACK`. |
+| **Web estática vs dinámica** | Estática: archivos HTML/CSS servidos tal cual; Dinámica: código ejecutado en servidor (PHP) + BBDD. |
+
+---
+
+## ❓ Test de Autoevaluación
+
+??? question "¿Se envía al servidor web el fragmento o ancla `#seccion1` de una URL?"
+    **Respuesta**: **No**. El fragmento (`#...`) es interpretado exclusivamente en local por el navegador del cliente para desplazarse dentro del documento; nunca viaja en la petición HTTP al servidor.
+
+??? question "¿Por qué una página PHP no expone su código fuente al usuario que pulsa *Ver código fuente* en el navegador?"
+    **Respuesta**: Porque el servidor web (Apache/Nginx + intérprete PHP) **ejecuta el script en el servidor** antes de responder y envía al navegador únicamente el **HTML resultante**.

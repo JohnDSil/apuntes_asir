@@ -177,3 +177,13 @@ git push origin main
 # 5. Descargar y fusionar los cambios más recientes del servidor remoto
 git pull origin main
 ```
+
+---
+
+## ❓ Test de Autoevaluación
+
+??? question "¿Qué diferencia técnica existe entre `git fetch` y `git pull`?"
+    **Respuesta**: **`git fetch`** solo descarga los cambios y referencias del repositorio remoto al repositorio local (`.git`) sin modificar tus archivos de trabajo ni hacer *merge*; **`git pull`** descarga los cambios y además los fusiona directamente en tu rama y directorio de trabajo.
+
+??? question "¿Para qué sirve el Área de Preparación (*Staging Area / Index*) en Git?"
+    **Respuesta**: Permite seleccionar con `git add` exactamente qué cambios o archivos formarán parte del siguiente `commit`, sin obligarte a guardar todas las modificaciones que tengas abiertas en el directorio de trabajo.

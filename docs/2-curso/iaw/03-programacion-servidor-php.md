@@ -339,3 +339,23 @@ if (!in_array($rol, $roles_permitidos, true)) {
 </body>
 </html>
 ```
+
+---
+
+## 📝 Chuleta Rápida de Examen
+
+| Elemento PHP | Uso principal |
+| :--- | :--- |
+| **`$_GET` / `$_POST`** | Arrays superglobales con los datos recibidos por URL o cuerpo HTTP. |
+| **`htmlspecialchars($s, ENT_QUOTES, 'UTF-8')`** | Escapa caracteres especiales al imprimir en HTML para prevenir **XSS**. |
+| **`===`** | Comparación estricta (comprueba **valor y tipo**, evitando conversiones implícitas). |
+
+---
+
+## ❓ Test de Autoevaluación
+
+??? question "¿Por qué `htmlspecialchars()` debe aplicarse al imprimir los datos en HTML y por qué `in_array()` mejora la seguridad en un `<select>`?"
+    **Respuesta**: Aplicar `htmlspecialchars()` en la salida HTML evita ataques **XSS** independientemente del origen del dato, y validar un `<select>` con lista blanca (`in_array()`) impide que un atacante envíe valores manipulados fuera de las opciones permitidas.
+
+??? question "¿Qué ventaja tiene usar `PHP-FPM` frente a `mod_php` en servidores modernos?"
+    **Respuesta**: `PHP-FPM` ejecuta PHP como un servicio independiente (con pools por usuario/sitio y comunicación por socket UNIX/TCP), lo que mejora el rendimiento, el aislamiento de seguridad y permite usarlo tanto con Nginx como con Apache.

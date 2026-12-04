@@ -424,3 +424,13 @@ En entornos DevOps para bases de datos:
 - Jenkins ejecuta pipelines donde levanta un contenedor efímero de base de datos (por ejemplo, MariaDB o PostgreSQL).
 - Aplica las migraciones de esquema SQL y pruebas unitarias automáticas sobre dicho contenedor.
 - Si todas las pruebas tienen éxito, destruye el entorno efímero y publica la versión probada en producción.
+
+---
+
+## ❓ Test de Autoevaluación
+
+??? question "¿Por qué los contenedores de bases de datos deben usar volúmenes Docker (`-v db_datos:/var/lib/mysql`)?"
+    **Respuesta**: Porque el sistema de archivos interno de un contenedor es efímero: si el contenedor se elimina o actualiza, todos los datos guardados fuera de un volumen persistente se pierden.
+
+??? question "¿Qué ocurre si montamos `mariadb:11.2` con `--read-only` sin añadir `--tmpfs /run/mysqld --tmpfs /tmp`?"
+    **Respuesta**: El servidor MariaDB falla al arrancar porque no puede crear su fichero socket/PID ni archivos temporales en disco.

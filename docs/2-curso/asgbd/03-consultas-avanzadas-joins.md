@@ -308,3 +308,13 @@ WHERE (nombre, localidad) NOT IN (
 3. **Nombres de columna en el resultado:** Los nombres y alias de las cabeceras resultantes los determina exclusivamente la **primera consulta `SELECT`**.
 4. **Cláusula `ORDER BY` única:** Solo puede figurar una cláusula `ORDER BY` en toda la sentencia y debe colocarse obligatoriamente al final de la última consulta.
 
+
+---
+
+## ❓ Test de Autoevaluación
+
+??? question "Si combinamos 4 tablas en una consulta `SELECT`, ¿cuántas condiciones de enlace mínimas necesitamos para evitar un producto cartesiano?"
+    **Respuesta**: Según la regla $N - 1$, se necesitan como mínimo **$4 - 1 = 3$ condiciones de JOIN**.
+
+??? question "Al listar departamentos y su número de empleados con `LEFT JOIN`, ¿por qué hay que usar `COUNT(e.empno)` en lugar de `COUNT(*)`?"
+    **Respuesta**: Porque `COUNT(*)` cuenta la fila completa generada por el `LEFT JOIN` aunque el empleado sea `NULL` (devolviendo `1` para un departamento vacío), mientras que `COUNT(e.empno)` ignora los `NULL` y devuelve correctamente `0`.

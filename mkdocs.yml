@@ -31,6 +31,7 @@ theme:
         icon: material/weather-sunny
         name: Cambiar a modo claro
   features:
+    - navigation.instant
     - navigation.tabs
     - navigation.tabs.sticky
     - navigation.sections
@@ -38,6 +39,7 @@ theme:
     - navigation.top
     - navigation.path
     - navigation.indexes
+    - navigation.footer
     - toc.follow
     - search.suggest
     - search.highlight

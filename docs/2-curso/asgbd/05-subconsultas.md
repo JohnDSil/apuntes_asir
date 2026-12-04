@@ -400,3 +400,13 @@ WHERE id_fabricante NOT IN (
 );
 ```
 
+
+---
+
+## ❓ Test de Autoevaluación
+
+??? question "¿Qué problema provoca usar `NOT IN (SELECT ...)` si la subconsulta devuelve aunque sea un solo valor `NULL`?"
+    **Respuesta**: Cualquier comparación contra `NULL` evalúa a `UNKNOWN`, por lo que `NOT IN` puede devolver **0 filas** en toda la consulta principal. Para evitarlo se debe filtrar `IS NOT NULL` dentro de la subconsulta o usar **`NOT EXISTS`**.
+
+??? question "¿Qué significa `> ANY (10, 20, 30)` frente a `> ALL (10, 20, 30)`?"
+    **Respuesta**: `> ANY` significa mayor que **al menos uno** (es decir, mayor que el mínimo, `> 10`); `> ALL` significa mayor que **todos** (es decir, mayor que el máximo, `> 30`).

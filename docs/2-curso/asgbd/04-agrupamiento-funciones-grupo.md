@@ -226,3 +226,13 @@ SELECT MAX(AVG(sal)) AS "Media Departamental Más Alta"
 FROM emp
 GROUP BY deptno;
 ```
+
+---
+
+## ❓ Test de Autoevaluación
+
+??? question "¿Por qué `SELECT deptno, COUNT(ename) FROM emp;` produce el error `ORA-00937` en Oracle?"
+    **Respuesta**: Porque `deptno` aparece en el `SELECT` fuera de una función de grupo y no está incluido en una cláusula `GROUP BY deptno`.
+
+??? question "¿Cuándo debemos filtrar una condición en `WHERE` y cuándo en `HAVING`?"
+    **Respuesta**: En **`WHERE`** cuando la condición filtra **filas individuales** antes de agrupar; en **`HAVING`** cuando la condición evalúa **grupos ya formados** o utiliza una función agregada (`AVG`, `SUM`, `COUNT`, etc.).

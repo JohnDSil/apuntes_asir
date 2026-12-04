@@ -176,3 +176,13 @@ flowchart LR
 ### 🏆 Resumen del panorama actual
 - **Nagios:** Sigue vigente en sistemas clásicos o pequeñas arquitecturas locales estables.
 - **Zabbix / Prometheus + Grafana:** Dominan la monitorización moderna, entornos cloud y canalizaciones DevOps por su flexibilidad, escalabilidad y capacidades visuales.
+
+---
+
+## ❓ Test de Autoevaluación
+
+??? question "¿Qué diferencia hay entre el comando `ss -tulpn` y `nmap`?"
+    **Respuesta**: **`ss`** inspecciona los sockets y puertos abiertos **en la propia máquina local** junto con el PID/proceso dueño de cada uno, mientras que **`nmap`** escanea desde fuera los puertos accesibles **a través de la red** en un equipo remoto o local.
+
+??? question "¿Qué papel cumple Grafana cuando se usa junto a Prometheus?"
+    **Respuesta**: **Prometheus** recolecta (mediante *scraping* / *pull*) y almacena las métricas de series temporales, mientras que **Grafana** actúa exclusivamente como capa de **visualización y dashboards** consultando esos datos con PromQL.

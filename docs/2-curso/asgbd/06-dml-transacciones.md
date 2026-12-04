@@ -382,3 +382,13 @@ WHERE cuatrimestre = 2
   );
 ```
 
+
+---
+
+## ❓ Test de Autoevaluación
+
+??? question "¿Qué diferencia existe entre `DELETE FROM tabla;` y `TRUNCATE TABLE tabla;` respecto a `ROLLBACK`?"
+    **Respuesta**: **`DELETE`** es una sentencia DML que registra el borrado fila a fila y **permite deshacerlo con `ROLLBACK`** (si no hubo `COMMIT`); **`TRUNCATE`** es DDL, vacía toda la tabla de golpe liberando páginas y realiza un `COMMIT` implícito (no reversible en la mayoría de motores).
+
+??? question "¿En qué momento comienza una transacción en Oracle Database frente a MySQL/MariaDB?"
+    **Respuesta**: En **Oracle** comienza de forma **implícita** con la primera sentencia DML (y `AUTOCOMMIT` está desactivado por defecto en SQL*Plus); en **MySQL/MariaDB** el modo `autocommit=1` viene activo por defecto, por lo que hay que usar `START TRANSACTION` para agrupar varias sentencias.

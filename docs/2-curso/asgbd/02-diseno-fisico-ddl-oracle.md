@@ -384,3 +384,13 @@ SELECT * FROM empleados;
 -- Borrar el sinónimo público
 DROP PUBLIC SYNONYM empleados;
 ```
+
+---
+
+## ❓ Test de Autoevaluación
+
+??? question "¿Cuál es el sinónimo en el diccionario de datos de Oracle para `USER_TABLES` y qué devuelve `CAT`?"
+    **Respuesta**: El sinónimo de `USER_TABLES` es **`TABS`**. Por su parte, **`CAT`** es el sinónimo de `USER_CATALOG` (que lista tablas, vistas, sinónimos y secuencias del usuario).
+
+??? question "¿Por qué en una tabla con datos existentes no podemos añadir directamente `ALTER TABLE emp ADD (cat VARCHAR2(20) NOT NULL)` sin valor por defecto?"
+    **Respuesta**: Porque las filas ya existentes quedarían con `NULL` en la nueva columna, violando la restricción `NOT NULL`. Primero se añade permitiendo nulos (o con `DEFAULT`), se rellenan los valores con `UPDATE`, y finalmente se aplica `MODIFY (cat NOT NULL)`.

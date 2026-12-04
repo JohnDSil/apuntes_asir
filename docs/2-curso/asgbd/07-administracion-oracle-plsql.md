@@ -606,3 +606,13 @@ END;
     - **Independencia del orden de dependencia:** Al incluir `CASCADE CONSTRAINTS`, no importa en qué orden aparezcan las tablas maestras e hijas en el catálogo.
     - **Tolerancia a fallos:** El subbloque interno `BEGIN ... EXCEPTION WHEN OTHERS` garantiza que si un objeto falla al borrarse, la ejecución no se aborta y continúa limpiando los objetos restantes.
 
+
+---
+
+## ❓ Test de Autoevaluación
+
+??? question "Tras crear un usuario en Oracle con `GRANT connect, resource TO usuario;`, intenta crear una tabla y recibe `ORA-01950: no privileges on tablespace 'USERS'`. ¿Qué faltó?"
+    **Respuesta**: Faltó asignarle cuota de espacio en el tablespace mediante `ALTER USER usuario QUOTA UNLIMITED ON USERS;` (o una cuota finita como `100M`).
+
+??? question "¿Qué diferencia hay entre `:OLD` y `:NEW` en un trigger `BEFORE UPDATE ... FOR EACH ROW`?"
+    **Respuesta**: **`:OLD`** contiene los valores de la fila **antes** de la actualización y **`:NEW`** contiene los valores nuevos que se van a guardar (y que aún pueden validarse o modificarse en un trigger `BEFORE`).
