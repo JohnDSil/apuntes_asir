@@ -3,7 +3,7 @@
 <span class="badge badge-key">Criptografía Fundamental</span>
 <span class="badge badge-exam">Preguntas Típicas de Examen</span>
 
-El control de acceso y la criptografía son los motores técnicos de tres pilares del modelo CIDAN: **Confidencialidad**, **Integridad** y **No Repudio**. Esta unidad te enseña desde los métodos de autenticación cotidiana (contraseñas, MFA y biometría) hasta la infraestructura de clave pública (PKI, TLS, firmas digitales y cifrado de discos).
+El control de acceso y la criptografía son los motores técnicos de cuatro pilares del modelo CIDAN: **Confidencialidad**, **Integridad**, **Autenticación** y **No Repudio**. Esta unidad te enseña desde los métodos de autenticación cotidiana (contraseñas, MFA y biometría) hasta la infraestructura de clave pública (PKI, TLS, firmas digitales y cifrado de discos).
 
 ---
 
@@ -27,11 +27,11 @@ El control de acceso lógico no consiste en una única puerta blindada, sino en 
 
 ```mermaid
 flowchart TD
-    Cap1["1. Perímetro de Red\n(Firewall UFW, DMZ, VLANs, VPN)"]
-    Cap2["2. Acceso al Sistema Operativo\n(Usuarios, Contraseñas robustas, PAM, MFA)"]
-    Cap3["3. Permisos de Ficheros\n(Propietarios, chmod, chown, ACLs)"]
-    Cap4["4. Cifrado de Almacenamiento\n(Cifrado en reposo LUKS / BitLocker)"]
-    Cap5["5. Auditoría y Monitorización\n(Logs centralizados, alertas SIEM, rkhunter)"]
+    Cap1["1. Perímetro de Red<br/>(Firewall UFW, DMZ, VLANs, VPN)"]
+    Cap2["2. Acceso al Sistema Operativo<br/>(Usuarios, Contraseñas robustas, PAM, MFA)"]
+    Cap3["3. Permisos de Ficheros<br/>(Propietarios, chmod, chown, ACLs)"]
+    Cap4["4. Cifrado de Almacenamiento<br/>(Cifrado en reposo LUKS / BitLocker)"]
+    Cap5["5. Auditoría y Monitorización<br/>(Logs centralizados, alertas SIEM, rkhunter)"]
 
     Cap1 --> Cap2 --> Cap3 --> Cap4 --> Cap5
 ```
@@ -44,7 +44,7 @@ flowchart TD
 
 | Tipo de Ataque | Mecánica | Contramedida Técnica Principal |
 | :--- | :--- | :--- |
-| **Fuerza Bruta** | Prueba matemática de todas las combinaciones posibles ($A-Z, a-z, 0-9, \text{símbolos}$). | Bloqueo temporal tras $N$ intentos fallidos (`pam_faillock`) y longitud $\ge 12$ caracteres. |
+| **Fuerza Bruta** | Prueba matemática de todas las combinaciones posibles (A–Z, a–z, 0–9, símbolos). | Bloqueo temporal tras $N$ intentos fallidos (`pam_faillock`) y longitud $\ge 12$ caracteres. |
 | **Diccionario** | Prueba listas de palabras comunes, contraseñas filtradas y variaciones (`Password123!`). | Prohibir términos comunes (`pwquality.conf`) y verificar diccionarios de brechas. |
 | **Phishing** | Suplantación visual de portales para robar credenciales. | **Autenticación Multifactor (MFA)**: tener la contraseña ya no basta para entrar. |
 
@@ -59,16 +59,16 @@ Para que un sistema sea **MFA legítimo**, debe combinar factores de **al menos 
 ```mermaid
 flowchart TD
     subgraph MFA ["Categorías de Factores de Autenticación"]
-        F1["1. Algo que SABES\n(Conocimiento)\nEj: Contraseña, PIN, pregunta secreta"]
-        F2["2. Algo que TIENES\n(Posesión)\nEj: Token TOTP en móvil, Tarjeta inteligente, Llave FIDO2/YubiKey"]
-        F3["3. Algo que ERES\n(Biometría Fisiológica)\nEj: Huella dactilar, Reconocimiento facial, Iris"]
-        F4["4. Algo que HACES\n(Biometría Conductual)\nEj: Dinámica de tecleo, patrón de firma, modo de caminar"]
+        F1["1. Algo que SABES<br/>(Conocimiento)<br/>Ej: Contraseña, PIN, pregunta secreta"]
+        F2["2. Algo que TIENES<br/>(Posesión)<br/>Ej: Token TOTP en móvil, Tarjeta inteligente, Llave FIDO2/YubiKey"]
+        F3["3. Algo que ERES<br/>(Biometría Fisiológica)<br/>Ej: Huella dactilar, Reconocimiento facial, Iris"]
+        F4["4. Algo que HACES<br/>(Biometría Conductual)<br/>Ej: Dinámica de tecleo, patrón de firma, modo de caminar"]
     end
 ```
 
-> [!WARNING] Pregunta Trampa de Examen sobre 2FA
-> Si un sistema te pide **una contraseña** y luego **un PIN numérico**, ¿es doble factor (2FA)?
-> **NO**. Ambos pertenecen a la misma categoría (*algo que sabes*). Para ser 2FA real debe exigir, por ejemplo, contraseña (*algo que sabes*) + código generado en el móvil (*algo que tienes*).
+!!! warning "Pregunta Trampa de Examen sobre 2FA"
+    Si un sistema te pide **una contraseña** y luego **un PIN numérico**, ¿es doble factor (2FA)?
+    **NO**. Ambos pertenecen a la misma categoría (*algo que sabes*). Para ser 2FA real debe exigir, por ejemplo, contraseña (*algo que sabes*) + código generado en el móvil (*algo que tienes*).
 
 ---
 
@@ -119,8 +119,8 @@ Los sistemas biométricos no son binarios (sí/no exacto), sino que calculan un 
 | **FAR** | *False Acceptance Rate* (Tasa de Falsa Aceptación) | Porcentaje de veces que el sistema deja pasar a un **impostor**. | 🔴 **Fallo Crítico de Seguridad** (acceso no autorizado). |
 | **FRR** | *False Rejection Rate* (Tasa de Falso Rechazo) | Porcentaje de veces que el sistema bloquea a un **usuario legítimo**. | 🟡 **Problema de Usabilidad** (molestias al usuario). |
 
-> [!TIP] Punto de Cruce (EER - Equal Error Rate)
-> El punto donde la curva de FAR y la curva de FRR se cruzan se denomina **EER**. Cuanto más bajo sea el EER de un dispositivo biométrico, **mayor es su calidad y precisión global**.
+!!! tip "Punto de Cruce (EER - Equal Error Rate)"
+    El punto donde la curva de FAR y la curva de FRR se cruzan se denomina **EER**. Cuanto más bajo sea el EER de un dispositivo biométrico, **mayor es su calidad y precisión global**.
 
 ---
 
@@ -131,15 +131,15 @@ Los sistemas biométricos no son binarios (sí/no exacto), sino que calculan un 
 ```mermaid
 flowchart TD
     subgraph CRIPTO ["Las 3 Ramas de la Criptografía"]
-        SIM["Cifrado Simétrico\n(1 Clave Secreta Compartida)\nUso: Cifrar grandes volúmenes de datos"]
-        ASI["Cifrado Asimétrico\n(Par: Clave Pública + Clave Privada)\nUso: Firma digital y acuerdo de claves"]
-        HAS["Funciones Hash\n(Huella unidireccional de longitud fija)\nUso: Verificar integridad de archivos y claves"]
+        SIM["Cifrado Simétrico<br/>(1 Clave Secreta Compartida)<br/>Uso: Cifrar grandes volúmenes de datos"]
+        ASI["Cifrado Asimétrico<br/>(Par: Clave Pública + Clave Privada)<br/>Uso: Firma digital y acuerdo de claves"]
+        HAS["Funciones Hash<br/>(Huella unidireccional de longitud fija)<br/>Uso: Verificar integridad de archivos y claves"]
     end
 ```
 
 | Criterio | Cifrado Simétrico | Cifrado Asimétrico | Funciones Hash |
 | :--- | :--- | :--- | :--- |
-| **Número de claves** | **1 sola clave** (secreta para cifrar y descifrar). | **2 claves vinculadas** (Pública para todos, Privada solo tuya). | **0 claves** (cálculo matemático matemático determinista). |
+| **Número de claves** | **1 sola clave** (secreta para cifrar y descifrar). | **2 claves vinculadas** (Pública para todos, Privada solo tuya). | **0 claves** (cálculo matemático determinista). |
 | **Velocidad** | 🚀 **Muy rápido**. | 🐢 **Muy lento y pesado**. | 🚀 Extremadamente rápido. |
 | **Algoritmos típicos** | **AES** (128/256 bits), ChaCha20, 3DES (obsoleto). | **RSA** (2048/4096 bits), ECC (Curvas Elípticas). | **SHA-256**, SHA-3, MD5/SHA-1 (rotos/inseguros). |
 | **Objetivo CIDAN** | **Confidencialidad** masiva (discos, túneles VPN). | **No repudio**, autenticación y cifrado de claves. | **Integridad** (detección de cambios). |
@@ -176,9 +176,9 @@ Para resolverlo interviene una **Autoridad de Certificación (CA)** de confianza
 
 ```mermaid
 flowchart TD
-    CA["Autoridad de Certificación (CA Raíz)\n(Entidad de confianza preinstalada en el navegador/SO)"]
-    CERT["Certificado Digital X.509\n(Contiene: Nombre del servidor/titular + Su Clave Pública + Firma de la CA)"]
-    CLIENTE["Cliente Web / Navegador\nVerifica la firma del certificado usando la clave pública de la CA"]
+    CA["Autoridad de Certificación (CA Raíz)<br/>(Entidad de confianza preinstalada en el navegador/SO)"]
+    CERT["Certificado Digital X.509<br/>(Contiene: Nombre del servidor/titular + Su Clave Pública + Firma de la CA)"]
+    CLIENTE["Cliente Web / Navegador<br/>Verifica la firma del certificado usando la clave pública de la CA"]
 
     CA -->|"Emite y firma digitalmente"| CERT
     CERT -->|"Se presenta durante el handshake TLS"| CLIENTE
@@ -191,8 +191,8 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    A["DATOS EN REPOSO\n(En disco duro, USB, BD)\nDefensa: LUKS, BitLocker"] 
-    B["DATOS EN TRÁNSITO\n(Viajando por cables/WiFi/Internet)\nDefensa: TLS, HTTPS, SSH, VPN"]
+    A["DATOS EN REPOSO<br/>(En disco duro, USB, BD)<br/>Defensa: LUKS, BitLocker"] 
+    B["DATOS EN TRÁNSITO<br/>(Viajando por cables/WiFi/Internet)<br/>Defensa: TLS, HTTPS, SSH, VPN"]
 ```
 
 ### Laboratorio Práctico con Comandos

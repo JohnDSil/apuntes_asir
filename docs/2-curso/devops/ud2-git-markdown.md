@@ -4,8 +4,8 @@ La producción de documentación técnica fiable y el desarrollo de software col
 
 ```mermaid
 flowchart LR
-    Git["Git\n(Sistema de Control de Versiones)"] --- MD["Markdown\n(Lenguaje de Redacción Ligero)"]
-    MD --- GH["GitHub\n(Plataforma de Publicación y Colaboración)"]
+    Git["Git<br/>(Sistema de Control de Versiones)"] --- MD["Markdown<br/>(Lenguaje de Redacción Ligero)"]
+    MD --- GH["GitHub<br/>(Plataforma de Publicación y Colaboración)"]
 ```
 
 ---
@@ -27,19 +27,19 @@ Un **sistema de control de versiones (*Version Control System - VCS*)** es un so
 ```mermaid
 flowchart TD
     subgraph Local ["1. VCS Local"]
-        L_Comp["Ordenador Local"] --> L_DB[("Base de Datos Local\n(Versión 1, 2, 3)")]
+        L_Comp["Ordenador Local"] --> L_DB[("Base de Datos Local<br/>(Versión 1, 2, 3)")]
     end
 
     subgraph Centralizado ["2. VCS Centralizado (CVCS) - Ej: SVN"]
-        C_Server[("Servidor Central Único\n(Todas las versiones)")]
-        C_Client1["Cliente A\n(Solo archivos descargados)"] -->|Checkout| C_Server
-        C_Client2["Cliente B\n(Solo archivos descargados)"] -->|Checkout| C_Server
+        C_Server[("Servidor Central Único<br/>(Todas las versiones)")]
+        C_Client1["Cliente A<br/>(Solo archivos descargados)"] -->|Checkout| C_Server
+        C_Client2["Cliente B<br/>(Solo archivos descargados)"] -->|Checkout| C_Server
     end
 
     subgraph Distribuido ["3. VCS Distribuido (DVCS) - Ej: Git"]
-        D_Server[("Servidor Remoto\n(GitHub / GitLab)")]
-        D_DevA[("Cliente A\n(Copia íntegra del repositorio)")] <-->|Push / Pull| D_Server
-        D_DevB[("Cliente B\n(Copia íntegra del repositorio)")] <-->|Push / Pull| D_Server
+        D_Server[("Servidor Remoto<br/>(GitHub / GitLab)")]
+        D_DevA[("Cliente A<br/>(Copia íntegra del repositorio)")] <-->|Push / Pull| D_Server
+        D_DevB[("Cliente B<br/>(Copia íntegra del repositorio)")] <-->|Push / Pull| D_Server
         D_DevA <-->|Peer-to-peer| D_DevB
     end
 ```
@@ -106,12 +106,12 @@ Para convertir **Visual Studio Code** en la estación de trabajo definitiva para
 
 ### Componentes de un Proyecto
 - **Repositorio (*Repo*):** Espacio digital donde se almacenan el código fuente, la documentación, los archivos de configuración y la base de datos completa de versiones (`.git`).
-  - *Público:* Visible para toda la comunidad en internet.
-  - *Privado:* Acceso restringido exclusivamente a los colaboradores autorizados.
+    - *Público:* Visible para toda la comunidad en internet.
+    - *Privado:* Acceso restringido exclusivamente a los colaboradores autorizados.
 - **Archivo `README.md`:** Documento de bienvenida obligatorio colocado en la raíz del repositorio. Describe el propósito del proyecto, requisitos de instalación, autoría, índice y licencia.
 - **Ramas (*Branches*):** Líneas de desarrollo paralelas que permiten trabajar en nuevas funcionalidades sin alterar la versión estable.
-  - Rama `main` (antiguamente `master`): contiene el código base listo para producción.
-  - Ramas de funcionalidad (*feature branches*): ramas de desarrollo temporal.
+    - Rama `main` (antiguamente `master`): contiene el código base listo para producción.
+    - Ramas de funcionalidad (*feature branches*): ramas de desarrollo temporal.
 
 ---
 
@@ -130,8 +130,8 @@ flowchart TD
 ```
 
 - **`Clone` vs. `Fork`:**
-  - **`git clone`:** Descarga una copia local (offline) del repositorio remoto a tu máquina de trabajo.
-  - **`Fork`:** Crea una copia independiente del proyecto de otro usuario dentro de tu propia cuenta en los servidores de GitHub para poder trabajar en él sin alterar el original.
+    - **`git clone`:** Descarga una copia local (offline) del repositorio remoto a tu máquina de trabajo.
+    - **`Fork`:** Crea una copia independiente del proyecto de otro usuario dentro de tu propia cuenta en los servidores de GitHub para poder trabajar en él sin alterar el original.
 - **`Commit`:** Instantánea congelada en el tiempo de los archivos modificados. Cada commit contiene un identificador único (hash SHA-1), un mensaje explicativo y los datos del autor.
 - **`Push`:** Operación de envío que transfiere los commits registrados en la máquina local al repositorio remoto.
 - **`Pull Request (PR)`:** Mecanismo formal de propuesta de cambios en GitHub. Solicita al propietario del repositorio original que revise tus modificaciones y las integre en la rama principal.
@@ -145,12 +145,13 @@ Git organiza el estado de los archivos en **tres áreas de trabajo locales** ant
 
 ```mermaid
 flowchart LR
-    WD["1. Working Directory\n(Directorio de Trabajo)"] -->|"git add <archivo>"| SA["2. Staging Area\n(Área de Preparación / Index)"]
-    SA -->|"git commit -m 'mensaje'"| LR["3. Local Repository\n(Repositorio Local .git / HEAD)"]
-    LR -->|"git push origin main"| RR["4. Remote Repository\n(GitHub / GitLab)"]
+    WD["1. Working Directory<br/>(Directorio de Trabajo)"] -->|"git add &lt;archivo&gt;"| SA["2. Staging Area<br/>(Área de Preparación / Index)"]
+    SA -->|"git commit -m 'mensaje'"| LR["3. Local Repository<br/>(Repositorio Local .git / HEAD)"]
+    LR -->|"git push origin main"| RR["4. Remote Repository<br/>(GitHub / GitLab)"]
 
     SA -.->|"git reset / restore --staged"| WD
-    RR -.->|"git pull / git fetch"| WD
+    RR -.->|"git fetch"| LR
+    RR -.->|"git pull"| WD
 ```
 
 ### Descripción de las áreas:

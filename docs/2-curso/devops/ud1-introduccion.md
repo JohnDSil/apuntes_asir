@@ -33,9 +33,9 @@ graph TD
 7. **Monitorización y documentación:** Vigilancia proactiva de métricas e infraestructura y registro detallado de arquitecturas, configuraciones y procedimientos.
 8. **Planificación y mejora continua:** Evaluación de nuevas tecnologías y diseño de arquitecturas escalables adaptadas al crecimiento del negocio.
 
-> [!NOTE] **El Sysadmin según el tamaño de la empresa**
-> - **En pequeñas y medianas empresas (PYMEs):** El administrador de sistemas suele ser multidisciplinar y asumir múltiples roles simultáneos (redes, soporte, servidores y seguridad).
-> - **En grandes empresas y corporaciones:** Existe una alta especialización en departamentos concretos (administradores de bases de datos, ingenieros de redes, especialistas en ciberseguridad o ingenieros DevOps/SRE).
+!!! note "El Sysadmin según el tamaño de la empresa"
+    - **En pequeñas y medianas empresas (PYMEs):** El administrador de sistemas suele ser multidisciplinar y asumir múltiples roles simultáneos (redes, soporte, servidores y seguridad).
+    - **En grandes empresas y corporaciones:** Existe una alta especialización en departamentos concretos (administradores de bases de datos, ingenieros de redes, especialistas en ciberseguridad o ingenieros DevOps/SRE).
 
 ---
 
@@ -129,10 +129,10 @@ flowchart TD
 | **Entrega Continua** (*Continuous Delivery*) | Alta | El artefacto queda compilado, probado y listo para producción, pero el despliegue final lo autoriza una persona con un clic. |
 | **Despliegue Continuo** (*Continuous Deployment*) | Total | Va un paso más allá: cualquier cambio que supera con éxito las pruebas de CI se despliega en producción de forma inmediata y autónoma. |
 
-> [!TIP] **Fórmula de recuerdo**
-> - **CI** = Probar código constantemente.
-> - **CD** = Entregar o desplegar código automáticamente.
-> - **CI es la base indispensable sobre la que se construye CD.**
+!!! tip "Fórmula de recuerdo"
+    - **CI** = Probar código constantemente.
+    - **CD** = Entregar o desplegar código automáticamente.
+    - **CI es la base indispensable sobre la que se construye CD.**
 
 ### ⚙️ El caso de Jenkins y los Pipelines
 Herramientas como **Jenkins** no se limitan exclusivamente a hacer CI o solo CD; permiten diseñar **pipelines** completos que orquestan todo el ciclo:

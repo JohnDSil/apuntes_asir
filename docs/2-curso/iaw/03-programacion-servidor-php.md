@@ -10,10 +10,10 @@ A diferencia de JavaScript en el navegador, el código PHP se ejecuta **íntegra
 
 ```mermaid
 flowchart LR
-    Browser["Navegador\n(Cliente)"] -->|1. Petición HTTP| Apache["Servidor Apache"]
-    Apache -->|2. Detecta extensión .php| PHPMod["Intérprete PHP\n(mod_php / PHP-FPM)"]
+    Browser["Navegador<br/>(Cliente)"] -->|1. Petición HTTP| Apache["Servidor Apache"]
+    Apache -->|2. Detecta extensión .php| PHPMod["Intérprete PHP<br/>(mod_php / PHP-FPM)"]
     PHPMod -->|3. Lee archivo y ejecuta lógica| Script[("script.php")]
-    PHPMod <-->|4. Opcional: Consultas SQL| DB[(MySQL / MariaDB)]
+    PHPMod <-->|4. Opcional: Consultas SQL| DB[("MySQL / MariaDB")]
     PHPMod -->|5. Devuelve solo HTML puro| Apache
     Apache -->|6. Respuesta HTTP 200 OK| Browser
 ```
@@ -39,8 +39,8 @@ El código PHP se delimita entre las etiquetas `<?php` y `?>`:
 echo "¡Hola mundo desde el servidor!";
 ```
 
-> [!TIP] Buena Práctica de PHP.net
-> En archivos que contienen **únicamente código PHP** (como clases, funciones o scripts de procesamiento), es una recomendación oficial **omitir la etiqueta de cierre `?>`**. Esto evita que se introduzcan espacios en blanco o saltos de línea accidentales al final del archivo que corrompan las cabeceras HTTP (`headers already sent`).
+!!! tip "Buena Práctica de PHP.net"
+    En archivos que contienen **únicamente código PHP** (como clases, funciones o scripts de procesamiento), es una recomendación oficial **omitir la etiqueta de cierre `?>`**. Esto evita que se introduzcan espacios en blanco o saltos de línea accidentales al final del archivo que corrompan las cabeceras HTTP (`headers already sent`).
 
 ### 2.2 Sensibilidad a Mayúsculas y Minúsculas (*Case Sensitivity*)
 - **Variables**: Son **sensibles** a mayúsculas y minúsculas (`$usuario`, `$Usuario` y `$USUARIO` son tres variables completamente distintas).
@@ -204,8 +204,8 @@ Proporciona metadatos del servidor y de la petición HTTP en curso:
 
 ## 7. Validación, Sanitización y Seguridad en Formularios
 
-> [!CAUTION] Regla de Oro de la Administración Web
-> **"Nunca confíes en los datos enviados por el usuario"**. Cualquier parámetro recibido por `$_GET` o `$_POST` puede haber sido manipulado con fines maliciosos (ataques XSS, SQL Injection o desbordamientos).
+!!! danger "Regla de Oro de la Administración Web"
+    **"Nunca confíes en los datos enviados por el usuario"**. Cualquier parámetro recibido por `$_GET` o `$_POST` puede haber sido manipulado con fines maliciosos (ataques XSS, SQL Injection o desbordamientos).
 
 ### 7.1 Comprobación de Existencia con `isset()` y `empty()`
 - `isset($var)`: Devuelve `true` si la variable o clave del array existe y no es `null`.
@@ -229,13 +229,15 @@ echo $comentarioSeguro;
 // El navegador lo muestra como texto normal y NO lo ejecuta como script.
 ```
 
-### 7.3 Limpieza con `trim()` y `stripslashes()`
+### 7.3 Limpieza con `trim()` y escapado de salida HTML
 ```php
-function limpiar_entrada($dato) {
-    $dato = trim($dato);            // Elimina espacios en blanco al inicio y final
-    $dato = stripslashes($dato);     // Elimina barras invertidas de escape (\)
-    $dato = htmlspecialchars($dato, ENT_QUOTES, 'UTF-8');
-    return $dato;
+function limpiar_entrada(string $dato): string {
+    return trim($dato); // Elimina espacios en blanco al inicio y final
+}
+
+// Al imprimir cualquier variable en HTML, aplicar siempre htmlspecialchars():
+function escapar_html(string $dato): string {
+    return htmlspecialchars($dato, ENT_QUOTES, 'UTF-8');
 }
 ```
 
@@ -287,22 +289,26 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     die("ERROR: Método no permitido. Debe enviar los datos mediante el formulario.");
 }
 
-// 2. Extraer y sanitizar las entradas de $_POST
-$usuario = htmlspecialchars(trim($_POST['usuario'] ?? ''), ENT_QUOTES, 'UTF-8');
+// 2. Extraer y limpiar las entradas de $_POST
+$usuario = trim($_POST['usuario'] ?? '');
 $correo  = filter_var(trim($_POST['correo'] ?? ''), FILTER_SANITIZE_EMAIL);
-$rol     = htmlspecialchars(trim($_POST['rol'] ?? ''), ENT_QUOTES, 'UTF-8');
+$rol     = trim($_POST['rol'] ?? '');
+$roles_permitidos = ['operador', 'tecnico', 'auditor'];
 
-// 3. Validación de campos obligatorios
+// 3. Validación de campos obligatorios y lista blanca
 $errores = [];
 
-if (empty($usuario)) {
+if ($usuario === '') {
     $errores[] = "El campo nombre de usuario es obligatorio.";
 }
 if (!filter_var($correo, FILTER_VALIDATE_EMAIL)) {
     $errores[] = "La dirección de correo electrónico no tiene un formato válido.";
 }
+if (!in_array($rol, $roles_permitidos, true)) {
+    $errores[] = "El rol seleccionado no es válido.";
+}
 
-// 4. Generación de respuesta dinámica
+// 4. Generación de respuesta dinámica (escapando siempre al imprimir en HTML)
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -315,7 +321,7 @@ if (!filter_var($correo, FILTER_VALIDATE_EMAIL)) {
         <h3 style="color: red;">Se detectaron los siguientes errores:</h3>
         <ul>
             <?php foreach ($errores as $error): ?>
-                <li><?= $error ?></li>
+                <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
             <?php endforeach; ?>
         </ul>
         <p><a href="registro.html">Volver al formulario</a></p>
@@ -323,10 +329,10 @@ if (!filter_var($correo, FILTER_VALIDATE_EMAIL)) {
         <h3 style="color: green;">¡Usuario registrado con éxito!</h3>
         <table border="1" cellpadding="6">
             <tr><th>Campo</th><th>Valor Almacenado</th></tr>
-            <tr><td>Usuario</td><td><?= $usuario ?></td></tr>
-            <tr><td>Email</td><td><?= $correo ?></td></tr>
-            <tr><td>Perfil</td><td><?= $rol ?></td></tr>
-            <tr><td>IP de origen</td><td><?= $_SERVER['REMOTE_ADDR'] ?></td></tr>
+            <tr><td>Usuario</td><td><?= htmlspecialchars($usuario, ENT_QUOTES, 'UTF-8') ?></td></tr>
+            <tr><td>Email</td><td><?= htmlspecialchars($correo, ENT_QUOTES, 'UTF-8') ?></td></tr>
+            <tr><td>Perfil</td><td><?= htmlspecialchars($rol, ENT_QUOTES, 'UTF-8') ?></td></tr>
+            <tr><td>IP de origen</td><td><?= htmlspecialchars($_SERVER['REMOTE_ADDR'] ?? '', ENT_QUOTES, 'UTF-8') ?></td></tr>
             <tr><td>Fecha/Hora</td><td><?= date("Y-m-d H:i:s") ?></td></tr>
         </table>
     <?php endif; ?>

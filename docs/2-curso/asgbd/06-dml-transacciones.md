@@ -1,4 +1,4 @@
-# 5. Manipulación de Datos (DML) y Transacciones ACID
+# 6. Manipulación de Datos (DML) y Transacciones ACID
 
 El lenguaje de manipulación de datos (**DML - Data Manipulation Language**) comprende las sentencias destinadas a alterar el estado de la información almacenada en una base de datos: inserción (**`INSERT`**), actualización (**`UPDATE`**) y eliminación (**`DELETE`**), bajo el control de transacciones seguras (**`COMMIT`** y **`ROLLBACK`**).
 
@@ -9,24 +9,39 @@ El lenguaje de manipulación de datos (**DML - Data Manipulation Language**) com
 Permite añadir nuevas filas a una tabla existente.
 
 ### Sintaxis y Modalidades:
-```sql
--- 1. Inserción indicando columnas (Recomendado: desacoplado del orden físico de la tabla)
-INSERT INTO empleados (emp_no, apellido, oficio, dir, fecha_alt, salario, comision, dept_no)
-VALUES (1000, 'QUEVEDO', 'ANALISTA', 7782, CURDATE(), 3000, 0, 40);
 
--- 2. Inserción posicional sin nombres de columna (Requiere valores para TODAS las columnas en orden)
-INSERT INTO empleados
-VALUES (1000, 'QUEVEDO', 'ANALISTA', 7782, CURDATE(), 3000, 0, 40);
+=== "MySQL / MariaDB"
+    ```sql
+    -- 1. Inserción indicando columnas (Recomendado: desacoplado del orden físico de la tabla)
+    INSERT INTO empleados (emp_no, apellido, oficio, dir, fecha_alt, salario, comision, dept_no)
+    VALUES (1000, 'QUEVEDO', 'ANALISTA', 7782, CURDATE(), 3000, 0, 40);
 
--- 3. Inserción múltiple de varias filas en una única sentencia (Mayor rendimiento de red y disco)
-INSERT INTO empleados (emp_no, apellido, oficio, salario, dept_no) VALUES
-  (1001, 'FERNÁNDEZ', 'PROGRAMADOR', 2000, 40),
-  (1002, 'ALONSO',    'ADMINISTRADOR', 3000, 40);
-```
+    -- 2. Inserción posicional sin nombres de columna (Requiere valores para TODAS las columnas en orden)
+    INSERT INTO empleados
+    VALUES (1000, 'QUEVEDO', 'ANALISTA', 7782, CURDATE(), 3000, 0, 40);
 
-> [!IMPORTANT] **Reglas de inserción y restricciones NOT NULL**
-> - Los valores suministrados deben coincidir estrictamente en **número y tipo de dato** con la definición de la tabla.
-> - Si se omiten columnas en la cláusula `INSERT`, la base de datos les asignará el valor `NULL` (o su valor `DEFAULT` si estuviera configurado). Si la columna se definió con la restricción `NOT NULL` y no tiene `DEFAULT`, la orden `INSERT` fallará de inmediato.
+    -- 3. Inserción múltiple de varias filas en una única sentencia (Mayor rendimiento de red y disco)
+    INSERT INTO empleados (emp_no, apellido, oficio, salario, dept_no) VALUES
+      (1001, 'FERNÁNDEZ', 'PROGRAMADOR', 2000, 40),
+      (1002, 'ALONSO',    'ADMINISTRADOR', 3000, 40);
+    ```
+
+=== "Oracle Database (18c / 21c XE)"
+    ```sql
+    -- 1. Inserción indicando columnas (en Oracle la fecha actual es SYSDATE)
+    INSERT INTO empleados (emp_no, apellido, oficio, dir, fecha_alt, salario, comision, dept_no)
+    VALUES (1000, 'QUEVEDO', 'ANALISTA', 7782, SYSDATE, 3000, 0, 40);
+
+    -- 2. Inserción múltiple en Oracle 18c/21c (INSERT ALL ... SELECT 1 FROM DUAL)
+    INSERT ALL
+      INTO empleados (emp_no, apellido, oficio, salario, dept_no) VALUES (1001, 'FERNÁNDEZ', 'PROGRAMADOR', 2000, 40)
+      INTO empleados (emp_no, apellido, oficio, salario, dept_no) VALUES (1002, 'ALONSO', 'ADMINISTRADOR', 3000, 40)
+    SELECT 1 FROM DUAL;
+    ```
+
+!!! info "Reglas de inserción y restricciones NOT NULL"
+    - Los valores suministrados deben coincidir estrictamente en **número y tipo de dato** con la definición de la tabla.
+    - Si se omiten columnas en la cláusula `INSERT`, la base de datos les asignará el valor `NULL` (o su valor `DEFAULT` si estuviera configurado). Si la columna se definió con la restricción `NOT NULL` y no tiene `DEFAULT`, la orden `INSERT` fallará de inmediato.
 
 ### Consultas de Datos Anexados (`INSERT ... SELECT`)
 Permite introducir un conjunto de registros provenientes de otra fuente o combinar datos conocidos con información extraída dinámicamente de la base de datos:
@@ -68,17 +83,17 @@ SET columna1 = valor1, columna2 = valor2, ...
 WHERE condicion;
 ```
 
-> [!CAUTION] **Regla de supervivencia: La cláusula WHERE es crítica**
-> Si se ejecuta un `UPDATE` sin cláusula `WHERE`, **se sobrescribirá el valor en todas las filas de la tabla sin posibilidad de distinción**.
+!!! danger "Regla de supervivencia: La cláusula WHERE es crítica"
+    Si se ejecuta un `UPDATE` sin cláusula `WHERE`, **se sobrescribirá el valor en todas las filas de la tabla sin posibilidad de distinción**.
 
 ### Consultas de Actualización con Subconsultas
-Las subconsultas pueden utilizarse tanto para calcular el nuevo valor asignado en el `SET` como para filtrar las filas afectadas en el `WHERE`:
+Las subconsultas pueden utilizarse tanto para calcular el nuevo valor asignado en el `SET` como para filtrar las filas afectadas en el `WHERE` *(ejemplos sobre Oracle Database; en MySQL/MariaDB una subconsulta directa sobre la misma tabla que se actualiza en `UPDATE` produce el error `1093` y requiere envolverla en una tabla derivada o usar `JOIN`)*:
 
 ```sql
 -- 1. Subconsulta en SET (debe devolver un único valor escalar compatible):
 UPDATE emp
 SET sal = (SELECT MAX(sal) FROM emp)
-WHERE empno = 7082;
+WHERE empno = 7782;
 
 -- 2. Subconsulta en WHERE:
 UPDATE emp
@@ -136,7 +151,7 @@ Una **transacción** es una secuencia de una o más instrucciones SQL que forman
 
 ```mermaid
 flowchart TD
-    Inicio["1. START TRANSACTION / BEGIN"] --> Op1["Operación 1: Descontar 500 € a Cuenta A"]
+    Inicio["1. Inicio de transacción<br/>(START TRANSACTION en MySQL / implícito en Oracle)"] --> Op1["Operación 1: Descontar 500 € a Cuenta A"]
     Op1 --> Op2["Operación 2: Abonar 500 € a Cuenta B"]
     Op2 --> Check{"¿Todo correcto y sin caídas?"}
     Check -->|"SÍ"| Commit["COMMIT (Consolida cambios en disco)"]
@@ -153,12 +168,12 @@ flowchart TD
 
 ### Comandos de Control Transaccional
 
-- **`START TRANSACTION` (o `BEGIN`):** Inicia explícitamente el bloque transaccional.
+- **`START TRANSACTION` (o `BEGIN`):** Inicia explícitamente el bloque transaccional en MySQL/MariaDB y PostgreSQL *(en Oracle la transacción comienza implícitamente con la primera sentencia DML, sin `START TRANSACTION`)*.
 - **`COMMIT`:** Valida y hace permanentes todos los cambios en el motor de almacenamiento.
-- **`ROLLBACK`:** Cancela y desase todas las modificaciones efectuadas desde el inicio de la transacción, devolviendo la base de datos a su estado original intacto.
+- **`ROLLBACK`:** Cancela y deshace todas las modificaciones efectuadas desde el inicio de la transacción, devolviendo la base de datos a su estado original intacto.
 
 ```sql
--- Caso de estudio: Transferencia bancaria segura
+-- Caso de estudio: Transferencia bancaria segura (sintaxis MySQL / MariaDB)
 START TRANSACTION;
 
 -- Paso 1: Restar saldo a la cuenta de origen
@@ -186,21 +201,26 @@ COMMIT;
 En Oracle SQL*Plus e iSQL*Plus el comportamiento transaccional difiere de otros motores:
 
 1. **Parámetro `AUTOCOMMIT`:** Por defecto se encuentra en **`OFF`**. Por tanto, las operaciones `INSERT`, `UPDATE` y `DELETE` **no se consolidan en la base de datos hasta que el usuario ejecute explícitamente `COMMIT`**.
-   - Para consultar el estado actual:
-     ```sql
-     SHOW AUTOCOMMIT;
-     ```
-   - Para activar la confirmación automática:
-     ```sql
-     SET AUTOCOMMIT ON;
-     ```
 
-2. **Órdenes SQL que fuerzan un `COMMIT` Implícito:**
-   En Oracle existen sentencias que confirman de manera automática e irrevocable cualquier transacción pendiente antes de ejecutarse:
-   - **Cierre y desconexión de sesión:** `QUIT`, `EXIT`, `CONNECT`, `DISCONNECT`.
-   - **Sentencias DDL:** `CREATE TABLE`, `DROP TABLE`, `CREATE VIEW`, `DROP VIEW`, `ALTER`.
-   - **Sentencias DCL:** `GRANT`, `REVOKE`.
-   - **Auditoría:** `AUDIT`, `NOAUDIT`.
+    - Para consultar el estado actual:
+
+        ```sql
+        SHOW AUTOCOMMIT;
+        ```
+
+    - Para activar la confirmación automática:
+
+        ```sql
+        SET AUTOCOMMIT ON;
+        ```
+
+2. **Órdenes y comandos que fuerzan un `COMMIT` Implícito:**
+    En Oracle existen sentencias SQL (y comandos de sesión del cliente SQL*Plus) que confirman de manera automática e irrevocable cualquier transacción pendiente:
+
+    - **Comandos de sesión en el cliente SQL*Plus:** `QUIT`, `EXIT`, `CONNECT`, `DISCONNECT` (al cerrar normalmente).
+    - **Sentencias DDL:** `CREATE TABLE`, `DROP TABLE`, `CREATE VIEW`, `DROP VIEW`, `ALTER`.
+    - **Sentencias DCL:** `GRANT`, `REVOKE`.
+    - **Auditoría:** `AUDIT`, `NOAUDIT`.
 
 3. **`ROLLBACK` Automático:** Se produce cuando ocurre una caída imprevista del servidor, fallo de comunicaciones o error crítico del sistema antes de haber validado el trabajo con `COMMIT`.
 

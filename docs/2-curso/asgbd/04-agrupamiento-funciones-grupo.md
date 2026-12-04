@@ -1,4 +1,4 @@
-# 3. Funciones de Grupo y Agrupamiento (GROUP BY / HAVING)
+# 4. Funciones de Grupo y Agrupamiento (GROUP BY / HAVING)
 
 Las **funciones de grupo o de agregación** operan sobre conjuntos de filas para calcular un único valor representativo por conjunto (totales, medias, máximos o recuentos).
 
@@ -41,11 +41,12 @@ FROM emp;
 
 ## 2. Tratamiento de Valores Nulos (`NULL`)
 
-> [!WARNING] **Comportamiento por defecto con valores NULL**
-> **Todas las funciones de grupo ignoran automáticamente los valores nulos** de las columnas evaluadas (con la única excepción de `COUNT(*)`).
+!!! warning "Comportamiento por defecto con valores NULL"
+    **Todas las funciones de grupo ignoran automáticamente los valores nulos** de las columnas evaluadas (con la única excepción de `COUNT(*)`).
 
 ### Ejemplo práctico:
 En una empresa con 14 empleados, solo 4 cobran comisión (`comm`):
+
 - `COUNT(*)` devuelve **14** (total de filas).
 - `COUNT(comm)` devuelve **4** (solo filas con comisión informada).
 - `AVG(comm)` sumará las 4 comisiones y dividirá entre **4** (resultado: $550$).
@@ -86,7 +87,7 @@ flowchart LR
     end
     Registros -->|"GROUP BY deptno"| Agrupado
     subgraph Agrupado ["Subtotales por Departamento"]
-        G1["Dept 10 -> AVG(sal) = 2916.66"]
+        G1["Dept 10 -> AVG(sal) = 2916.67"]
         G2["Dept 20 -> AVG(sal) = 2175.00"]
         G3["Dept 30 -> AVG(sal) = 1566.67"]
     end
@@ -138,18 +139,18 @@ flowchart TD
 | **`WHERE`** | **Antes** de agrupar las filas. | ❌ **PROHIBIDO** (`ORA-00934`) | Excluir registros que no deben intervenir en el cálculo. |
 | **`HAVING`** | **Después** de formar los grupos y calcular agregados. | ✅ **SÍ** | Excluir grupos enteros según el resultado de su función agregada. |
 
-> [!TIP] **¿Cuándo poner la condición en WHERE o en HAVING?**
-> - Si la condición recae sobre un **atributo de un registro individual**, se debe colocar obligatoriamente en el **`WHERE`**.
-> - Si la condición recae sobre un **atributo del grupo de registros o una función agregada**, se debe colocar en el **`HAVING`**.
+!!! tip "¿Cuándo poner la condición en WHERE o en HAVING?"
+    - Si la condición recae sobre un **atributo de un registro individual**, se debe colocar obligatoriamente en el **`WHERE`**.
+    - Si la condición recae sobre un **atributo del grupo de registros o una función agregada**, se debe colocar en el **`HAVING`**.
 
 ### Orden Oficial de Evaluación del Motor SQL
 En tiempo de ejecución, el motor relacional procesa las cláusulas en el siguiente orden estricto:
 
 ```mermaid
 flowchart LR
-    P1["1. WHERE\n(Selecciona filas individuales)"] --> P2["2. GROUP BY\n(Agrupa filas en tabla temporal)"]
-    P2 --> P3["3. HAVING\n(Selecciona grupos de la temporal)"]
-    P3 --> P4["4. ORDER BY\n(Ordena los grupos resultantes)"]
+    P1["1. WHERE<br/>(Selecciona filas individuales)"] --> P2["2. GROUP BY<br/>(Agrupa filas en tabla temporal)"]
+    P2 --> P3["3. HAVING<br/>(Selecciona grupos de la temporal)"]
+    P3 --> P4["4. ORDER BY<br/>(Ordena los grupos resultantes)"]
 ```
 
 ---
@@ -161,7 +162,7 @@ flowchart LR
 SELECT deptno, AVG(sal)
 FROM emp
 GROUP BY deptno
-HAVING AVG(sal) >= (SELECT AVG(sal) FROM emp);
+HAVING AVG(sal) > (SELECT AVG(sal) FROM emp);
 ```
 
 2. **Departamentos con mayor número de empleados (agregación sobre subconsulta):**

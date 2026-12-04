@@ -7,12 +7,12 @@ Configuración, diagnóstico y securización de servicios de red en entornos Lin
 ## 🌍 Servidor DNS (Bind9)
 
 - Archivos principales en `/etc/bind/`:
-  - `named.conf.options`: Reenviadores (forwarders) y opciones de consulta.
-  - `named.conf.local`: Declaración de zonas directas e inversas.
-  - `/etc/bind/db.midominio.lan`: Registros de zona (SOA, NS, A, CNAME, MX).
+    - `named.conf.options`: Reenviadores (forwarders) y opciones de consulta.
+    - `named.conf.local`: Declaración de zonas directas e inversas.
+    - `/etc/bind/db.midominio.lan`: Registros de zona (SOA, NS, A, CNAME, MX).
 
-```text
-; Comprobación de sintaxis de configuración y zonas
+```bash
+# Comprobación de sintaxis de configuración y zonas
 named-checkconf
 named-checkzone midominio.lan /etc/bind/db.midominio.lan
 ```
@@ -23,7 +23,8 @@ named-checkzone midominio.lan /etc/bind/db.midominio.lan
 
 - Configuración de subred, rangos de asignación dinámica y reservas por dirección MAC.
 - Verificación del estado del servicio:
-  ```bash
-  systemctl status isc-dhcp-server
-  journalctl -u isc-dhcp-server -f
-  ```
+
+    ```bash
+    systemctl status isc-dhcp-server
+    journalctl -u isc-dhcp-server -f
+    ```

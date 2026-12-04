@@ -12,10 +12,10 @@ En la administración de sistemas operativos coexisten cuatro herramientas compl
 flowchart TD
     Inicio["¿Cuándo debe ejecutarse la tarea?"]
 
-    Inicio -->|Una sola vez en el futuro| AT["at / atd\n(Ejecución diferida puntual)"]
-    Inicio -->|Periódicamente en servidores 24/7| CRON["cron / crontab\n(Minutos, horas, días precisos)"]
-    Inicio -->|Periódicamente en equipos que se apagan| ANACRON["anacron\n(Frecuencia en días + retardo al arranque)"]
-    Inicio -->|En sesiones de usuario modernas / GUI| TIMERS["systemd user timers\n(Control de dependencias, logs journal y Wayland/X11)"]
+    Inicio -->|Una sola vez en el futuro| AT["at / atd<br/>(Ejecución diferida puntual)"]
+    Inicio -->|Periódicamente en servidores 24/7| CRON["cron / crontab<br/>(Minutos, horas, días precisos)"]
+    Inicio -->|Periódicamente en equipos que se apagan| ANACRON["anacron<br/>(Frecuencia en días + retardo al arranque)"]
+    Inicio -->|En sesiones de usuario modernas / GUI| TIMERS["systemd user timers<br/>(Control de dependencias, logs journal y Wayland/X11)"]
 ```
 
 ---
@@ -56,7 +56,7 @@ warning: commands will be executed using /bin/sh
 at> /usr/local/bin/backup_diario.sh
 at> sync
 at> <EOT>  # Pulsar Ctrl + D
-job 4 at Fri Nov 14 22:30:00 2026
+job 4 at Sat Nov 14 22:30:00 2026
 ```
 
 #### Modo No Interactivo (Script o Tubería)
@@ -102,9 +102,9 @@ flowchart TD
     CheckDeny -->|No| SoloRoot["SOLO root TIENE PERMISO"]
 ```
 
-> [!IMPORTANT] Precedencia de Seguridad
-> - Si existe `/etc/at.allow`, el archivo `/etc/at.deny` es **completamente ignorado**. Solo pueden usar `at` los usuarios especificados explícitamente en `at.allow`.
-> - Si un usuario está presente simultáneamente en ambos ficheros, **prevalece `at.allow`**.
+!!! info "Precedencia de Seguridad"
+    - Si existe `/etc/at.allow`, el archivo `/etc/at.deny` es **completamente ignorado**. Solo pueden usar `at` los usuarios especificados explícitamente en `at.allow`.
+    - Si un usuario está presente simultáneamente en ambos ficheros, **prevalece `at.allow`**.
 
 ---
 
@@ -140,8 +140,8 @@ sudo crontab -u operador1 -l
 sudo crontab -u operador1 -e
 ```
 
-> [!WARNING] Carga de Ficheros en Crontab
-> Si ejecutas `crontab fichero.txt`, el contenido de ese fichero **reemplazará completamente** todas las tareas que el usuario tuviese programadas previamente, sin pedir confirmación.
+!!! warning "Carga de Ficheros en Crontab"
+    Si ejecutas `crontab fichero.txt`, el contenido de ese fichero **reemplazará completamente** todas las tareas que el usuario tuviese programadas previamente, sin pedir confirmación.
 
 ---
 
@@ -205,19 +205,22 @@ Una línea de `crontab` de usuario consta de **5 campos temporales** seguidos de
 
 1. **Utilizar siempre rutas absolutas**: El entorno de cron solo define un `$PATH` elemental (`/usr/bin:/bin`). Nunca invoques `backup.sh` directamente; utiliza siempre `/root/scripts/backup.sh` y binarios con su ruta (`/usr/bin/curl`).
 2. **Redirección de salidas obligatoria**: Si un comando emite texto por `stdout` o `stderr` y no se redirige, `cron` intentará enviarlo por correo local (`mailx` / `/var/mail/usuario`). Si el servidor de correo local no está configurado, se acumularán avisos de error.
-   ```bash
-   # Redireccionar salida y errores a un log:
-   * * * * * /ruta/script.sh >> /var/log/script.log 2>&1
 
-   # Descartar toda salida:
-   * * * * * /ruta/script.sh > /dev/null 2>&1
-   ```
+    ```bash
+    # Redireccionar salida y errores a un log:
+    * * * * * /ruta/script.sh >> /var/log/script.log 2>&1
+
+    # Descartar toda salida:
+    * * * * * /ruta/script.sh > /dev/null 2>&1
+    ```
+
 3. **Definir variables al inicio del crontab**:
-   ```bash
-   SHELL=/bin/bash
-   PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
-   MAILTO=admin@empresa.com
-   ```
+
+    ```bash
+    SHELL=/bin/bash
+    PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+    MAILTO=admin@empresa.com
+    ```
 
 ---
 
@@ -247,15 +250,17 @@ La orden `run-parts --report /ruta/directorio` ejecuta de manera secuencial todo
 - `/etc/cron.monthly/`: Tareas mensuales.
 - `/etc/cron.d/`: Ficheros de tareas complementarios (formato `/etc/crontab`).
 
-> [!CAUTION] Reglas Estrictas de `run-parts`
-> Para que `run-parts` reconozca y ejecute un script:
-> 1. Debe tener **permiso de ejecución** (`chmod +x /etc/cron.daily/backup`).
-> 2. **NO DEBE TENER EXTENSIÓN**. Archivos llamados `backup.sh`, `script.py` o `tarea.bash` **serán ignorados silenciosamente**. El nombre solo puede contener caracteres alfanuméricos, guiones y barras bajas (`[a-zA-Z0-9_-]`).
+!!! danger "Reglas Estrictas de `run-parts`"
+    Para que `run-parts` reconozca y ejecute un script:
+
+    1. Debe tener **permiso de ejecución** (`chmod +x /etc/cron.daily/backup`).
+    2. **NO DEBE TENER EXTENSIÓN**. Archivos llamados `backup.sh`, `script.py` o `tarea.bash` **serán ignorados silenciosamente**. El nombre solo puede contener caracteres alfanuméricos, guiones y barras bajas (`[a-zA-Z0-9_-]`).
 
 ### 6.3 Caso Práctico Empresarial (Vanecar S.L.)
 
 La empresa *Vanecar S.L.* necesita automatizar dos tareas clave en su servidor Debian:
-1. Registrar diariamente a medianoche la lista de usuarios con sesión abierta en `/var/log/vanecar_usuarios.log`.
+
+1. Registrar diariamente la lista de usuarios con sesión abierta en `/var/log/vanecar_usuarios.log` (mediante `cron.daily`, ejecutado en la franja diaria del sistema, o en `/etc/cron.d/` si se exigiera una hora exacta como las `00:00`).
 2. Realizar una copia de seguridad semanal de la base de datos de producción ubicada en `/srv/ventas/` comprimida en `/backup/`.
 
 #### Solución Implementada:

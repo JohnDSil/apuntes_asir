@@ -6,7 +6,7 @@ Apuntes y comandos fundamentales sobre instalación, configuración y administra
 
 ## 🐧 Comandos básicos de GNU/Linux
 
-### Navegación y permisos
+### Permisos, disco y memoria
 ```bash
 # Permisos y propietarios
 chmod 755 script.sh
@@ -33,7 +33,8 @@ kill -9 <PID>
 - **Active Directory Domain Services (AD DS):** Instalación de rol de controlador de dominio y creación de Unidades Organizativas (OU).
 - **Directivas de Grupo (GPO):** Configuración de políticas de seguridad para usuarios y equipos de dominio.
 - **PowerShell básico:**
-  ```powershell
-  Get-Service | Where-Object {$_.Status -eq "Running"}
-  Get-ADUser -Filter *
-  ```
+
+    ```powershell
+    Get-Service | Where-Object {$_.Status -eq "Running"}
+    Get-ADUser -Filter *
+    ```

@@ -26,9 +26,9 @@ La ingeniería social no busca vulnerabilidades en el código, sino en la **psic
 
 ```mermaid
 flowchart LR
-    R["1. Reconocimiento (OSINT)\nInvestigar a la víctima en redes/web"] --> I["2. Infiltración\nGanarse su confianza haciéndose pasar por alguien creíble"]
-    I --> E["3. Explotación\nPedir datos, accesos o que pinche un enlace"]
-    E --> D["4. Desaparición\nBorrar el rastro antes de ser descubierto"]
+    R["1. Reconocimiento (OSINT)<br/>Investigar a la víctima en redes/web"] --> I["2. Infiltración<br/>Ganarse su confianza haciéndose pasar por alguien creíble"]
+    I --> E["3. Explotación<br/>Pedir datos, accesos o que pinche un enlace"]
+    E --> D["4. Desaparición<br/>Borrar el rastro antes de ser descubierto"]
 ```
 
 ### 1.1 Catálogo de Técnicas de Ingeniería Social
@@ -39,7 +39,7 @@ flowchart LR
 | :--- | :--- | :--- | :--- |
 | **Phishing** | Correo electrónico masivo | Suplanta la imagen de bancos, mensajerías o servicios para robar claves o infectar. | Email falso de Correos: *"Pague 2€ de tasas para liberar su paquete"*. |
 | **Spear Phishing** | Correo personalizado | Ataque dirigido a una víctima concreta investigada previamente con fuentes abiertas (OSINT). | Email al contable citando el número real de una factura que la empresa espera. |
-| **Whaling** | Correo a la alta dirección | *Phishing* dirigido exclusivamente a directores generales, CEOs o altos cargos. | Correo simulando ser el presidente de la junta ordenando una compra confidencial. |
+| **Whaling** | Correo a la alta dirección | *Phishing* dirigido exclusivamente a directores generales, CEOs o altos cargos. | Correo dirigido al CEO simulando una citación judicial confidencial para que abra un adjunto malicioso. |
 | **Vishing** | Llamada telefónica (voz) | El atacante finge ser técnico informático o empleado del banco para pedir códigos SMS/MFA. | *"Le llamamos de soporte de Microsoft, su PC está enviando virus"*. |
 | **Smishing** | Mensajes SMS / WhatsApp | Mensajería móvil con enlaces a portales fraudulentos o descargas de malware. | *"Su cuenta bancaria ha sido bloqueada. Verifíquela en este enlace"*. |
 | **Baiting** | Soporte físico ("Cebo") | Dejar un pendrive o disco infectado en un lugar concurrido para que alguien lo enchufe. | Un USB abandonado en el aparcamiento con la etiqueta *"Sueldos_Direccion_2026.xlsx"*. |
@@ -66,9 +66,9 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    CWE["CWE (Common Weakness Enumeration)\nCategoría / Tipo de fallo abstracto\nEj: CWE-89 (Inyección SQL)"]
-    CVE["CVE (Common Vulnerabilities and Exposures)\nInstancia concreta en un software real\nEj: CVE-2021-44228 (Log4Shell en Apache)"]
-    CVSS["CVSS (Common Vulnerability Scoring System)\nPuntuación numérica de gravedad (0.0 a 10.0)\nEj: CVSS 9.8 (Crítica)"]
+    CWE["CWE (Common Weakness Enumeration)<br/>Categoría / Tipo de fallo abstracto<br/>Ej: CWE-89 (Inyección SQL)"]
+    CVE["CVE (Common Vulnerabilities and Exposures)<br/>Instancia concreta en un software real<br/>Ej: CVE-2021-44228 (Log4Shell en Apache Log4j)"]
+    CVSS["CVSS (Common Vulnerability Scoring System)<br/>Puntuación numérica de gravedad (0.0 a 10.0)<br/>Ej: CVSS 10.0 (Crítica)"]
 
     CWE -->|"Es la categoría de"| CVE
     CVE -->|"Se califica con"| CVSS
@@ -90,8 +90,8 @@ Un **Rootkit** no busca únicamente infectar, sino conseguir acceso de nivel `ro
 
 ```mermaid
 flowchart LR
-    A["Proceso Normal:\nps / ls"] --> B["¿Hay Rootkit?\nEl rootkit intercepta la llamada al sistema"]
-    B --> C["El kernel manipulado oculta sus procesos,\nsus ficheros y sus puertos de red"]
+    A["Proceso Normal:<br/>ps / ls"] --> B["¿Hay Rootkit?<br/>El rootkit intercepta la llamada al sistema"]
+    B --> C["El kernel manipulado oculta sus procesos,<br/>sus ficheros y sus puertos de red"]
     C --> D["El administrador ve un sistema aparentemente 'limpio'"]
 ```
 
@@ -101,8 +101,8 @@ flowchart LR
 - **Kernel**: Se instala como módulo del núcleo (`LKM`) o parchea la tabla de llamadas al sistema (`sys_call_table`). **El propio sistema operativo miente al administrador**.
 - **Bootkit / Firmware**: Infecta la BIOS/UEFI o el Master Boot Record (MBR). Sobrevive incluso al formateo y reinstalación completa del sistema operativo.
 
-> [!CAUTION] Regla de Oro Forense ante Rootkits
-> Si sospechas que un servidor tiene un rootkit de nivel kernel, **no puedes confiar en ningún comando ejecutado dentro de ese servidor**. Debes apagarlo, extraer el disco y analizarlo desde un **Live CD / USB limpio externo**.
+!!! danger "Regla de Oro Forense ante Rootkits"
+    Si sospechas que un servidor tiene un rootkit de nivel kernel, **no puedes confiar en ningún comando ejecutado dentro de ese servidor**. Primero aísla el equipo de la red y, si se requiere un análisis forense completo (siguiendo el orden de volatilidad, RFC 3227), adquiere un **volcado de la memoria RAM** antes de apagarlo; después desconecta la alimentación, extrae el disco y clónalo/analízalo desde un **Live CD / USB limpio externo** con bloqueador de escritura.
 
 ---
 
@@ -112,8 +112,8 @@ flowchart LR
 flowchart TD
     INET["🌐 INTERNET (Zona No Confiable)"]
     FW["🛡️ Cortafuegos Perimetral (UFW / iptables) + IPS"]
-    DMZ["📦 DMZ (Zona Desmilitarizada)\nServidor Web, Correo, DNS\n(Accesible desde fuera; aislada de la LAN)"]
-    LAN["🏢 RED INTERNA PRIVADA (LAN)\nVLAN Administración | VLAN Usuarios | VLAN Base de Datos\n(Completamente aislada de Internet)"]
+    DMZ["📦 DMZ (Zona Desmilitarizada)<br/>Servidor Web, Correo, DNS<br/>(Accesible desde fuera; aislada de la LAN)"]
+    LAN["🏢 RED INTERNA PRIVADA (LAN)<br/>VLAN Administración | VLAN Usuarios | VLAN Base de Datos<br/>(Completamente aislada de Internet)"]
 
     INET --> FW
     FW --> DMZ
@@ -174,23 +174,23 @@ flowchart TD
 
 ### 5.2 La Cadena de Custodia
 
-> [!IMPORTANT] ¿Qué es la Cadena de Custodia?
-> Es el **registro cronológico e ininterrumpido** que documenta quién tuvo acceso a cada evidencia electrónica, en qué fecha y hora exactas, con qué propósito y bajo qué medidas de custodia.
-> 
-> Si la cadena de custodia se rompe o contiene incongruencias, **el juez declarará la prueba nula**, independientemente de lo concluyente que sea el informe técnico.
+!!! info "¿Qué es la Cadena de Custodia?"
+    Es el **registro cronológico e ininterrumpido** que documenta quién tuvo acceso a cada evidencia electrónica, en qué fecha y hora exactas, con qué propósito y bajo qué medidas de custodia.
+
+    Si la cadena de custodia se rompe o contiene incongruencias, **el juez declarará la prueba nula**, independientemente de lo concluyente que sea el informe técnico.
 
 ```mermaid
 flowchart LR
-    A["DISCO ORIGINAL DEL SERVIDOR\n(Se guarda precintado en bolsa antiestática)"] 
-    B["COPIA BIT A BIT (CLON FORENSE)\nHerramientas: dd, dc3dd, FTK Imager"] 
-    C["CÁLCULO DEL HASH SHA-256\nEl hash del clon DEBE ser idéntico al original"]
+    A["DISCO ORIGINAL DEL SERVIDOR<br/>(Se guarda precintado en bolsa antiestática)"] 
+    B["COPIA BIT A BIT (CLON FORENSE)<br/>Herramientas: dd, dc3dd, FTK Imager"] 
+    C["CÁLCULO DEL HASH SHA-256<br/>El hash del clon DEBE ser idéntico al original"]
 
     A -->|"Se clona mediante bloqueador de escritura"| B
     B --> C
 ```
 
-> [!CAUTION] Regla Inquebrantable del Perito Informático
-> **NUNCA se analiza ni se enciende el disco original incautado**. Siempre se coloca un bloqueador de escritura por hardware (*write-blocker*), se extrae una imagen bit a bit (`dd` / `dc3dd`), se comprueba que el hash del clon coincide exactamente con el original, y se trabaja **únicamente sobre copias de la imagen forense**.
+!!! danger "Regla Inquebrantable del Perito Informático"
+    **NUNCA se analiza ni se enciende el disco original incautado**. Siempre se coloca un bloqueador de escritura por hardware (*write-blocker*), se extrae una imagen bit a bit (`dd` / `dc3dd`), se comprueba que el hash del clon coincide exactamente con el original, y se trabaja **únicamente sobre copias de la imagen forense**.
 
 ---
 
@@ -209,7 +209,7 @@ flowchart LR
 ## ❓ Test de Autoevaluación
 
 ??? question "Un empleado de contabilidad recibe un correo supuestamente de su director general pidiéndole con máxima urgencia que transfiera 50.000 € a una cuenta desconocida para cerrar un contrato confidencial. ¿Qué tipo exacto de ataque es?"
-    **Respuesta**: Es un ataque de **Whaling** (o fraude del CEO), que es una variante especializada de *Spear Phishing* dirigida a personal con acceso a fondos económicos o a la alta dirección.
+    **Respuesta**: Es un **Fraude del CEO / BEC (*Business Email Compromise*)**, una variante de **Spear Phishing** dirigida a personal con acceso a pagos. (Si el correo estuviera dirigido a engañar al propio CEO o a un alto directivo como víctima, hablaríamos estrictamente de **Whaling**).
 
 ??? question "¿Por qué una vulnerabilidad con puntuación CVSS 9.5 (Crítica) en un servidor de laboratorio interno puede tener menos riesgo real para la empresa que una de CVSS 6.0 en el servidor web público?"
     **Respuesta**: Porque el **Riesgo** no es solo la severidad técnica de la vulnerabilidad, sino la **Probabilidad de explotación $\times$ Impacto**. El servidor interno aislado no tiene conectividad directa desde Internet (probabilidad de ataque muy baja), mientras que el servidor web público está expuesto 24/7 a escaneos y ataques continuos de cualquier persona en el mundo.

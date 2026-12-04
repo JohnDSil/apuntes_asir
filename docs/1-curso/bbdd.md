@@ -4,7 +4,7 @@ Diseño conceptual, lógico y físico de bases de datos relacionales, lenguaje S
 
 ---
 
-## 💾 Consultas SQL (DML)
+## 💾 Lenguaje SQL (DDL y DML)
 
 ```sql
 -- Creación de tabla con clave foránea
@@ -21,7 +21,7 @@ CREATE TABLE empleados (
     FOREIGN KEY (id_dept) REFERENCES departamentos(id_dept)
 );
 
--- Consultas con JOIN
+-- Consulta con JOIN
 SELECT e.nombre, e.salario, d.nombre AS departamento
 FROM empleados e
 INNER JOIN departamentos d ON e.id_dept = d.id_dept

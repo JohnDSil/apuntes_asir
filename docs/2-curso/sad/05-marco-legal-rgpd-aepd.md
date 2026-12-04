@@ -1,4 +1,4 @@
-# UT5: Marco Legal — RGPD, LOPD y AEPD
+# UT5: Marco Legal — RGPD, LOPDGDD y AEPD
 
 <span class="badge badge-exam">Marco Legal y Normativo</span>
 <span class="badge badge-theory">Obligaciones del Sysadmin</span>
@@ -27,9 +27,9 @@ Al finalizar el estudio de esta unidad deberás ser capaz de:
 
 ```mermaid
 flowchart TD
-    EU["1. UNIÓN EUROPEA\nReglamento (UE) 2016/679 — RGPD\nAplicación directa en todos los Estados miembros desde mayo 2018"]
-    ES["2. ESPAÑA\nLey Orgánica 3/2018 — LOPDGDD\nAdapta el RGPD y añade garantías de derechos digitales laborales"]
-    SECT["3. LEYES SECTORIALES Y ENS\n• RD 311/2022 (Esquema Nacional de Seguridad)\n• Ley 2/2023 (Canales de denuncia)\n• Ley 25/2007 (Retención de tráfico de operadores)"]
+    EU["1. UNIÓN EUROPEA<br/>Reglamento (UE) 2016/679 — RGPD<br/>Aplicación directa en todos los Estados miembros desde mayo 2018"]
+    ES["2. ESPAÑA<br/>Ley Orgánica 3/2018 — LOPDGDD<br/>Adapta el RGPD y añade garantías de derechos digitales laborales"]
+    SECT["3. LEYES SECTORIALES Y ENS<br/>• RD 311/2022 (Esquema Nacional de Seguridad)<br/>• Ley 2/2023 (Canales de denuncia)<br/>• Ley 25/2007 (Retención de tráfico de operadores)"]
 
     EU --> ES --> SECT
 ```
@@ -37,7 +37,7 @@ flowchart TD
 | Norma | Nombre y Alcance | Relevancia para el Administrador |
 | :--- | :--- | :--- |
 | **RGPD (UE 2016/679)** | Reglamento General de Protección de Datos | Norma suprema en toda la UE. Fija las multas, los principios, las bases jurídicas y los derechos. |
-| **LOPDGDD (LO 3/2018)** | Ley Orgánica de Protección de Datos y Derechos Digitales | Adapta el RGPD en España. Regula los derechos digitales de los trabajadores (desconexión digital, control de dispositivos, cámaras). |
+| **LOPDGDD (LO 3/2018)** | Ley Orgánica de Protección de Datos Personales y Garantía de los Derechos Digitales | Adapta el RGPD en España. Regula los derechos digitales de los trabajadores (desconexión digital, control de dispositivos, cámaras). |
 | **RD 311/2022 (ENS)** | Esquema Nacional de Seguridad | Requisitos obligatorios de seguridad en las Administraciones Públicas y sus proveedores tecnológicos. |
 | **Ley 2/2023** | Protección del informante (*Whistleblowing*) | Obliga a implantar canales de denuncia internos y anónimos en empresas de $\ge 50$ trabajadores. |
 | **Ley 25/2007** | Conservación de datos de comunicaciones | Obliga a ISPs y operadores a retener metadatos de conexión IP durante 1 año para la justicia. |
@@ -52,10 +52,10 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    INT["1. Interesado (Data Subject)\nPersona física viva cuyos datos se tratan\n(Ej: cliente, empleado, alumno)"]
-    RESP["2. Responsable del Tratamiento\nEntidad o empresa que DECIDE qué datos recoger y PARA QUÉ\n(Ej: el instituto, el hospital, la tienda online)"]
-    ENC["3. Encargado del Tratamiento\nEmpresa externa que procesa los datos POR CUENTA del responsable\n(Ej: proveedor cloud AWS, gestoría de nóminas)"]
-    DPD["4. Delegado de Protección de Datos (DPD / DPO)\nFigura independiente que asesora, audita y contacta con la AEPD\n(Obligatorio en centros educativos, banca, sanidad y AAPP)"]
+    INT["1. Interesado (Data Subject)<br/>Persona física viva cuyos datos se tratan<br/>(Ej: cliente, empleado, alumno)"]
+    RESP["2. Responsable del Tratamiento<br/>Entidad o empresa que DECIDE qué datos recoger y PARA QUÉ<br/>(Ej: el instituto, el hospital, la tienda online)"]
+    ENC["3. Encargado del Tratamiento<br/>Empresa externa que procesa los datos POR CUENTA del responsable<br/>(Ej: proveedor cloud AWS, gestoría de nóminas)"]
+    DPD["4. Delegado de Protección de Datos (DPD / DPO)<br/>Figura independiente que asesora, audita y contacta con la AEPD<br/>(Obligatorio en centros educativos, banca, sanidad y AAPP)"]
 
     RESP -->|"Firma contrato Art. 28"| ENC
     INT -.->|"Ejerce sus derechos ante"| RESP
@@ -92,8 +92,8 @@ flowchart LR
     B6["6. Interés Legítimo de la Empresa"]
 ```
 
-> [!WARNING] Cuidado con el consentimiento en el trabajo
-> En el ámbito laboral, el **consentimiento del empleado casi nunca es válido** por existir una situación de subordinación y desequilibrio. La base legal utilizada es casi siempre la **ejecución del contrato de trabajo** o el **cumplimiento de una obligación legal** (Seguridad Social, tributaria).
+!!! warning "Cuidado con el consentimiento en el trabajo"
+    En el ámbito laboral, el **consentimiento del empleado casi nunca es válido** por existir una situación de subordinación y desequilibrio. La base legal utilizada es casi siempre la **ejecución del contrato de trabajo** o el **cumplimiento de una obligación legal** (Seguridad Social, tributaria).
 
 ---
 
@@ -109,8 +109,9 @@ flowchart TD
         C["Cancelación / Supresión: Solicitar el borrado (Derecho al Olvido)"]
         O["Oposición: Oponerme a que usen mis datos para publicidad"]
     end
-    subgraph NUEVOS_RGPD ["Nuevos Derechos RGPD (+POL)"]
+    subgraph NUEVOS_RGPD ["Nuevos Derechos RGPD (+POL y Decisiones Automatizadas)"]
         P["Portabilidad: Recibir mis datos en formato JSON/XML para llevarlos a otra empresa"]
+        OL["Olvido: Supresión y desindexación en buscadores (Art. 17)"]
         L["Limitación: 'Congelar' el tratamiento de mis datos mientras se resuelve una disputa"]
         D["No a Decisiones Automatizadas: Exigir intervención humana en perfiles algorítmicos"]
     end
@@ -118,7 +119,7 @@ flowchart TD
 
 ### Plazos de Respuesta Obligatorios
 
-- El responsable tiene un plazo improrrogable de **1 mes** para responder a cualquier ejercicio de derechos (ampliable a 2 meses en casos muy complejos).
+- El responsable tiene un plazo general de **1 mes** para responder a cualquier ejercicio de derechos, **prorrogable por otros 2 meses adicionales** (hasta 3 meses en total) en casos de especial complejidad o volumen elevado de solicitudes, debiendo informar de la prórroga dentro del primer mes (Art. 12.3 RGPD).
 - El ejercicio de derechos es **completamente gratuito** para el ciudadano.
 
 ---
@@ -131,11 +132,11 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    B["Se detecta un incidente de seguridad\n(Ransomware, filtración de BBDD, pérdida de portátil sin cifrar)"] --> Eval{"¿Afecta a datos personales y entraña riesgo?"}
-    Eval -->|Sí| AEPD["1. Notificar a la Sede Electrónica de la AEPD\nPLAZO MÁXIMO: 72 HORAS"]
+    B["Se detecta un incidente de seguridad<br/>(Ransomware, filtración de BBDD, pérdida de portátil sin cifrar)"] --> Eval{"¿Afecta a datos personales y entraña riesgo?"}
+    Eval -->|Sí| AEPD["1. Notificar a la Sede Electrónica de la AEPD<br/>PLAZO MÁXIMO: 72 HORAS"]
     Eval -->|No| LOG["Documentar el incidente en el registro interno de brechas"]
     AEPD --> Eval2{"¿Supone un ALTO RIESGO para los ciudadanos?"}
-    Eval2 -->|Sí| USER["2. Comunicar directamente a los afectados\nsin dilación indebida"]
+    Eval2 -->|Sí| USER["2. Comunicar directamente a los afectados<br/>sin dilación indebida"]
     Eval2 -->|No| FIN["Fin del protocolo externo"]
 ```
 
@@ -152,7 +153,7 @@ flowchart TD
 
 | Ámbito Laboral | Regla Estricta | Consecuencia Legal |
 | :--- | :--- | :--- |
-| **Videovigilancia** | • Obligatorio cartel informativo visible.<br>• Borrado de grabaciones en **máximo 1 mes**.<br>• **Prohibido en vestuarios, aseos y zonas de descanso**. | Multas graves de la AEPD si hay cámaras en zonas privadas o falta de aviso. |
+| **Videovigilancia** | • Obligatorio cartel informativo visible.<br>• Borrado de grabaciones en **máximo 1 mes**.<br>• **Prohibido en vestuarios, aseos y zonas de descanso**. | Infracción **muy grave** por cámaras en zonas privadas prohibidas (Art. 89.2 LOPDGDD); sanciones diferenciadas por falta de cartel informativo. |
 | **Geolocalización GPS** | • Se debe informar previamente al trabajador.<br>• Solo permitida durante la jornada laboral.<br>• **Prohibido monitorizar en descansos o tiempo libre**. | Vulneración del derecho fundamental a la intimidad. |
 | **Registro de Jornada** | Obligatorio por ley. Los datos deben conservarse durante **4 años** y el empleado tiene derecho a ver sus registros. | Inspección de Trabajo sanciona su ausencia o manipulación. |
 | **Whistleblowing** | Canales internos de denuncia con garantía total de **anonimato**, acuse de recibo en 7 días y resolución en 3 meses. | Obligatorio por la Ley 2/2023 para empresas de $\ge 50$ empleados. |
@@ -173,12 +174,12 @@ flowchart TD
     end
     LLM --> MEM
     LLM --> TOOLS
-    TOOLS --> IMPACT["Riesgos: Fugas Silenciosas (Shadow Leaks)\ny Fenómeno BYOAgentic sin supervisión"]
+    TOOLS --> IMPACT["Riesgos: Fugas Silenciosas (Shadow Leaks)<br/>y Fenómeno BYOAgentic sin supervisión"]
 ```
 
 ### Medidas Obligatorias al Implementar Agentes de IA
 
-1. **Involucrar al DPD desde el diseño**: Evaluar la Evaluación de Impacto (EIPD) antes de dar acceso a datos corporativos.
+1. **Involucrar al DPD desde el diseño**: Realizar la Evaluación de Impacto (EIPD) antes de dar acceso a datos corporativos.
 2. **Evitar el *BYOAgentic***: Impedir que empleados creen agentes autónomos sin control conectando bases de datos de la empresa a herramientas cloud externas.
 3. **Límites duros (*Circuit Breakers*)**: Forzar un número máximo de pasos y llamadas a herramientas para evitar bucles infinitos y exfiltraciones masivas.
 4. **Supervisión humana (*Human-in-the-Loop*)**: Especialmente si el agente toma decisiones con impacto legal (evaluación de empleados, descartes de currículums, préstamos).

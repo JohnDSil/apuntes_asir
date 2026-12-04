@@ -17,7 +17,7 @@ Cuando un navegador web envía información a un servidor (por ejemplo, al envia
 │    Host: localhost                                                     │
 │    User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko...     │
 │    Content-Type: application/x-www-form-urlencoded                     │
-│    Content-Length: 30                                                  │
+│    Content-Length: 31                                                  │
 ├────────────────────────────────────────────────────────────────────────┤
 │    [ LÍNEA EN BLANCO OBLIGATORIA (\r\n) ]                              │
 ├────────────────────────────────────────────────────────────────────────┤
@@ -29,22 +29,24 @@ Cuando un navegador web envía información a un servidor (por ejemplo, al envia
 ```mermaid
 flowchart TD
     subgraph SobreDigital ["Estructura de la Petición HTTP"]
-        RL["1. Línea de Petición\n(Método + Ruta + Versión)"]
-        H["2. Cabeceras (Headers)\n(Host, User-Agent, Content-Type, Content-Length)"]
-        CRLF["--- LÍNEA EN BLANCO (\r\n) ---"]
-        B["3. Cuerpo del Mensaje (Body)\n(Datos del formulario / Carga útil)"]
+        RL["1. Línea de Petición<br/>(Método + Ruta + Versión)"]
+        H["2. Cabeceras (Headers)<br/>(Host, User-Agent, Content-Type, Content-Length)"]
+        CRLF["--- LÍNEA EN BLANCO (CRLF) ---"]
+        B["3. Cuerpo del Mensaje (Body)<br/>(Datos del formulario / Carga útil)"]
     end
     RL --> H --> CRLF --> B
 ```
 
 ### 1.1 Línea de Petición (*Request Line*)
 Es la primera línea del paquete y define la acción requerida:
+
 - **Método HTTP (Verbo)**: Indica la operación a realizar (`GET`, `POST`, `PUT`, `DELETE`, `HEAD`, `OPTIONS`).
 - **Ruta del recurso**: Dirección relativa al DocumentRoot (`/procesar_post.php`).
 - **Versión del protocolo**: Normalmente `HTTP/1.1` o `HTTP/2`.
 
 ### 1.2 Cabeceras de Petición (*Headers*)
 Proporcionan información técnica de contexto para que el servidor web sepa cómo tratar el mensaje:
+
 - `Host`: El nombre de dominio o IP al que se dirige la petición (indispensable para que Apache gestione múltiples *Virtual Hosts* en la misma IP).
 - `User-Agent`: Identifica el navegador, motor de renderizado y sistema operativo del cliente.
 - `Content-Type`: Define el formato en el que viajan los datos dentro del cuerpo. Para formularios HTML convencionales es:
@@ -85,8 +87,8 @@ Para permitir que el usuario introduzca datos y los remita al servidor, HTML pro
 | `method` | `<form method="...">` | Define **cómo viaja** la información: el verbo HTTP empleado (`GET` o `POST`). |
 | `name` | `<input name="...">` | **¡Crítico!** Define **el nombre de la variable** con la que el servidor identificará el dato. Si a un `<input>` se le olvida el atributo `name`, el navegador **nunca enviará ese campo**. |
 
-> [!CAUTION] Error común: `id` vs `name`
-> El atributo `id` se utiliza en el navegador para enlazar etiquetas `<label for="...">` y manipular el elemento desde JavaScript o CSS. Sin embargo, **el servidor solo reconoce el atributo `name`**. Un campo con `id="usuario"` pero sin `name="usuario"` no llegará al backend.
+!!! danger "Error común: `id` vs `name`"
+    El atributo `id` se utiliza en el navegador para enlazar etiquetas `<label for="...">` y manipular el elemento desde JavaScript o CSS. Sin embargo, **el servidor solo reconoce el atributo `name`**. Un campo con `id="usuario"` pero sin `name="usuario"` no llegará al backend.
 
 ### 2.2 Controles de Entrada Habituales
 
@@ -135,7 +137,7 @@ flowchart TD
 | Criterio | Método `GET` | Método `POST` |
 | :--- | :--- | :--- |
 | **Ubicación de los datos** | Adosados a la propia URL tras un signo `?` (*Query String*). | Ocultos en el **Cuerpo de la petición HTTP (*Body*)**. |
-| **Estado del Cuerpo HTTP** | Completamente **vacío** (`Content-Length: 0`). | Contiene la carga útil codificada. |
+| **Estado del Cuerpo HTTP** | Completamente **vacío** (sin cuerpo ni cabecera `Content-Length`). | Contiene la carga útil codificada. |
 | **Visibilidad en el navegador** | Totalmente visible en la barra de direcciones. | Invisible en la barra de direcciones; la URL queda limpia. |
 | **Historial del navegador** | Los datos quedan grabados en el historial de navegación. | Los datos **no** quedan almacenados en el historial de URLs. |
 | **Marcadores (Favoritos)** | Se puede guardar en favoritos y compartir el enlace con los parámetros exactos. | No se puede marcar la consulta específica como favorito. |
@@ -167,13 +169,13 @@ mindmap
       404 Not Found: Archivo no encontrado
       405 Method Not Allowed: Método no soportado
     5xx - Error del Servidor
-      500 Internal Server Error: Fallo en el script de backend (PHP)
+      ["500 Internal Server Error: Fallo en el script de backend (PHP)"]
       502 Bad Gateway: Fallo de comunicación entre Apache y PHP-FPM
       503 Service Unavailable: Servidor sobrecargado o en mantenimiento
 ```
 
-> [!NOTE] El patrón Post/Redirect/Get (PRG)
-> Para evitar que un usuario vuelva a enviar accidentalmente un formulario al recargar la página (pulsando F5) y duplique una compra o un registro, los servidores web modernos responden a un `POST` con una redirección `302 Found` hacia una página de confirmación que se solicita mediante `GET`.
+!!! note "El patrón Post/Redirect/Get (PRG)"
+    Para evitar que un usuario vuelva a enviar accidentalmente un formulario al recargar la página (pulsando F5) y duplique una compra o un registro, los servidores web modernos responden a un `POST` con una redirección `302 Found` hacia una página de confirmación que se solicita mediante `GET`.
 
 ---
 
@@ -183,7 +185,7 @@ Una vez que Apache recibe el mensaje HTTP y comprueba que el recurso solicitado 
 
 1. Apache delega el procesamiento del archivo en el intérprete de **PHP**.
 2. PHP inspecciona automáticamente la petición HTTP entrante y puebla dos tablas asociativas en memoria denominadas **arrays superglobales**:
-   - Si el formulario utilizó `method="GET"`, los parámetros se extraen de la URL y se guardan en el array `$_GET`.
-   - Si el formulario utilizó `method="POST"`, los parámetros se extraen del cuerpo del mensaje y se guardan en el array `$_POST`.
+    - Si el formulario utilizó `method="GET"`, los parámetros se extraen de la URL y se guardan en el array `$_GET`.
+    - Si el formulario utilizó `method="POST"`, los parámetros se extraen del cuerpo del mensaje y se guardan en el array `$_POST`.
 
 En la siguiente unidad aprenderemos a programar scripts en PHP para procesar estos datos, validarlos y construir respuestas dinámicas personalizadas.

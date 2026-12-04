@@ -1,4 +1,4 @@
-# 4. Subconsultas en SQL
+# 5. Subconsultas en SQL
 
 Una **subconsulta (*subquery*)** es una sentencia `SELECT` anidada en el interior de otra consulta SQL principal (`SELECT`, `INSERT`, `UPDATE` o `DELETE`). Permite resolver consultas en varios pasos lógicos dinámicos sin necesidad de almacenar datos intermedios manualmente.
 
@@ -16,10 +16,10 @@ WHERE columna OPERADOR (
 - **Orden de ejecución:** La subconsulta se ejecuta **una vez y con anterioridad** a la consulta principal externa.
 - **Paso de datos:** El resultado producido por la subconsulta alimenta directamente la condición evaluada en la consulta externa.
 - **Directrices de sintaxis obligatorias:**
-  1. La subconsulta debe ir **siempre encerrada entre paréntesis `()`**.
-  2. La subconsulta debe colocarse a la **derecha del operador de comparación**.
-  3. **No se debe añadir la cláusula `ORDER BY`** dentro de una subconsulta estándar (la ordenación solo tiene sentido en el resultado final externo).
-  4. Los operadores utilizados deben coincidir con la cardinalidad devuelta (operadores mono-registro para un único valor, u operadores de conjunto para listas).
+    1. La subconsulta debe ir **siempre encerrada entre paréntesis `()`**.
+    2. La subconsulta debe colocarse a la **derecha del operador de comparación**.
+    3. **No se debe añadir la cláusula `ORDER BY`** dentro de una subconsulta estándar (la ordenación solo tiene sentido en el resultado final externo).
+    4. Los operadores utilizados deben coincidir con la cardinalidad devuelta (operadores mono-registro para un único valor, u operadores de conjunto para listas).
 
 ---
 
@@ -56,30 +56,34 @@ WHERE sal > (
 #### 🚨 Diagnóstico de Errores Comunes de Examen:
 
 1. **Error `ORA-01427: single-row subquery returns more than one row`:**
-   ```sql
-   -- ❌ ERROR: El operador mono-registro '=' recibe múltiples filas por el GROUP BY
-   SELECT empno, ename
-   FROM emp
-   WHERE sal = (
-       SELECT MIN(sal)
-       FROM emp
-       GROUP BY deptno
-   );
-   ```
-   * **Causa:** La subconsulta interna devuelve más de un registro (uno por cada departamento), colapsando el operador escalar `=`.
-   * **Solución:** Sustituir `=` por el operador de conjuntos `IN` o un cuantificador `ANY`/`ALL`.
+
+    ```sql
+    -- ❌ ERROR: El operador mono-registro '=' recibe múltiples filas por el GROUP BY
+    SELECT empno, ename
+    FROM emp
+    WHERE sal = (
+        SELECT MIN(sal)
+        FROM emp
+        GROUP BY deptno
+    );
+    ```
+
+    * **Causa:** La subconsulta interna devuelve más de un registro (uno por cada departamento), colapsando el operador escalar `=`.
+    * **Solución:** Sustituir `=` por el operador de conjuntos `IN` o un cuantificador `ANY`/`ALL`.
 
 2. **Subconsulta que no devuelve registros (`no rows selected`):**
-   ```sql
-   SELECT ename, job
-   FROM emp
-   WHERE job = (
-       SELECT job
-       FROM emp
-       WHERE ename = 'SMYTHE' -- Empleado inexistente
-   );
-   ```
-   * **Comportamiento:** Si la subconsulta no encuentra datos, retorna `NULL`. En SQL cualquier comparación relacional con nulo (`job = NULL`) resulta en `UNKNOWN` (falso). Por tanto, la consulta principal no arroja ningún error de sintaxis, pero devuelve **0 filas**.
+
+    ```sql
+    SELECT ename, job
+    FROM emp
+    WHERE job = (
+        SELECT job
+        FROM emp
+        WHERE ename = 'SMYTHE' -- Empleado inexistente
+    );
+    ```
+
+    * **Comportamiento:** Si la subconsulta no encuentra datos, retorna `NULL`. En SQL cualquier comparación relacional con nulo (`job = NULL`) resulta en `UNKNOWN` (falso). Por tanto, la consulta principal no arroja ningún error de sintaxis, pero devuelve **0 filas**.
 
 ---
 
@@ -197,10 +201,10 @@ WHERE EXISTS (
 
 ```mermaid
 flowchart LR
-    CE["Consulta Externa\n(Fila a Fila: Empleado)"] -->|"Pasa numemp a"| CI["Subconsulta Interna\n(Comprueba si es director en oficinas)"]
+    CE["Consulta Externa<br/>(Fila a Fila: Empleado)"] -->|"Pasa numemp a"| CI["Subconsulta Interna<br/>(Comprueba si es director en oficinas)"]
     CI -->|"¿Existe fila?"| Cond{"Condición"}
-    Cond -->|"SÍ (TRUE)"| Incluye["EXISTS = Cumple\nNOT EXISTS = Descarta"]
-    Cond -->|"NO (FALSE)"| Excluye["EXISTS = Descarta\nNOT EXISTS = Cumple"]
+    Cond -->|"SÍ (TRUE)"| Incluye["EXISTS = Cumple<br/>NOT EXISTS = Descarta"]
+    Cond -->|"NO (FALSE)"| Excluye["EXISTS = Descarta<br/>NOT EXISTS = Cumple"]
 ```
 
 ```sql
@@ -216,9 +220,9 @@ WHERE NOT EXISTS (
 
 ---
 
-### 5. Subconsultas Usadas en Lugar de Expresiones
+### 6. Subconsultas Usadas en Lugar de Expresiones
 
-Una subconsulta escalar puede utilizarse en cualquier parte de una sentencia SQL donde se admita un valor o constante (en las cláusulas `SELECT`, `SET`, `WHERE` o `HAVING`), excepto en la lista de `ORDER BY`.
+Una subconsulta escalar puede utilizarse en cualquier parte de una sentencia SQL donde se admita una expresión o constante (`SELECT`, `SET`, `WHERE`, `HAVING` e incluso `ORDER BY`), pero **no** está permitida en `GROUP BY`, restricciones `CHECK` ni cláusulas `DEFAULT` (`ORA-22818` en Oracle).
 
 **Ejemplo de cálculo dinámico:** Mostrar cada empleado junto con su salario, la media salarial global de la empresa y la desviación respecto a dicha media:
 
@@ -234,7 +238,7 @@ FROM empleados;
 
 ## 2. Ejercicios Prácticos de Aula: Catálogo Fabricante-Producto
 
-Basado en el esquema de prácticas de aula (`fabricante` y `producto`):
+Basado en el esquema de prácticas de aula (`fabricante` y `producto`, sintaxis SQL estándar / MySQL-MariaDB):
 
 ```sql
 CREATE TABLE fabricante (
@@ -245,7 +249,7 @@ CREATE TABLE fabricante (
 CREATE TABLE producto (
     id INT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
-    precio NUMBER NOT NULL,
+    precio DECIMAL(10, 2) NOT NULL,
     id_fabricante INT NOT NULL,
     FOREIGN KEY (id_fabricante) REFERENCES fabricante(id_fabricante)
 );

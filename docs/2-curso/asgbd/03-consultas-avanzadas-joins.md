@@ -1,4 +1,4 @@
-# 2. Consultas Multitabla y Combinaciones (JOINs)
+# 3. Consultas Multitabla y Combinaciones (JOINs)
 
 En los sistemas gestores de bases de datos relacionales (**SGBD**), la información se normaliza en múltiples tablas para evitar redundancias e inconsistencias. Las **combinaciones (*JOINs*)** permiten recomponer y relacionar estos datos en una única consulta.
 
@@ -16,6 +16,7 @@ WHERE condicion_de_combinacion;
 
 ### ⚠️ El Producto Cartesiano
 Se produce un **producto cartesiano** cuando:
+
 1. Se omite por completo la condición de combinación en la cláusula `WHERE` (o cláusula `ON`).
 2. Se define una condición de combinación inválida o rota.
 3. El motor combina **todas y cada una de las filas de la primera tabla con todas las filas de la segunda tabla** ($N \times M$).
@@ -33,18 +34,18 @@ flowchart LR
         D3["30 SALES"]
         D4["40 OPERATIONS"]
     end
-    EMP -->|"Producto Cartesiano\n(14 x 4)"| RES["Resultado: 56 filas generadas"]
+    EMP -->|"Producto Cartesiano<br/>(14 x 4)"| RES["Resultado: 56 filas generadas"]
 ```
 
-> [!CAUTION] **Riesgo en bases de datos de producción**
-> Si se omite la condición de join entre una tabla de 10.000 clientes y una de 100.000 pedidos, la base de datos intentará generar un conjunto de $1.000.000.000$ (mil millones) de filas temporales, colapsando la memoria RAM y bloqueando el servidor.
+!!! danger "Riesgo en bases de datos de producción"
+    Si se omite la condición de join entre una tabla de 10.000 clientes y una de 100.000 pedidos, la base de datos intentará generar un conjunto de $1.000.000.000$ (mil millones) de filas temporales, colapsando la memoria RAM y bloqueando el servidor.
 
-> [!IMPORTANT] **Regla nemotécnica del número de condiciones de JOIN**
-> Para combinar $N$ tablas sin generar productos cartesianos parciales, se necesitan como mínimo **$N - 1$ condiciones de combinación**:
->
-> $$\text{Nº mínimo de condiciones de join} = N - 1$$
->
-> Por ejemplo, si una consulta lista 4 tablas en su cláusula `FROM`, requerirá al menos 3 condiciones de enlace independientes en el `WHERE` o en las cláusulas `ON`.
+!!! info "Regla nemotécnica del número de condiciones de JOIN"
+    Para combinar $N$ tablas sin generar productos cartesianos parciales, se necesitan como mínimo **$N - 1$ condiciones de combinación**:
+
+    $$\text{Nº mínimo de condiciones de join} = N - 1$$
+
+    Por ejemplo, si una consulta lista 4 tablas en su cláusula `FROM`, requerirá al menos 3 condiciones de enlace independientes en el `WHERE` o en las cláusulas `ON`.
 
 ---
 
@@ -100,10 +101,11 @@ Une filas que comparten el mismo valor exacto en las columnas vinculadas (típic
 
 === "Natural Join"
     ```sql
-    -- Combina automáticamente por las columnas con idéntico nombre y tipo (aparecen una sola vez)
+    -- Combina automáticamente por las columnas con idéntico nombre (deben tener tipos compatibles)
     SELECT empno, ename, deptno, dname, loc
     FROM emp
-    NATURAL JOIN dept;
+    NATURAL JOIN dept
+    WHERE loc = 'CHICAGO';
     ```
 
 #### Combinando más de dos tablas
@@ -149,8 +151,8 @@ Un **`OUTER JOIN`** permite recuperar todas las filas de una tabla, rellenando c
 ```mermaid
 flowchart TD
     subgraph Comparativa ["Diferencia entre INNER y OUTER"]
-        IJ["INNER JOIN:\nSolo departamentos con empleados (10, 20, 30)"]
-        OJ["OUTER JOIN:\nTodos los departamentos (10, 20, 30) + OPERATIONS (40)"]
+        IJ["INNER JOIN:<br/>Solo departamentos con empleados (10, 20, 30)"]
+        OJ["OUTER JOIN:<br/>Todos los departamentos (10, 20, 30) + OPERATIONS (40)"]
     end
 ```
 
@@ -178,19 +180,20 @@ flowchart TD
     RIGHT JOIN dept d ON e.deptno = d.deptno;
     ```
 
-> [!WARNING] **La trampa clásica de recuento en combinaciones externas: `COUNT(*)` vs `COUNT(columna)`**
-> Supongamos que queremos mostrar todos los departamentos junto al número de empleados que trabajan en ellos, asegurándonos de que aparezcan los departamentos vacíos (como el departamento 40 `OPERATIONS`):
-> 
-> ```sql
-> -- ✅ CONSULTA CORRECTA:
-> SELECT d.deptno, d.dname, COUNT(e.empno) AS num_empleados
-> FROM emp e, dept d
-> WHERE e.deptno(+) = d.deptno
-> GROUP BY d.deptno, d.dname;
-> ```
-> * Para el departamento 40, `COUNT(e.empno)` devolverá **`0`**, ya que las funciones agregadas sobre una columna específica ignoran los valores nulos generados.
-> * Si erróneamente se utilizase **`COUNT(*)`**, devolvería **`1`**, porque el *outer join* sintetiza una fila en memoria con valores en blanco para el departamento sin empleados, y `COUNT(*)` contabiliza filas físicas independientemente de si sus campos son nulos.
-> * Si además en el `SELECT` se proyectase `e.deptno` en vez de `d.deptno`, el código de departamento para `OPERATIONS` aparecería como **`NULL`**.
+!!! warning "La trampa clásica de recuento en combinaciones externas: `COUNT(*)` vs `COUNT(columna)`"
+    Supongamos que queremos mostrar todos los departamentos junto al número de empleados que trabajan en ellos, asegurándonos de que aparezcan los departamentos vacíos (como el departamento 40 `OPERATIONS`):
+
+    ```sql
+    -- ✅ CONSULTA CORRECTA:
+    SELECT d.deptno, d.dname, COUNT(e.empno) AS num_empleados
+    FROM emp e, dept d
+    WHERE e.deptno(+) = d.deptno
+    GROUP BY d.deptno, d.dname;
+    ```
+
+    * Para el departamento 40, `COUNT(e.empno)` devolverá **`0`**, ya que las funciones agregadas sobre una columna específica ignoran los valores nulos generados.
+    * Si erróneamente se utilizase **`COUNT(*)`**, devolvería **`1`**, porque el *outer join* sintetiza una fila en memoria con valores en blanco para el departamento sin empleados, y `COUNT(*)` contabiliza filas físicas independientemente de si sus campos son nulos.
+    * Si además en el `SELECT` se proyectase `e.deptno` en vez de `d.deptno`, el código de departamento para `OPERATIONS` aparecería como **`NULL`**.
 
 ---
 
@@ -218,6 +221,7 @@ WHERE worker.mgr = manager.empno;
 ## 4. Anidación de Joins y Orden de Evaluación
 
 Cuando se combinan múltiples tablas utilizando tanto `INNER JOIN` como `OUTER JOIN`:
+
 - Las expresiones que solo contienen `INNER JOIN` son asociativas y conmutativas.
 - Las expresiones que mezclan `INNER` y `OUTER JOIN` requieren atención al orden de evaluación (el uso de paréntesis puede ser determinante para el resultado):
 
@@ -270,8 +274,8 @@ SELECT nombre FROM alum
 INTERSECT
 SELECT nombre FROM antiguos;
 
--- Es equivalente funcionalmente a una subconsulta con IN:
-SELECT nombre FROM alum
+-- Equivalente aproximado con IN (añadiendo DISTINCT y siempre que no existan valores NULL):
+SELECT DISTINCT nombre FROM alum
 WHERE nombre IN (SELECT nombre FROM antiguos);
 ```
 
@@ -287,9 +291,13 @@ SELECT nombre, localidad FROM alum
 MINUS
 SELECT nombre, localidad FROM antiguos;
 
--- Es equivalente funcionalmente a una subconsulta con NOT IN:
-SELECT nombre, localidad FROM alum
-WHERE (nombre, localidad) NOT IN (SELECT nombre, localidad FROM antiguos);
+-- Equivalente aproximado con NOT IN solo si las columnas son NOT NULL y usando DISTINCT
+-- (si la subconsulta contiene algún NULL, NOT IN puede devolver 0 filas; en ese caso usar NOT EXISTS):
+SELECT DISTINCT nombre, localidad FROM alum
+WHERE (nombre, localidad) NOT IN (
+    SELECT nombre, localidad FROM antiguos
+    WHERE nombre IS NOT NULL AND localidad IS NOT NULL
+);
 ```
 
 ---

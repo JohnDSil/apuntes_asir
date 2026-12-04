@@ -15,27 +15,31 @@ La primera línea de cualquier script profesional debe especificar el intérpret
 #!/bin/bash
 ```
 
-> [!NOTE] ¿Por qué especificar `/bin/bash` en lugar de `/bin/sh`?
-> En sistemas Debian/Ubuntu, `/bin/sh` apunta a `dash` (Debian Almquist Shell), una shell POSIX rápida y ligera pero carente de "bashismos" como `[[ ... ]]`, arrays o expansiones avanzadas. Indicar explícitamente `#!/bin/bash` asegura total compatibilidad con todas las características de Bash.
+!!! note "¿Por qué especificar `/bin/bash` en lugar de `/bin/sh`?"
+    En sistemas Debian/Ubuntu, `/bin/sh` apunta a `dash` (Debian Almquist Shell), una shell POSIX rápida y ligera pero carente de "bashismos" como `[[ ... ]]`, arrays o expansiones avanzadas. Indicar explícitamente `#!/bin/bash` asegura total compatibilidad con todas las características de Bash.
 
 ### 1.2 Métodos de Ejecución y Permisos
 
 Para ejecutar un script existen dos formas principales:
 
 1. **Invocación directa a través del intérprete**:
-   ```bash
-   bash miscript.sh
-   # O con sh:
-   sh miscript.sh
-   ```
-   No requiere que el archivo tenga permisos de ejecución, únicamente permiso de lectura (`r`).
+
+    ```bash
+    bash miscript.sh
+    # O con sh:
+    sh miscript.sh
+    ```
+
+    No requiere que el archivo tenga permisos de ejecución, únicamente permiso de lectura (`r`).
 
 2. **Ejecución como binario autónomo (Recomendado)**:
-   ```bash
-   chmod +x miscript.sh
-   ./miscript.sh
-   ```
-   Requiere permisos de lectura y ejecución (`rx`). Si el script se ubica en un directorio dentro del `$PATH` (como `/usr/local/bin` o `~/bin`), podrá ejecutarse desde cualquier ruta indicando únicamente su nombre.
+
+    ```bash
+    chmod +x miscript.sh
+    ./miscript.sh
+    ```
+
+    Requiere permisos de lectura y ejecución (`rx`). Si el script se ubica en un directorio dentro del `$PATH` (como `/usr/local/bin` o `~/bin`), podrá ejecutarse desde cualquier ruta indicando únicamente su nombre.
 
 ```
 +----------------------------------------------------------------+
@@ -125,17 +129,17 @@ HORA=`date +%H:%M`
 ### 3.4 Metacaracteres y Globbing
 
 - **Metacaracteres de control**:
-  - `;`: Separador secuencial de órdenes en la misma línea.
-  - `&`: Ejecución en segundo plano (background).
-  - `&&`: Operador lógico AND (ejecuta el siguiente comando solo si el anterior tuvo éxito, retorno 0).
-  - `||`: Operador lógico OR (ejecuta el siguiente comando solo si el anterior falló, retorno distinto de 0).
-  - `|`: Tubería (*pipe*), conecta la salida estándar de un proceso con la entrada del siguiente.
-  - `\`: Carácter de escape para anular el significado especial del siguiente símbolo.
+    - `;`: Separador secuencial de órdenes en la misma línea.
+    - `&`: Ejecución en segundo plano (background).
+    - `&&`: Operador lógico AND (ejecuta el siguiente comando solo si el anterior tuvo éxito, retorno 0).
+    - `||`: Operador lógico OR (ejecuta el siguiente comando solo si el anterior falló, retorno distinto de 0).
+    - `|`: Tubería (*pipe*), conecta la salida estándar de un proceso con la entrada del siguiente.
+    - `\`: Carácter de escape para anular el significado especial del siguiente símbolo.
 - **Expansiones de Ficheros (Globbing)**:
-  - `*`: Coincide con cero o más caracteres (`ls *.txt`).
-  - `?`: Coincide con exactamente un carácter (`cat test?.log`).
-  - `[...]`: Rango de caracteres (`[0-9]`, `[a-z]`, `[A-Z]`).
-  - `{a,b,c}`: Expansión de llaves (`mkdir -p /srv/{backup,data,logs}`).
+    - `*`: Coincide con cero o más caracteres (`ls *.txt`).
+    - `?`: Coincide con exactamente un carácter (`cat test?.log`).
+    - `[...]`: Rango de caracteres (`[0-9]`, `[a-z]`, `[A-Z]`).
+    - `{a,b,c}`: Expansión de llaves (`mkdir -p /srv/{backup,data,logs}`).
 
 ---
 
@@ -157,8 +161,8 @@ read -s -p "Introduce la contraseña: " PASSWORD   # -s oculta la entrada (passw
 echo ""
 ```
 
-> [!TIP] Variable `$IFS` (Internal Field Separator)
-> Determina cómo Bash reconoce los delimitadores de campos al dividir cadenas y procesar lecturas. Por defecto contiene espacio, tabulador y salto de línea (`IFS=$' \t\n'`). Modificar `$IFS=":"` permite parsear fácilmente archivos como `/etc/passwd`.
+!!! tip "Variable `$IFS` (Internal Field Separator)"
+    Determina cómo Bash reconoce los delimitadores de campos al dividir cadenas y procesar lecturas. Por defecto contiene espacio, tabulador y salto de línea (`IFS=$' \t\n'`). Modificar `IFS=":"` permite parsear fácilmente archivos como `/etc/passwd`.
 
 ### 4.2 Variables Locales vs Variables de Entorno (`export`)
 
@@ -178,21 +182,18 @@ unset MI_VAR # Elimina la variable de la memoria
 
 Bash proporciona un conjunto de variables automáticas reservadas de vital importancia para la automatización:
 
-```mermaid
-classDiagram
-    class VariablesEspeciales {
-        +$0 : Nombre del script invocado
-        +$1..$9 : Argumentos posicionales 1 al 9
-        +${10} : Argumentos a partir del décimo (entre llaves)
-        +$# : Número total de argumentos pasados
-        +$* : Todos los argumentos en una sola cadena
-        +$@ : Todos los argumentos como elementos separados
-        +$? : Código de estado del comando previo (0=OK)
-        +$$ : PID del proceso del propio script
-        +$! : PID del último proceso enviado a segundo plano
-        +$_ : Último argumento del comando anterior
-    }
-```
+| Variable | Descripción |
+| :--- | :--- |
+| `$0` | Nombre del script invocado |
+| `$1..$9` | Argumentos posicionales del 1 al 9 |
+| `${10}` | Argumentos a partir del décimo (entre llaves) |
+| `$#` | Número total de argumentos pasados |
+| `$*` | Todos los argumentos en una sola cadena |
+| `$@` | Todos los argumentos como elementos separados |
+| `$?` | Código de estado del comando previo (`0` = OK) |
+| `$$` | PID del proceso del propio script |
+| `$!` | PID del último proceso enviado a segundo plano |
+| `$_` | Último argumento del comando anterior |
 
 #### Diferencia entre `"$*"` y `"$@"` entre comillas
 
@@ -260,12 +261,12 @@ DIRECTORIO=$(dirname "$RUTA")        # /var/log/apache2
 ### 6.1 Sintaxis de la Sentencia `if`
 
 ```bash
-if [ condicion ]; then
-    # Bloque si se cumple
-elif [ otra_condicion ]; then
-    # Bloque alternativo
+if [ "$CONDICION" = "si" ]; then
+    echo "Bloque si se cumple"
+elif [ "$OTRA_CONDICION" = "si" ]; then
+    echo "Bloque alternativo"
 else
-    # Bloque por defecto
+    echo "Bloque por defecto"
 fi
 ```
 
@@ -386,15 +387,15 @@ if [ ! -f "$FICHERO" ]; then
     exit 1
 fi
 
-while IFS=":" read -r USUARIO UID GRUPO; do
-    echo "Creando usuario: $USUARIO (UID: $UID, Grupo: $GRUPO)"
-    # useradd -u "$UID" -g "$GRUPO" -m "$USUARIO"
+while IFS=":" read -r USUARIO USER_ID GRUPO; do
+    echo "Creando usuario: $USUARIO (UID: $USER_ID, Grupo: $GRUPO)"
+    # useradd -u "$USER_ID" -g "$GRUPO" -m "$USUARIO"
 done < "$FICHERO"
 ```
 
-> [!IMPORTANT] Por qué usar `IFS= read -r linea`
-> - `IFS=`: Evita que se recorten los espacios o tabuladores al inicio o al final de cada línea.
-> - `-r`: Evita que las barras invertidas (`\`) sean interpretadas como caracteres de escape, preservando las rutas íntegras.
+!!! info "Por qué usar `IFS= read -r linea`"
+    - `IFS=`: Evita que se recorten los espacios o tabuladores al inicio o al final de cada línea.
+    - `-r`: Evita que las barras invertidas (`\`) sean interpretadas como caracteres de escape, preservando las rutas íntegras.
 
 ### 7.3 El Bucle `until`
 Se ejecuta **hasta que** la condición se vuelva verdadera (mientras sea falsa):

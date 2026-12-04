@@ -2,8 +2,8 @@
 
 El diseño físico de bases de datos traduce el modelo lógico en estructuras de almacenamiento concretas utilizando el **Lenguaje de Definición de Datos (DDL - Data Definition Language)**. En Oracle Database, el diseño físico contempla esquemas de usuario, tipos de datos nativos, funciones escalares de sistema, restricciones de integridad (*constraints*), vistas del diccionario de datos y sinónimos.
 
-> [!NOTE] **Fuente y Autoría**
-> Contenidos basados en el material de *Diseño Físico de Bases de Datos en Oracle* de **Raúl Ruiz Padilla** (IES Gonzalo Nazareno, Consejería de Educación).
+!!! note "Fuente y Autoría"
+    Contenidos basados en el material de *Diseño Físico de Bases de Datos en Oracle* de **Raúl Ruiz Padilla** (IES Gonzalo Nazareno, Consejería de Educación).
 
 ---
 
@@ -55,7 +55,7 @@ flowchart TD
 | **`LONG`** | Cadenas de longitud variable de hasta **2 GB** (tipo heredado; se recomienda migrar a `CLOB`). |
 | **`RAW(n)`** | Cadenas de bytes sin interpretar (máximo **2000 bytes**). |
 | **`BLOB` / `CLOB`** | Grandes objetos binarios (*Binary LOB*, imágenes, PDF) y de caracteres (*Character LOB*, texto masivo) de más de **2 GB**. |
-| **`ROWID`** | Identificador físico único en formato hexadecimal que apunta a la dirección exacta del bloque de disco donde reside la fila. |
+| **`ROWID`** | Identificador físico único codificado en Base64 (18 caracteres) que apunta a la dirección exacta del bloque de disco donde reside la fila. |
 
 ---
 
@@ -128,7 +128,7 @@ ALTER SESSION SET NLS_DATE_FORMAT = 'DD/MM/YYYY HH24:MI:SS';
 ## 4. Creación Básica de Tablas (`CREATE TABLE`)
 
 ### Reglas de Nomenclatura:
-1. Máximo 30 caracteres de longitud.
+1. Máximo **128 bytes** de longitud desde Oracle 12.2 (en versiones anteriores, 30 bytes).
 2. Debe comenzar obligatoriamente por una letra.
 3. Solo puede contener letras (A-Z), números (0-9) y los caracteres especiales `_`, `$`, `#`.
 4. No puede ser una palabra reservada del motor de Oracle.
@@ -144,7 +144,7 @@ CREATE TABLE alumnos (
 ```
 
 ### Consultas al Diccionario de Datos sobre Tablas:
-- **`USER_TABLES` (sinónimo `CAT`):** Lista las tablas propiedad del usuario conectado.
+- **`USER_TABLES` (sinónimo `TABS`):** Lista las tablas propiedad del usuario conectado (el sinónimo `CAT` corresponde a `USER_CATALOG`, que incluye tablas, vistas, sinónimos y secuencias).
 - **`ALL_TABLES`:** Tablas sobre las que el usuario tiene permisos de lectura/escritura.
 - **`DBA_TABLES`:** Todas las tablas de la instancia (requiere rol DBA).
 - **`DESCRIBE nombre_tabla` (`DESC`):** Comando interactivo en terminal para ver la estructura de columnas y tipos.
@@ -155,18 +155,18 @@ CREATE TABLE alumnos (
 
 Las restricciones son reglas lógicas aplicadas a las columnas que garantizan la **integridad de los datos** y la **integridad referencial** de forma automática en el motor.
 
-> [!IMPORTANT] **Convenciones de nombres para restricciones (Recomendación Oracle)**
-> Para mantener la trazabilidad en bases de datos empresariales, Oracle recomienda la siguiente regla de nomenclatura estandarizada:
->
-> $$\text{[3 letras de la tabla]} \_\, \text{[3 letras de la columna]} \_\, \text{[2 letras del tipo de restricción]}$$
->
-> | Sufijo | Tipo de Restricción | Ejemplo en tabla `PERSONAS` |
-> |---|---|---|
-> | **`PK`** | *Primary Key* (Clave Primaria) | `PER_IDU_PK` |
-> | **`FK`** | *Foreign Key* (Clave Foránea) | `PER_DEP_FK` |
-> | **`NN`** | *Not Null* (No Nulo) | `PER_NOM_NN` |
-> | **`UK`** | *Unique* (Unicidad) | `PER_DNI_UK` |
-> | **`CK`** | *Check* (Validación) | `PER_EDA_CK` |
+!!! info "Convenciones de nombres para restricciones (Recomendación Oracle)"
+    Para mantener la trazabilidad en bases de datos empresariales, Oracle recomienda la siguiente regla de nomenclatura estandarizada:
+
+    $$\text{[3 letras de la tabla]} \_\, \text{[3 letras de la columna]} \_\, \text{[2 letras del tipo de restricción]}$$
+
+    | Sufijo | Tipo de Restricción | Ejemplo en tabla `PERSONAS` |
+    |---|---|---|
+    | **`PK`** | *Primary Key* (Clave Primaria) | `PER_IDU_PK` |
+    | **`FK`** | *Foreign Key* (Clave Foránea) | `PER_DEP_FK` |
+    | **`NN`** | *Not Null* (No Nulo) | `PER_NOM_NN` |
+    | **`UK`** | *Unique* (Unicidad) | `PER_DNI_UK` |
+    | **`CK`** | *Check* (Validación) | `PER_EDA_CK` |
 
 ### Tipos de Restricciones en Oracle y SQL Estándar:
 
@@ -183,62 +183,55 @@ Las restricciones son reglas lógicas aplicadas a las columnas que garantizan la
 
 ### Opciones de Integridad Referencial en `FOREIGN KEY`
 
-Al definir una clave foránea, se puede especificar qué ocurre en las filas hijas si se elimina o modifica una fila en la tabla padre referenciada:
+Al definir una clave foránea, se puede especificar qué ocurre en las filas hijas si se elimina o modifica una fila en la tabla padre referenciada *(nota: **Oracle Database** solo soporta `ON DELETE CASCADE`, `ON DELETE SET NULL` y el comportamiento por defecto; no admite `ON UPDATE ...` ni `ON DELETE RESTRICT`, que sí existen en MySQL/MariaDB y SQL estándar)*:
 
-| Opción de Integridad | Comportamiento al borrar o modificar en la tabla padre |
-|---|---|
-| **`RESTRICT`** | **Impide** eliminar o modificar la fila padre si existen filas hijas asociadas a esa clave. Es la protección más estricta. |
-| **`CASCADE`** | Propaga la acción: al borrar o modificar una clave en el padre, **se borran o actualizan automáticamente todas las filas hijas vinculadas**. |
-| **`SET NULL`** | Al borrar o modificar en el padre, **asigna el valor `NULL`** a las columnas de clave foránea en las filas hijas correspondientes. |
-| **`NO ACTION`** | Comportamiento por defecto: las claves foráneas no se modifican ni se eliminan filas hijas (equivale a `RESTRICT` diferido). |
+| Opción de Integridad | Comportamiento al borrar o modificar en la tabla padre | Soporte |
+|---|---|---|
+| **`RESTRICT`** | **Impide** eliminar o modificar la fila padre si existen filas hijas asociadas a esa clave. | MySQL / MariaDB / SQL estándar |
+| **`CASCADE`** | Propaga la acción: al borrar (o modificar en MySQL/MariaDB) una clave en el padre, **se borran o actualizan automáticamente todas las filas hijas vinculadas**. | Oracle (`ON DELETE`) / MySQL / MariaDB |
+| **`SET NULL`** | Al borrar (o modificar en MySQL/MariaDB) en el padre, **asigna el valor `NULL`** a las columnas de clave foránea en las filas hijas. | Oracle (`ON DELETE`) / MySQL / MariaDB |
+| **`NO ACTION`** | Comportamiento por defecto: impide dejar filas hijas huérfanas al confirmar la sentencia/transacción. | Oracle (implícito) / MySQL / MariaDB |
 
-```sql
-CREATE TABLE personas (
-    id   INT AUTO_INCREMENT PRIMARY KEY,
-    nombre VARCHAR(40),
-    fecha  DATE
-);
+=== "Oracle Database"
+    ```sql
+    CREATE TABLE personas (
+        id     NUMBER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+        nombre VARCHAR2(40),
+        fecha  DATE
+    );
 
-CREATE TABLE telefonos (
-    numero CHAR(12) PRIMARY KEY,
-    perso  INT NULL,
-    CONSTRAINT TEL_PER_FK FOREIGN KEY (perso) 
-        REFERENCES personas(id) 
-        ON DELETE RESTRICT 
-        ON UPDATE CASCADE
-);
-```
+    CREATE TABLE telefonos (
+        numero CHAR(12) PRIMARY KEY,
+        perso  NUMBER NULL,
+        CONSTRAINT tel_per_fk FOREIGN KEY (perso)
+            REFERENCES personas(id)
+            ON DELETE CASCADE
+    );
+    ```
 
-> [!WARNING] **Reglas de orden de creación y borrado de tablas**
-> - **Al crear tablas:** Se deben crear en primer lugar las **tablas maestras o principales** (aquellas que no tienen claves ajenas), y después las tablas que dependen de ellas.
-> - **Al borrar tablas:** Se deben borrar primero las **tablas secundarias o hijas** (las que contienen claves ajenas) para no violar la integridad referencial, o utilizar la cláusula `DROP TABLE ... CASCADE CONSTRAINTS`.
+=== "MySQL / MariaDB"
+    ```sql
+    CREATE TABLE personas (
+        id     INT AUTO_INCREMENT PRIMARY KEY,
+        nombre VARCHAR(40),
+        fecha  DATE
+    );
 
----
+    CREATE TABLE telefonos (
+        numero CHAR(12) PRIMARY KEY,
+        perso  INT NULL,
+        CONSTRAINT tel_per_fk FOREIGN KEY (perso)
+            REFERENCES personas(id)
+            ON DELETE RESTRICT
+            ON UPDATE CASCADE
+    );
+    ```
 
-## 6. Motores de Almacenamiento en MySQL y MariaDB (`ENGINE`)
+!!! warning "Reglas de orden de creación y borrado de tablas"
+    - **Al crear tablas:** Se deben crear en primer lugar las **tablas maestras o principales** (aquellas que no tienen claves ajenas), y después las tablas que dependen de ellas.
+    - **Al borrar tablas:** Se deben borrar primero las **tablas secundarias o hijas** (las que contienen claves ajenas) para no violar la integridad referencial, o utilizar la cláusula `DROP TABLE ... CASCADE CONSTRAINTS`.
 
-A diferencia de Oracle Database (que posee un único motor unificado de almacenamiento relacional), MySQL y MariaDB permiten definir el motor de almacenamiento (**`ENGINE`**, antiguamente llamado `TYPE` en MySQL 5) tabla a tabla mediante la sintaxis:
-
-```sql
-CREATE TABLE nombre_tabla (
-    ...
-) ENGINE = InnoDB;
-```
-
-### Comparativa de los 6 Motores Principales:
-
-| Motor de Almacenamiento | Soporte Transaccional (ACID) | Claves Foráneas (FK) | Nivel de Bloqueo | Uso Principal |
-|---|---|---|---|---|
-| **`InnoDB`** | ✅ **Sí** (ACID completo) | ✅ **Sí** (Obligatorio para FK) | **Fila (*Row-level*)** | **Motor por defecto y recomendado** para aplicaciones transaccionales y de negocio. |
-| **`MyISAM`** | ❌ No | ❌ No | **Tabla completa (*Table-level*)** | Búsquedas de texto completas muy rápidas y lecturas masivas sin concurrencia de escritura. Formato binario portable. |
-| **`MEMORY` (`HEAP`)** | ❌ No | ❌ No | Tabla | Tablas temporales hiperrápidas almacenadas en memoria RAM. Se destruyen al reiniciar el servicio. |
-| **`BDB` (`BerkeleyDB`)** | ✅ Sí | ❌ No | **Página (*Page-level*)** | Motor transaccional histórico seguro con bloqueo por páginas de disco. |
-| **`MERGE` (`MRG_MyISAM`)** | ❌ No | ❌ No | Tabla | Agrupación lógica de varias tablas `MyISAM` idénticas tratadas como una única tabla unificada. |
-| **`ISAM`** | ❌ No | ❌ No | Tabla | Motor original e histórico de MySQL (reemplazado por `MyISAM`). |
-
----
-
-### Sintaxis: Nivel de Columna vs. Nivel de Tabla
+### Sintaxis en Oracle: Nivel de Columna vs. Nivel de Tabla
 
 === "A nivel de Columna (Inline)"
     Se define en la misma línea de declaración del campo. Solo es válida si la restricción afecta a una única columna:
@@ -263,13 +256,11 @@ CREATE TABLE nombre_tabla (
         -- Clave primaria compuesta por dos columnas
         CONSTRAINT pk_pedidos_lineas PRIMARY KEY (pedido_id, linea_num),
         -- Clave ajena que apunta a pedidos
-        CONSTRAINT fk_lineas_pedido FOREIGN KEY (pedido_id) 
+        CONSTRAINT fk_lineas_pedido FOREIGN KEY (pedido_id)
             REFERENCES pedidos(pedido_id) ON DELETE CASCADE,
         CONSTRAINT ck_lineas_cantidad CHECK (cantidad > 0)
     );
     ```
-
----
 
 ### Consultas al Diccionario de Datos sobre Restricciones
 
@@ -283,6 +274,29 @@ SELECT constraint_name, table_name, column_name, position
 FROM user_cons_columns
 WHERE table_name = 'EMPLEADOS';
 ```
+
+---
+
+## 6. Motores de Almacenamiento en MySQL y MariaDB (`ENGINE`)
+
+A diferencia de Oracle Database (que posee un único motor unificado de almacenamiento relacional), MySQL y MariaDB permiten definir el motor de almacenamiento (**`ENGINE`**, antiguamente llamado `TYPE` en MySQL 5) tabla a tabla mediante la sintaxis:
+
+```sql
+CREATE TABLE nombre_tabla (
+    ...
+) ENGINE = InnoDB;
+```
+
+### Comparativa de los 6 Motores Principales:
+
+| Motor de Almacenamiento | Soporte Transaccional (ACID) | Claves Foráneas (FK) | Nivel de Bloqueo | Uso Principal |
+|---|---|---|---|---|
+| **`InnoDB`** | ✅ **Sí** (ACID completo) | ✅ **Sí** (Obligatorio para FK) | **Fila (*Row-level*)** | **Motor por defecto y recomendado** para aplicaciones transaccionales y de negocio. |
+| **`MyISAM`** | ❌ No | ❌ No | **Tabla completa (*Table-level*)** | Búsquedas de texto completas muy rápidas y lecturas masivas sin concurrencia de escritura. Formato binario portable. |
+| **`MEMORY` (`HEAP`)** | ❌ No | ❌ No | Tabla | Tablas temporales hiperrápidas almacenadas en memoria RAM. Se destruyen al reiniciar el servicio. |
+| **`BDB` (`BerkeleyDB`)** | ✅ Sí | ❌ No | **Página (*Page-level*)** | Motor transaccional histórico seguro con bloqueo por páginas de disco. |
+| **`MERGE` (`MRG_MyISAM`)** | ❌ No | ❌ No | Tabla | Agrupación lógica de varias tablas `MyISAM` idénticas tratadas como una única tabla unificada. |
+| **`ISAM`** | ❌ No | ❌ No | Tabla | Motor original e histórico de MySQL (reemplazado por `MyISAM`). |
 
 ---
 
@@ -322,8 +336,9 @@ ALTER TABLE empleados
 DROP CONSTRAINT ck_emp_salario;
 
 -- Desactivar temporalmente una restricción (ideal para migraciones e importaciones masivas)
+-- Nota: en Oracle las restricciones se desactivan de una en una (o mediante bloque PL/SQL sobre USER_CONSTRAINTS)
 ALTER TABLE empleados DISABLE CONSTRAINT fk_emp_prov;
-ALTER TABLE empleados DISABLE ALL CONSTRAINTS;
+ALTER TABLE empleados DISABLE PRIMARY KEY;
 
 -- Reactivar la restricción
 ALTER TABLE empleados ENABLE CONSTRAINT fk_emp_prov;

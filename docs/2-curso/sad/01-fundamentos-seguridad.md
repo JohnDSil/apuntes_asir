@@ -29,13 +29,13 @@ La información se protege de forma diferente según en qué fase de su ciclo se
 
 ```mermaid
 flowchart LR
-    A["Almacenamiento\n(Disco, Servidor, Backup)"] -->|Riesgo: Robo del soporte / acceso no autorizado| A_def["Defensa:\nCifrado en reposo + Control de acceso"]
-    P["Procesamiento\n(En memoria / En uso)"] -->|Riesgo: Malware / Privilegios excesivos| P_def["Defensa:\nControl de acceso lógico + Software limpio"]
-    T["Transmisión\n(Viajando por la red)"] -->|Riesgo: Interceptación / Alteración| T_def["Defensa:\nCifrado en tránsito (TLS, SSH, VPN)"]
+    A["Almacenamiento<br/>(Disco, Servidor, Backup)"] -->|Riesgo: Robo del soporte / acceso no autorizado| A_def["Defensa:<br/>Cifrado en reposo + Control de acceso"]
+    P["Procesamiento<br/>(En memoria / En uso)"] -->|Riesgo: Malware / Privilegios excesivos| P_def["Defensa:<br/>Control de acceso lógico + Software limpio"]
+    T["Transmisión<br/>(Viajando por la red)"] -->|Riesgo: Interceptación / Alteración| T_def["Defensa:<br/>Cifrado en tránsito (TLS, SSH, VPN)"]
 ```
 
-> [!NOTE] Analogía del Correo Electrónico
-> Cuando consultas el email: los mensajes están cifrados en el servidor (**almacenamiento**), se descifran en tu cliente de correo (**procesamiento**) y viajan protegidos por TLS entre el servidor y tu equipo (**transmisión**). Si descuidas cualquiera de los tres momentos, la cadena se rompe.
+!!! note "Analogía del Correo Electrónico"
+    Cuando consultas el email: los mensajes están cifrados en el servidor (**almacenamiento**), se descifran en tu cliente de correo (**procesamiento**) y viajan protegidos por TLS entre el servidor y tu equipo (**transmisión**). Si descuidas cualquiera de los tres momentos, la cadena se rompe.
 
 ### 1.2 Qué Protegemos (Los Activos del Sistema)
 
@@ -51,13 +51,13 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    I["1. IDENTIFICAR\n¿Qué activos tenemos?"] --> C["2. CONOCER LOS PELIGROS\n¿Qué amenazas y vulnerabilidades existen?"]
-    C --> M["3. IMPLEMENTAR MEDIDAS\n¿Qué salvaguardas aplicamos?"]
+    I["1. IDENTIFICAR<br/>¿Qué activos tenemos?"] --> C["2. CONOCER LOS PELIGROS<br/>¿Qué amenazas y vulnerabilidades existen?"]
+    C --> M["3. IMPLEMENTAR MEDIDAS<br/>¿Qué salvaguardas aplicamos?"]
     M --> I
 ```
 
-> [!IMPORTANT] La seguridad total o al 100% no existe
-> El objetivo realista no es ser invulnerable, sino maximizar la seguridad dentro de las posibilidades de presupuesto y formación disponibles. Siempre queda un **riesgo residual** aceptable. Como ironizó Eugene Spafford: *"El único sistema totalmente seguro sería uno apagado, desconectado y encerrado bajo llave"*.
+!!! info "La seguridad total o al 100% no existe"
+    El objetivo realista no es ser invulnerable, sino maximizar la seguridad dentro de las posibilidades de presupuesto y formación disponibles. Siempre queda un **riesgo residual** aceptable. Como ironizó Eugene Spafford: *"El único sistema totalmente seguro sería uno apagado, desconectado y encerrado bajo llave"*.
 
 ---
 
@@ -127,10 +127,10 @@ mindmap
     - **Ataque típico**: Negar haber autorizado una transferencia o compra en una plataforma web.
     - **Salvaguardas**: Firma digital basada en certificados reconocidos y sellado de tiempo (*Time Stamping*).
 
-> [!TIP] ¿Qué pilar prima según el tipo de organización?
-> - **Entorno militar / Inteligencia**: Confidencialidad (evitar filtraciones a toda costa).
-> - **Servicios web / E-commerce**: Disponibilidad (cada minuto caído supone miles de euros perdidos).
-> - **Entorno bancario / Registros contables**: Integridad (un saldo alterado es inaceptable).
+!!! tip "¿Qué pilar prima según el tipo de organización?"
+    - **Entorno militar / Inteligencia**: Confidencialidad (evitar filtraciones a toda costa).
+    - **Servicios web / E-commerce**: Disponibilidad (cada minuto caído supone miles de euros perdidos).
+    - **Entorno bancario / Registros contables**: Integridad (un saldo alterado es inaceptable).
 
 ---
 
@@ -138,11 +138,11 @@ mindmap
 
 ```mermaid
 flowchart LR
-    AM["AMENAZA\n(Externa; no la controlamos)\nEj: Terremoto, hacker, virus"]
-    VU["VULNERABILIDAD\n(Interna; sí la controlamos)\nEj: Telnet abierto, sin backup"]
-    IN["INCIDENTE\n(Materialización)\nEj: Servidor infectado / caído"]
-    IM["IMPACTO\n(Consecuencias)\nEj: 48h parados, multa AEPD"]
-    SA["SALVAGUARDA\n(Rompe la cadena)\nEj: Firewall, parches, RAID"]
+    AM["AMENAZA<br/>(Externa o interna; fuera de control directo)<br/>Ej: Terremoto, hacker, virus, fallo de disco"]
+    VU["VULNERABILIDAD<br/>(Interna; sí la controlamos)<br/>Ej: Telnet abierto, sin backup"]
+    IN["INCIDENTE<br/>(Materialización)<br/>Ej: Servidor infectado / caído"]
+    IM["IMPACTO<br/>(Consecuencias)<br/>Ej: 48h parados, multa AEPD"]
+    SA["SALVAGUARDA<br/>(Rompe la cadena)<br/>Ej: Firewall, parches, RAID"]
 
     AM -->|"explota"| VU -->|"provoca"| IN -->|"genera"| IM
     SA -.->|"reduce P"| AM
@@ -153,20 +153,20 @@ flowchart LR
 | Concepto | Carácter | Definición y Ejemplo |
 | :--- | :--- | :--- |
 | **Activo** | Interno | Elemento valioso para la organización (datos de clientes, servidor web, reputación). |
-| **Amenaza** | **Externo** | Causa potencial de incidente. **No la controlamos**, solo medimos su probabilidad (ej: tormenta, ataque de ransomware). |
+| **Amenaza** | **Externo / Interno** | Causa potencial de incidente. **No la controlamos directamente**, solo medimos su probabilidad (ej: tormenta, ataque de ransomware, fallo de disco). |
 | **Vulnerabilidad** | **Interno** | Debilidad o fallo en el sistema que puede ser explotado. **Sí la controlamos** y debemos corregirla (ej: puerto 23 abierto, contraseñas por defecto). |
 | **Incidente** | Hecho | Ocurrencia del evento negativo. |
 | **Impacto** | Magnitud | Pérdida ocasionada (económica, legal, operativa). |
-| **Riesgo** | Cálculo | $$Riesgo = Probabilidad \times Impacto$$ |
+| **Riesgo** | Cálculo | $\text{Riesgo} = \text{Probabilidad} \times \text{Impacto}$ |
 | **Salvaguarda** | Control | Mecanismo técnico u organizativo que reduce el riesgo. |
 
-> [!CAUTION] Pregunta clásica de examen: ¿Amenaza o Vulnerabilidad?
-> - **"Un empleado abre un adjunto sospechoso"** $\rightarrow$ El correo infectado es la **amenaza**; la falta de concienciación o de filtro antivirus es la **vulnerabilidad**.
-> - **"Tener el rack de servidores sin cerradura en el pasillo"** $\rightarrow$ Es una **vulnerabilidad** (debilidad interna).
+!!! danger "Pregunta clásica de examen: ¿Amenaza o Vulnerabilidad?"
+    - **"Un empleado abre un adjunto sospechoso"** $\rightarrow$ El correo infectado es la **amenaza**; la falta de concienciación o de filtro antivirus es la **vulnerabilidad**.
+    - **"Tener el rack de servidores sin cerradura en el pasillo"** $\rightarrow$ Es una **vulnerabilidad** (debilidad interna).
 
 ### 4.1 La Matriz de Riesgo
 
-Para priorizar las inversiones en seguridad se emplea la matriz de riesgo:
+Para priorizar las inversiones en seguridad se emplea la matriz de riesgo valorando Probabilidad ($P$) e Impacto ($I$) en una **escala de 1 a 4** (1: Muy bajo, 2: Bajo, 3: Alto, 4: Muy alto):
 
 | Riesgo ($P \times I$) | Nivel de Riesgo | Acción Requerida |
 | :---: | :---: | :--- |
@@ -206,8 +206,8 @@ flowchart TD
 | **Analogía** | Alarma perimetral, antivirus en tiempo real, frenos ABS. | Airbag, extintor de incendios, seguro contra robo. |
 | **Ejemplos técnicos** | - Contraseñas robustas y MFA.<br>- Parches y actualizaciones de SO.<br>- Reglas de firewall e IDS/IPS.<br>- Control de acceso por huella dactilar. | - Copias de seguridad periódicas (backups).<br>- Sistemas SAI (*alimentación de emergencia*).<br>- Matrices de discos RAID redundantes.<br>- Planes de recuperación ante desastres (DRP). |
 
-> [!WARNING] Cuidado con el SAI en los exámenes
-> Muchos alumnos clasifican el SAI como seguridad activa pensando que "está enchufado y activo". **Es falso**: el SAI es **seguridad pasiva**, porque entra en funcionamiento **cuando el fallo eléctrico ya ha ocurrido**, con el único fin de mitigar el impacto (evitar que el servidor se apague abruptamente).
+!!! warning "Cuidado con el SAI en los exámenes"
+    Muchos alumnos clasifican el SAI como seguridad activa pensando que "está enchufado y activo". **Es falso**: el SAI es **seguridad pasiva**, porque entra en funcionamiento **cuando el fallo eléctrico ya ha ocurrido**, con el único fin de mitigar el impacto (evitar que el servidor se apague abruptamente).
 
 ---
 

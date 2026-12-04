@@ -12,10 +12,10 @@ Para que exista una comunicación web funcional se requieren tres elementos fund
 
 ```mermaid
 flowchart LR
-    Cliente["1. Cliente Web\n(Navegador: Firefox, Chrome)"] <-->|Red Internet / LAN| ServidorFisico["2. Servidor Físico\n(Host 24/7 con IP pública/privada)"]
-    subgraph ServidorFisico
-        Apache["3. Servidor Web (Software)\n(Apache / Nginx / Caddy)"]
-        Disco[("Almacenamiento\n/var/www/html/")]
+    Cliente["1. Cliente Web<br/>(Navegador: Firefox, Chrome)"] <-->|Red Internet / LAN| ServidorFisico
+    subgraph ServidorFisico ["2. Servidor Físico (Host 24/7 con IP pública/privada)"]
+        Apache["3. Servidor Web (Software)<br/>(Apache / Nginx / Caddy)"]
+        Disco[("Almacenamiento<br/>/var/www/html/")]
         Apache <--> Disco
     end
 ```
@@ -78,8 +78,8 @@ En los estándares web modernos, la presentación visual jamás debe mezclarse c
 
 ```mermaid
 flowchart LR
-    HTML["Archivo HTML\n(Estructura y Contenido)"] --> Navegador["Navegador Web\n(Render Engine)"]
-    CSS["Hoja de Estilos CSS\n(Colores, Fuentes, Layout)"] --> Navegador
+    HTML["Archivo HTML<br/>(Estructura y Contenido)"] --> Navegador["Navegador Web<br/>(Render Engine)"]
+    CSS["Hoja de Estilos CSS<br/>(Colores, Fuentes, Layout)"] --> Navegador
     Navegador --> Visual["Página Renderizada Final"]
 ```
 
@@ -101,13 +101,13 @@ sequenceDiagram
     participant S as Servidor Web (Apache)
     participant F as Sistema de Ficheros
 
-    U->>D: 1. ¿Cuál es la IP de www.ejemplo.es?
-    D-->>U: 2. Es 192.168.1.50
-    U->>S: 3. Petición HTTP GET /bienvenida.html
-    S->>F: 4. Localizar /var/www/html/bienvenida.html
-    F-->>S: 5. Archivo encontrado (Lectura OK)
-    S-->>U: 6. Respuesta HTTP 200 OK + Contenido HTML
-    Note over U: 7. El navegador procesa y renderiza el HTML
+    U->>D: ¿Cuál es la IP de www.ejemplo.es?
+    D-->>U: Es 192.168.1.50
+    U->>S: Petición HTTP GET /bienvenida.html
+    S->>F: Localizar /var/www/html/bienvenida.html
+    F-->>S: Archivo encontrado (Lectura OK)
+    S-->>U: Respuesta HTTP 200 OK + Contenido HTML
+    Note over U: El navegador procesa y renderiza el HTML
 ```
 
 ### Fases del Proceso:
@@ -160,5 +160,6 @@ En el escenario estático, el flujo de datos es **unidireccional** (Servidor $\r
 - Subir documentos y archivos adjuntos.
 
 Para habilitar este flujo bidireccional entran en juego dos tecnologías clave que estudiaremos en la siguiente unidad:
+
 1. **En el cliente**: La etiqueta HTML `<form>` y sus controles de entrada.
 2. **En la red**: Los métodos y estructuras de empaquetado del **protocolo HTTP** (`GET` vs `POST`).

@@ -13,7 +13,7 @@ Al finalizar el estudio de esta unidad deberás ser capaz de:
 
 - [x] Identificar las condiciones ambientales y medidas de seguridad física de un CPD estándar.
 - [x] Comparar las 3 topologías de SAI (**Offline**, **Line-Interactive**, **Online Doble Conversión**) y saber cuál elegir según el equipo.
-- [x] Calcular la potencia en Volt-Amperios ($VA$) y Watios ($W$) para dimensionar un SAI aplicando factores de potencia y márgenes de seguridad.
+- [x] Calcular la potencia en Volt-Amperios ($VA$) y Vatios ($W$) para dimensionar un SAI aplicando factores de potencia y márgenes de seguridad.
 - [x] Diseñar una política de copias de seguridad combinando **Completa**, **Incremental** y **Diferencial**, aplicando la regla de oro **3-2-1**.
 - [x] Calcular el espacio útil y la tolerancia a fallos de los niveles de almacenamiento **RAID (0, 1, 5, 6, 10)**.
 
@@ -26,11 +26,11 @@ El CPD (*Data Center*) es el recinto donde se concentran los servidores, equipos
 ```mermaid
 flowchart TD
     subgraph CPD ["Medidas de Protección del CPD"]
-        ACC["Control de Acceso Físico\n(Tornos, tarjetas RFID, biometría, CCTV)\nSolo personal autorizado registrado"]
-        ENV["Control Ambiental\n(Temp: 18–27°C | Humedad: 40–60%)\nEvita condensación y electricidad estática"]
-        INC["Extinción Automática\n(Gas inerte FM-200 / Novec 1230)\nNUNCA agua a presión sobre servidores"]
-        PWR["Suministro Redundante\n(Doble acometida eléctrica + SAI + Grupo diésel)"]
-        RED["Redundancia de Red\n(Doble proveedor ISP por rutas físicas distintas)"]
+        ACC["Control de Acceso Físico<br/>(Tornos, tarjetas RFID, biometría, CCTV)<br/>Solo personal autorizado registrado"]
+        ENV["Control Ambiental<br/>(Temp: 18–27°C | Humedad: 40–60%)<br/>Evita condensación y electricidad estática"]
+        INC["Extinción Automática<br/>(Agentes limpios: FM-200 / Novec 1230 o gases inertes como Inergen)<br/>NUNCA agua a presión sobre servidores"]
+        PWR["Suministro Redundante<br/>(Doble acometida eléctrica + SAI + Grupo diésel)"]
+        RED["Redundancia de Red<br/>(Doble proveedor ISP por rutas físicas distintas)"]
     end
 ```
 
@@ -39,7 +39,7 @@ flowchart TD
 | Amenaza Física | Consecuencia | Salvaguarda Obligatoria |
 | :--- | :--- | :--- |
 | **Inundación / Filtraciones** | Cortocircuito y destrucción | Ubicar el CPD en plantas intermedias; **nunca en sótanos**; suelo técnico elevado con sensores de agua. |
-| **Incendio** | Destrucción total | Detectores ópticos de ionización y supresión automática por **gas inerte** (asfixia el fuego sin dañar la electrónica). |
+| **Incendio** | Destrucción total | Detectores ópticos de humo (o de aspiración temprana VESDA) y supresión automática mediante **agentes limpios** (halocarbonados como FM-200/Novec 1230 o gases inertes como Inergen, que no dejan residuo ni dañan la electrónica). |
 | **Robo / Sabotaje** | Pérdida de confidencialidad | Bastidores (*racks*) cerrados con llave, CCTV 24/7 y registro de accesos. |
 | **Picos y cortes eléctricos** | Parada abrupta / daño HW | **SAI (UPS)** + Grupo electrógeno con conmutación automática (*ATS*). |
 | **Electricidad estática** | Descargas destructivas | Suelo antiestático y mantener la humedad relativa entre el **40% y el 60%** (si baja del 30% se dispara la estática). |
@@ -48,15 +48,15 @@ flowchart TD
 
 ## 2. El SAI (Sistema de Alimentación Ininterrumpida / UPS)
 
-> [!IMPORTANT] Naturaleza del SAI
-> El SAI es una salvaguarda de **Seguridad Física y Pasiva**: actúa **tras** producirse la anomalía eléctrica para mitigar el impacto, garantizando la **Disponibilidad** y permitiendo un apagado ordenado o el arranque del grupo electrógeno.
+!!! info "Naturaleza del SAI"
+    El SAI es una salvaguarda de **Seguridad Física y Pasiva**: actúa **tras** producirse la anomalía eléctrica para mitigar el impacto, garantizando la **Disponibilidad** y permitiendo un apagado ordenado o el arranque del grupo electrógeno.
 
 ### 2.1 Topologías de SAI: Comparativa Técnica
 
 ```mermaid
 flowchart TD
     subgraph OFFLINE ["1. SAI Offline / Standby (VFD)"]
-        O1["Red Eléctrica ──► Equipo\n(Pasa directa sin filtrar)"]
+        O1["Red Eléctrica ──► Equipo<br/>(Pasa directa sin filtrar)"]
         O2["Si hay corte: Relé conmuta a batería en 2–10 ms"]
     end
     subgraph LINE_INT ["2. SAI Line-Interactive (VI)"]
@@ -117,8 +117,8 @@ Fórmula: VA = Vatios / Factor de Potencia (FP)
 VA = 1275 / 0,9 = 1416,67 VA
 ```
 
-> [!TIP] Selección Comercial
-> Elegiríamos comercialmente un SAI Online de **1500 VA (o 2000 VA)** que garantice al menos **1300 W** de entrega real.
+!!! tip "Selección Comercial"
+    Elegiríamos comercialmente un SAI Online de **1500 VA (o 2000 VA)** que garantice al menos **1300 W** de entrega real.
 
 ---
 
@@ -129,9 +129,9 @@ VA = 1275 / 0,9 = 1416,67 VA
 ```mermaid
 flowchart LR
     subgraph Estrategias ["Tipos de Backup"]
-        C["COMPLETA\nCopia el 100% de los datos"]
-        I["INCREMENTAL\nCopia cambios desde la ÚLTIMA copia\n(sea completa o incremental)"]
-        D["DIFERENCIAL\nCopia cambios desde la ÚLTIMA COMPLETA\n(va creciendo cada día)"]
+        C["COMPLETA<br/>Copia el 100% de los datos"]
+        I["INCREMENTAL<br/>Copia cambios desde la ÚLTIMA copia<br/>(sea completa o incremental)"]
+        D["DIFERENCIAL<br/>Copia cambios desde la ÚLTIMA COMPLETA<br/>(va creciendo cada día)"]
     end
 ```
 
@@ -157,8 +157,8 @@ flowchart LR
    └────────────────────────────────────────────────────────┘
 ```
 
-> [!CAUTION] Riesgo de ignorar el "1"
-> Si tienes la copia original en el servidor y el backup en un NAS dentro de la misma sala, un incendio, una inundación o un robo se llevará ambas copias al mismo tiempo.
+!!! danger "Riesgo de ignorar el \"1\""
+    Si tienes la copia original en el servidor y el backup en un NAS dentro de la misma sala, un incendio, una inundación o un robo se llevará ambas copias al mismo tiempo.
 
 ---
 
@@ -169,13 +169,13 @@ RAID (*Redundant Array of Independent Disks*) combina múltiples discos para apo
 | Nivel RAID | Nombre | Discos Mínimos | Espacio Útil | Tolerancia a Fallos | Rendimiento |
 | :---: | :--- | :---: | :---: | :---: | :---: |
 | **RAID 0** | *Striping* (Fraccionamiento) | 2 | $N \times S$ (100%) | ❌ **0 discos** (si uno falla, se pierde TODO) | 🔼 Muy alto (Lectura y Escritura) |
-| **RAID 1** | *Mirroring* (Espejo) | 2 | $50\%$ | ✅ **1 disco** por pareja | 🔼 Buena lectura, escritura normal |
+| **RAID 1** | *Mirroring* (Espejo) | 2 | $1 \times S$ ($50\%$ con 2 discos) | ✅ **$N - 1$ discos** (1 disco en pareja) | 🔼 Buena lectura, escritura normal |
 | **RAID 5** | Fraccionamiento con paridad distribuida | **3** | $(N - 1) \times S$ | ✅ **1 disco** | 🔼 Alta lectura, escritura moderada por cálculo de paridad |
 | **RAID 6** | Fraccionamiento con doble paridad | **4** | $(N - 2) \times S$ | ✅ **2 discos** | 🔼 Excelente lectura, escritura más lenta |
-| **RAID 10** | Espejo de franjas (RAID 1+0) | **4** (pares) | $50\%$ | ✅ **1 disco por cada sub-array** en espejo | 🚀 Máximo rendimiento y recuperación rápida |
+| **RAID 10** | Franjas de espejos (RAID 1+0) | **4** (pares) | $\frac{N \times S}{2}$ ($50\%$) | ✅ **1 disco por cada sub-array** en espejo | 🚀 Máximo rendimiento y recuperación rápida |
 
-> [!WARNING] Mantra del Administrador de Sistemas
-> **"RAID NO ES UNA COPIA DE SEGURIDAD"**. El RAID protege contra el fallo mecánico de un disco duro. No protege si un usuario borra un archivo por error, si entra un ransomware que cifra la partición o si cae un rayo que quema el chasis entero.
+!!! warning "Mantra del Administrador de Sistemas"
+    **"RAID NO ES UNA COPIA DE SEGURIDAD"**. El RAID protege contra el fallo mecánico de un disco duro. No protege si un usuario borra un archivo por error, si entra un ransomware que cifra la partición o si cae un rayo que quema el chasis entero.
 
 ---
 
@@ -183,10 +183,11 @@ RAID (*Redundant Array of Independent Disks*) combina múltiples discos para apo
 
 | Parámetro | Fórmula |
 | :--- | :--- |
-| **Cálculo de VA de un SAI** | $\text{VA} = \frac{\text{Watios Totales} \times 1,25}{\text{Factor de Potencia (FP)}}$ |
+| **Cálculo de VA de un SAI** | $\text{VA} = \frac{\text{Vatios Totales} \times 1,25}{\text{Factor de Potencia (FP)}}$ |
+| **Espacio útil RAID 1** | $\text{Capacidad Útil} = S$ (capacidad de un único disco, el menor) |
 | **Espacio útil RAID 5** | $\text{Capacidad Útil} = (N - 1) \times \text{Capacidad del disco menor}$ |
 | **Espacio útil RAID 6** | $\text{Capacidad Útil} = (N - 2) \times \text{Capacidad del disco menor}$ |
-| **Espacio útil RAID 1 / RAID 10** | $\text{Capacidad Útil} = \frac{N \times S}{2}$ ($50\%$ del total de discos) |
+| **Espacio útil RAID 10** | $\text{Capacidad Útil} = \frac{N \times S}{2}$ ($50\%$ del total con $N$ par $\ge 4$) |
 | **Restauración con Incrementales** | Completa base + Incremental 1 + Incremental 2 + ... + Incremental $N$ |
 | **Restauración con Diferenciales** | Completa base + Última Diferencial |
 
@@ -195,7 +196,7 @@ RAID (*Redundant Array of Independent Disks*) combina múltiples discos para apo
 ## ❓ Test de Autoevaluación
 
 ??? question "¿Por qué en un CPD nunca se debe utilizar agua convencional como agente extintor de incendios?"
-    **Respuesta**: Porque el agua convencional es conductora de electricidad (provocaría cortocircuitos masivos y explosiones en equipos encendidos) y destruiría irremediablemente los componentes electrónicos y cabinas de almacenamiento. En su lugar se emplean **gases inertes (FM-200, Novec 1230 o Inergen)**, que extinguen el fuego desplazando el oxígeno o enfriando la reacción química sin dejar residuo ni conducir la corriente.
+    **Respuesta**: Porque el agua convencional es conductora de electricidad (provocaría cortocircuitos masivos y explosiones en equipos encendidos) y destruiría irremediablemente los componentes electrónicos y cabinas de almacenamiento. En su lugar se emplean **agentes limpios** —tanto agentes químicos halocarbonados (**FM-200**, **Novec 1230**) que enfrían e inhiben la combustión, como **gases inertes** (**Inergen**, Argonite) que reducen el oxígeno— sin dejar residuo ni conducir la corriente.
 
 ??? question "Una empresa tiene 4 discos duros de 4 TB cada uno. ¿Qué capacidad útil y qué tolerancia a fallos obtendrá si monta un RAID 5 vs un RAID 6?"
     **Respuesta**:

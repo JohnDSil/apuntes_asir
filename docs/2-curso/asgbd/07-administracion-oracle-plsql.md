@@ -1,4 +1,4 @@
-# 6. Administración de Oracle Database y Programación PL/SQL
+# 7. Administración de Oracle Database y Programación PL/SQL
 
 En entornos empresariales, **Oracle Database** es uno de los motores relacionales más robustos. En ASGBD se aborda tanto la administración de instancias y usuarios multitenant (CDB/PDB) como la programación de lógica de negocio en servidor mediante **PL/SQL**.
 
@@ -7,6 +7,7 @@ En entornos empresariales, **Oracle Database** es uno de los motores relacionale
 ## 1. Conexión y Gestión de Usuarios en Oracle Express (XE)
 
 Desde Oracle 12c en adelante, el motor utiliza una arquitectura **Multitenant**:
+
 - **CDB (*Container Database*):** Base de datos contenedora raíz (`CDB$ROOT`).
 - **PDB (*Pluggable Database*):** Bases de datos conectables independientes donde residen las aplicaciones y esquemas de usuario (por defecto en Oracle XE se llama **`xepdb1`**).
 
@@ -36,8 +37,8 @@ GRANT connect, resource TO daniel;
 ALTER USER daniel QUOTA UNLIMITED ON USERS;
 ```
 
-> [!IMPORTANT] **El rol de la cuota en tablespaces (Quota on USERS)**
-> Aunque al usuario se le conceda el rol `RESOURCE`, **por defecto no tiene cuota asignada en disco**. Si no se ejecuta `ALTER USER ... QUOTA UNLIMITED ON USERS`, cualquier intento de `CREATE TABLE` o `INSERT` fallará con el error `ORA-01950: no privileges on tablespace 'USERS'`.
+!!! info "El rol de la cuota en tablespaces (Quota on USERS)"
+    Aunque al usuario se le conceda el rol `RESOURCE`, **por defecto no tiene cuota asignada en disco**. Si no se ejecuta `ALTER USER ... QUOTA UNLIMITED ON USERS`, cualquier intento de `CREATE TABLE` o `INSERT` fallará con el error `ORA-01950: no privileges on tablespace 'USERS'`.
 
 ---
 
@@ -52,10 +53,10 @@ ALTER USER daniel QUOTA UNLIMITED ON USERS;
 ```mermaid
 graph TD
     Bloque["Estructura de un Bloque PL/SQL"]
-    Bloque --> Dec["DECLARE (Opcional)\nVariables, constantes, cursores y tipos"]
-    Bloque --> Beg["BEGIN (Obligatorio)\nInstrucciones SQL y lógica algorítmica"]
-    Bloque --> Exc["EXCEPTION (Opcional)\nManejadores de error en ejecución"]
-    Bloque --> Fin["END; (Obligatorio)\nFin del bloque (cerrado con '/')"]
+    Bloque --> Dec["DECLARE (Opcional)<br/>Variables, constantes, cursores y tipos"]
+    Bloque --> Beg["BEGIN (Obligatorio)<br/>Instrucciones SQL y lógica algorítmica"]
+    Bloque --> Exc["EXCEPTION (Opcional)<br/>Manejadores de error en ejecución"]
+    Bloque --> Fin["END; (Obligatorio)<br/>Fin del bloque (cerrado con '/')"]
 ```
 
 ### Estructura Canónica y Asignación de Variables
@@ -91,8 +92,8 @@ END;
 /
 ```
 
-> [!NOTE] **Activación de salida por consola**
-> En clientes como SQL*Plus o SQL Developer, el búfer de salida de `DBMS_OUTPUT.PUT_LINE` está inactivo por defecto. Se debe ejecutar **`SET SERVEROUTPUT ON;`** antes de lanzar cualquier bloque.
+!!! note "Activación de salida por consola"
+    En clientes como SQL*Plus o SQL Developer, el búfer de salida de `DBMS_OUTPUT.PUT_LINE` está inactivo por defecto. Se debe ejecutar **`SET SERVEROUTPUT ON;`** antes de lanzar cualquier bloque.
 
 ### Variables de Registro con `%ROWTYPE`
 Permite declarar una variable estructurada que adopta automáticamente todas las columnas y tipos de una fila completa de una tabla o de un cursor:
@@ -158,50 +159,51 @@ END;
 
 ### 3. Bucles Repetitivos
 
-````carousel
-```sql
--- 1. Bucle Simple (LOOP ... EXIT WHEN)
-DECLARE
-    v_contador NUMBER := 1;
-BEGIN
-    LOOP
-        DBMS_OUTPUT.PUT_LINE('Iteración: ' || v_contador);
-        v_contador := v_contador + 1;
-        EXIT WHEN v_contador > 5;
-    END LOOP;
-END;
-/
-```
-<!-- slide -->
-```sql
--- 2. Bucle Mientras (WHILE ... LOOP)
-DECLARE
-    v_i NUMBER := 1;
-BEGIN
-    WHILE v_i <= 5 LOOP
-        DBMS_OUTPUT.PUT_LINE('Valor WHILE: ' || v_i);
-        v_i := v_i + 1;
-    END LOOP;
-END;
-/
-```
-<!-- slide -->
-```sql
--- 3. Bucle Contador (FOR ... IN)
-BEGIN
-    -- Nota: 'i' se declara implícitamente como entero
-    FOR i IN 1..5 LOOP
-        DBMS_OUTPUT.PUT_LINE('Paso ascendente: ' || i);
-    END LOOP;
+=== "1. Bucle Simple (LOOP)"
+    ```sql
+    -- 1. Bucle Simple (LOOP ... EXIT WHEN)
+    DECLARE
+        v_contador NUMBER := 1;
+    BEGIN
+        LOOP
+            DBMS_OUTPUT.PUT_LINE('Iteración: ' || v_contador);
+            v_contador := v_contador + 1;
+            EXIT WHEN v_contador > 5;
+        END LOOP;
+    END;
+    /
+    ```
 
-    -- Con modificador REVERSE (cuenta decreciente)
-    FOR i IN REVERSE 1..5 LOOP
-        DBMS_OUTPUT.PUT_LINE('Paso inverso: ' || i);
-    END LOOP;
-END;
-/
-```
-````
+=== "2. Bucle Mientras (WHILE)"
+    ```sql
+    -- 2. Bucle Mientras (WHILE ... LOOP)
+    DECLARE
+        v_i NUMBER := 1;
+    BEGIN
+        WHILE v_i <= 5 LOOP
+            DBMS_OUTPUT.PUT_LINE('Valor WHILE: ' || v_i);
+            v_i := v_i + 1;
+        END LOOP;
+    END;
+    /
+    ```
+
+=== "3. Bucle Contador (FOR)"
+    ```sql
+    -- 3. Bucle Contador (FOR ... IN)
+    BEGIN
+        -- Nota: 'i' se declara implícitamente como entero
+        FOR i IN 1..5 LOOP
+            DBMS_OUTPUT.PUT_LINE('Paso ascendente: ' || i);
+        END LOOP;
+
+        -- Con modificador REVERSE (cuenta decreciente)
+        FOR i IN REVERSE 1..5 LOOP
+            DBMS_OUTPUT.PUT_LINE('Paso inverso: ' || i);
+        END LOOP;
+    END;
+    /
+    ```
 
 ---
 
@@ -279,16 +281,16 @@ Un **cursor** es un puntero hacia un área privada de memoria de trabajo (*Priva
 
 ```mermaid
 flowchart TD
-    Decl["1. DECLARE (Declaración)\nCURSOR c_emp IS SELECT..."] --> Open["2. OPEN (Apertura)\nSe evalúa y ejecuta la consulta SQL en la BD"]
-    Open --> Fetch["3. FETCH (Recuperación)\nLee fila a fila hacia variables de memoria"]
-    Fetch --> Check{"¿Hay más filas?\n(c_emp%FOUND)"}
+    Decl["1. DECLARE (Declaración)<br/>CURSOR c_emp IS SELECT..."] --> Open["2. OPEN (Apertura)<br/>Se evalúa y ejecuta la consulta SQL en la BD"]
+    Open --> Fetch["3. FETCH (Recuperación)<br/>Lee fila a fila hacia variables de memoria"]
+    Fetch --> Check{"¿Hay más filas?<br/>(c_emp%FOUND)"}
     Check -->|"SÍ"| Fetch
-    Check -->|"NO"| Close["4. CLOSE (Cierre)\nLibera la memoria del servidor"]
+    Check -->|"NO"| Close["4. CLOSE (Cierre)<br/>Libera la memoria del servidor"]
 ```
 
 ### Tipos de Cursores
 1. **Cursores Implícitos:** Generados de forma automática por Oracle para cada orden `DML` (`INSERT`, `UPDATE`, `DELETE`) o `SELECT ... INTO` de fila única.
-   - Atributos accesibles mediante el prefijo `SQL`: `SQL%FOUND`, `SQL%NOTFOUND`, `SQL%ROWCOUNT`.
+    - Atributos accesibles mediante el prefijo `SQL`: `SQL%FOUND`, `SQL%NOTFOUND`, `SQL%ROWCOUNT`.
 2. **Cursores Explícitos:** Declarados expresamente por el desarrollador para procesar consultas que devuelven **múltiples filas**.
 
 ### Atributos de un Cursor Explícito:
@@ -385,10 +387,10 @@ graph TD
     TiposExc["Tipos de Excepciones en PL/SQL"]
     TiposExc --> Pred["1. Predefinidas por Oracle"]
     TiposExc --> DefUser["2. Definidas por el Usuario"]
-    Pred --> PredNom["Con Nombre Estándar\n(NO_DATA_FOUND, TOO_MANY_ROWS, etc.)"]
-    Pred --> PredSinNom["Sin Nombre Estándar\n(Asociadas con PRAGMA EXCEPTION_INIT)"]
-    DefUser --> DefNom["Con Nombre Propio\n(Disparadas con RAISE)"]
-    DefUser --> DefSinNom["Sin Nombre (Mensajes Personalizados)\n(RAISE_APPLICATION_ERROR)"]
+    Pred --> PredNom["Con Nombre Estándar<br/>(NO_DATA_FOUND, TOO_MANY_ROWS, etc.)"]
+    Pred --> PredSinNom["Sin Nombre Estándar<br/>(Asociadas con PRAGMA EXCEPTION_INIT)"]
+    DefUser --> DefNom["Con Nombre Propio<br/>(Disparadas con RAISE)"]
+    DefUser --> DefSinNom["Sin Nombre (Mensajes Personalizados)<br/>(RAISE_APPLICATION_ERROR)"]
 ```
 
 ---
@@ -493,7 +495,7 @@ END;
 ---
 
 ### 4. Emisión de Errores con `RAISE_APPLICATION_ERROR`
-Es un procedimiento del sistema que permite **devolver mensajes de error personalizados y abortar la transacción** hacia la aplicación cliente (por ejemplo Java, Python, PHP o SQL Developer).
+Es un procedimiento del sistema que permite **devolver mensajes de error personalizados e interrumpir la ejecución del subprograma o sentencia actual** hacia la aplicación cliente (por ejemplo Java, Python, PHP o SQL Developer). Deshace únicamente los cambios de dicha sentencia (rollback a nivel de sentencia), no toda la transacción previa pendiente.
 
 - **Rango de códigos permitidos:** Entre **`-20000`** y **`-20999`**.
 - Solo puede invocarse desde subprogramas almacenados o bloques ejecutables.
@@ -580,22 +582,27 @@ BEGIN
         END;
     END LOOP;
 
-    -- 2. Limpieza de sinónimos públicos creados por el usuario conectado
+    -- 2. Limpieza de sinónimos públicos que apunten a objetos del usuario conectado
+    -- (Requiere el privilegio DROP PUBLIC SYNONYM; si no se tiene, se captura en EXCEPTION)
     FOR cur_rec IN (
-        SELECT *
+        SELECT synonym_name
         FROM all_synonyms
-        WHERE table_owner IN (SELECT USER FROM dual)
+        WHERE owner = 'PUBLIC'
+          AND table_owner = USER
     )
     LOOP
         BEGIN
-            EXECUTE IMMEDIATE 'DROP PUBLIC SYNONYM ' || cur_rec.synonym_name;
+            EXECUTE IMMEDIATE 'DROP PUBLIC SYNONYM "' || cur_rec.synonym_name || '"';
+        EXCEPTION
+            WHEN OTHERS THEN
+                DBMS_OUTPUT.PUT_LINE('FAILED: DROP PUBLIC SYNONYM "' || cur_rec.synonym_name || '" (' || SQLERRM || ')');
         END;
     END LOOP;
 END;
 /
 ```
 
-> [!TIP] **Ventajas del script con SQL dinámico (`EXECUTE IMMEDIATE`)**
-> - **Independencia del orden de dependencia:** Al incluir `CASCADE CONSTRAINTS`, no importa en qué orden aparezcan las tablas maestras e hijas en el catálogo.
-> - **Tolerancia a fallos:** El subbloque interno `BEGIN ... EXCEPTION WHEN OTHERS` garantiza que si un objeto falla al borrarse, la ejecución no se aborta y continúa limpiando los objetos restantes.
+!!! tip "Ventajas del script con SQL dinámico (`EXECUTE IMMEDIATE`)"
+    - **Independencia del orden de dependencia:** Al incluir `CASCADE CONSTRAINTS`, no importa en qué orden aparezcan las tablas maestras e hijas en el catálogo.
+    - **Tolerancia a fallos:** El subbloque interno `BEGIN ... EXCEPTION WHEN OTHERS` garantiza que si un objeto falla al borrarse, la ejecución no se aborta y continúa limpiando los objetos restantes.
 

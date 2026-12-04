@@ -19,9 +19,9 @@ sudo apt install -y zenity
 ### Características Principales
 - Retorna la entrada del usuario a través de la **salida estándar (`stdout`)**.
 - Emite los códigos de retorno habituales en `$?`:
-  - `0`: El usuario pulsó **Aceptar / OK** o seleccionó afirmativamente.
-  - `1`: El usuario pulsó **Cancelar** o cerró la ventana con el aspa (`X`).
-  - `5`: Tiempo límite de espera agotado (`--timeout`).
+    - `0`: El usuario pulsó **Aceptar / OK** o seleccionó afirmativamente.
+    - `1`: El usuario pulsó **Cancelar** o cerró la ventana con el aspa (`X`).
+    - `5`: Tiempo límite de espera agotado (`--timeout`).
 
 ---
 
@@ -44,7 +44,7 @@ mindmap
       --calendar
       --color-selection
       --scale
-    Visualizacion y Control
+    Visualización y Control
       --text-info
       --list
       --progress
@@ -237,8 +237,8 @@ echo "35"; sleep 1
 echo "# Sincronizando repositorios remotos..."; sleep 1
 echo "75"; sleep 1
 echo "# Aplicando actualizaciones del kernel..."; sleep 1
-echo "100"; sleep 1
 echo "# Finalizado con éxito."
+echo "100"; sleep 1
 ) | zenity --progress \
            --title="Actualización del Sistema" \
            --text="Iniciando tareas de mantenimiento..." \
@@ -250,8 +250,8 @@ if [ $? -eq 0 ]; then
 fi
 ```
 
-> [!TIP] Opción `--pulsate`
-> Si el script ejecuta una tarea cuya duración exacta se desconoce (por ejemplo, una descarga prolongada con `wget` o una compilación), el parámetro `--pulsate` muestra una barra oscilante continua hasta que el proceso finaliza.
+!!! tip "Opción `--pulsate`"
+    Si el script ejecuta una tarea cuya duración exacta se desconoce (por ejemplo, una descarga prolongada con `wget` o una compilación), el parámetro `--pulsate` muestra una barra oscilante continua hasta que el proceso finaliza.
 
 ---
 
@@ -346,10 +346,12 @@ case "$ACCION" in
             (
                 echo "20"; sleep 1
                 echo "# Comprimiendo archivos..."; tar -czf "$DEST" -C "$DIR" . 2>/dev/null
-                echo "100"; sleep 1
                 echo "# Respaldo finalizado con éxito."
+                echo "100"; sleep 1
             ) | zenity --progress --title="Generando Respaldo" --percentage=0 --auto-close
-            zenity --info --text="Copia almacenada en: $DEST"
+            if [ $? -eq 0 ] && [ -f "$DEST" ]; then
+                zenity --info --text="Copia almacenada en: $DEST"
+            fi
         fi
         ;;
     3)

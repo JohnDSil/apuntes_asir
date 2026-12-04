@@ -2,9 +2,9 @@
 
 La monitorización es el conjunto de prácticas y herramientas destinadas a supervisar el comportamiento, disponibilidad y rendimiento de los sistemas informáticos, garantizando una postura proactiva frente a cualquier incidente.
 
-> [!QUESTION] **El principio fundamental de la monitorización**
-> *¿Qué pasaría si un servidor crítico falla y nadie se entera hasta que los usuarios empiezan a quejarse?*  
-> El objetivo de la monitorización en DevOps es **detectar cualquier anomalía antes de que afecte al usuario final y al negocio**.
+!!! question "El principio fundamental de la monitorización"
+    *¿Qué pasaría si un servidor crítico falla y nadie se entera hasta que los usuarios empiezan a quejarse?*  
+    El objetivo de la monitorización en DevOps es **detectar cualquier anomalía antes de que afecte al usuario final y al negocio**.
 
 ---
 
@@ -46,14 +46,14 @@ GNU/Linux dispone de utilidades nativas de terminal imprescindibles para el diag
 
 ```mermaid
 graph TD
-    ps["ps\n(Snapshot estático)"] --> top["top\n(Dinámico en tiempo real)"]
-    top --> htop["htop\n(Visual, interactivo con colores)"]
-    htop --> atop["atop\n(Avanzado a nivel de kernel)"]
+    ps["ps<br/>(Snapshot estático)"] --> top["top<br/>(Dinámico en tiempo real)"]
+    top --> htop["htop<br/>(Visual, interactivo con colores)"]
+    htop --> atop["atop<br/>(Avanzado a nivel de kernel)"]
 ```
 
 | Comando | Descripción | Ejemplo de uso práctico |
 |---|---|---|
-| `ps` | Muestra una instantánea puntual de los procesos activos en ejecución. | `ps aux \| grep nginx` |
+| `ps` | Muestra una instantánea puntual de los procesos activos en ejecución. | <code>ps aux &#124; grep nginx</code> |
 | `top` | Proporciona una vista dinámica en tiempo real de los procesos que más CPU y memoria consumen. | `top` |
 | `htop` | Versión mejorada e interactiva de `top` con barras de colores, scroll vertical/horizontal y envío de señales (`kill`). | `htop` |
 | `atop` | Monitor avanzado que registra y analiza la actividad detallada de todos los procesos a nivel de hardware y kernel. | `atop` |
@@ -99,10 +99,10 @@ iostat -xz 2
 ```mermaid
 flowchart TD
     subgraph DiagnosticoLocal ["Diagnóstico Interno (Local)"]
-        SS["ss\n'¿Qué puertos tengo abiertos yo?'"]
+        SS["ss<br/>'¿Qué puertos tengo abiertos yo?'"]
     end
     subgraph DiagnosticoRed ["Auditoría Externa (Red)"]
-        NMAP["nmap\n'¿Qué puertos tiene abiertos ese equipo?'"]
+        NMAP["nmap<br/>'¿Qué puertos tiene abiertos ese equipo?'"]
     end
 ```
 
@@ -111,9 +111,9 @@ flowchart TD
 | **`ss`** (*Socket Statistics*) | Muestra conexiones de red, sockets en escucha y estadísticas TCP/UDP. Reemplazo moderno y eficiente de `netstat`. | **Local** | Identificar qué procesos locales tienen puertos abiertos y escuchando (`ss -tulpn`). |
 | **`nmap`** (*Network Mapper*) | Escáner y auditor de seguridad que rastrea hosts, detecta puertos abiertos, servicios y versiones de SO. | **Red (remota o local)** | Auditoría externa, descubrimiento de equipos en la subred y pruebas de penetración. |
 
-> [!TIP] **Regla nemotécnica rápida**
-> - **`ss`** = *"¿Qué puertos tengo abiertos yo en mi máquina?"*
-> - **`nmap`** = *"¿Qué puertos tiene abiertos aquel servidor en la red?"*
+!!! tip "Regla nemotécnica rápida"
+    - **`ss`** = *"¿Qué puertos tengo abiertos yo en mi máquina?"*
+    - **`nmap`** = *"¿Qué puertos tiene abiertos aquel servidor en la red?"*
 
 ```bash
 # Ver puertos TCP y UDP en escucha en la máquina local sin resolver DNS (-n)
@@ -138,12 +138,12 @@ flowchart LR
     end
 
     subgraph Prometheus_Server ["Recolector de Métricas"]
-        Prom["Prometheus\n(Almacenamiento Time-Series & PromQL)"]
+        Prom["Prometheus<br/>(Almacenamiento Time-Series & PromQL)"]
     end
 
     subgraph Visualizacion ["Capa de Visualización y Alerta"]
-        Grafana["Grafana\n(Dashboards e Interfaces Interactivas)"]
-        Alerts["Alertmanager\n(Email, Telegram, Slack)"]
+        Grafana["Grafana<br/>(Dashboards e Interfaces Interactivas)"]
+        Alerts["Alertmanager<br/>(Email, Telegram, Slack)"]
     end
 
     Nodo1 -->|Pull / Scrape| Prom
@@ -154,21 +154,22 @@ flowchart LR
 ```
 
 ### Comparativa de soluciones:
+
 - **Nagios:**
-  - *Herramienta clásica de código abierto.*
-  - Supervisa hosts, puertos y servicios mediante plugins locales y remotos (NRPE).
-  - Genera informes y notificaciones fiables; excelente para redes locales y entornos tradicionales.
+    - *Herramienta clásica de código abierto.*
+    - Supervisa hosts, puertos y servicios mediante plugins locales y remotos (NRPE).
+    - Genera informes y notificaciones fiables; excelente para redes locales y entornos tradicionales.
 - **Zabbix:**
-  - *Solución integral empresarial todo en uno.*
-  - Monitorización con agente o sin agente (SNMP, IPMI, JMX).
-  - Incluye recolección de métricas, motor de alertas avanzado y gráficos personalizables en una interfaz web nativa.
+    - *Solución integral empresarial todo en uno.*
+    - Monitorización con agente o sin agente (SNMP, IPMI, JMX).
+    - Incluye recolección de métricas, motor de alertas avanzado y gráficos personalizables en una interfaz web nativa.
 - **Prometheus:**
-  - *Estándar cloud-native para DevOps (graduado en CNCF).*
-  - Diseñado para entornos dinámicos y contenedores (Docker y Kubernetes).
-  - Emplea un modelo de **series temporales**, recolección basada en *pull* periódicos (*scraping*) y un potente lenguaje de consultas (**PromQL**).
+    - *Estándar cloud-native para DevOps (graduado en CNCF).*
+    - Diseñado para entornos dinámicos y contenedores (Docker y Kubernetes).
+    - Emplea un modelo de **series temporales**, recolección basada en *pull* periódicos (*scraping*) y un potente lenguaje de consultas (**PromQL**).
 - **Grafana:**
-  - *Plataforma líder de visualización y dashboards.*
-  - No es una base de datos de monitorización por sí misma, sino un motor de visualización interactivo que se conecta a fuentes como Prometheus, Zabbix, Elasticsearch o InfluxDB para crear cuadros de mando claros, atractivos y accionables.
+    - *Plataforma líder de visualización y dashboards.*
+    - No es una base de datos de monitorización por sí misma, sino un motor de visualización interactivo que se conecta a fuentes como Prometheus, Zabbix, Elasticsearch o InfluxDB para crear cuadros de mando claros, atractivos y accionables.
 
 ---
 

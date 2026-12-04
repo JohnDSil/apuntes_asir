@@ -2,8 +2,8 @@
 
 En los entornos modernos de administración de bases de datos (**ASGBD**), la virtualización ligera basada en contenedores (**Docker**) se ha convertido en el estándar para aprovisionar, aislar, replicar y orquestar servidores como **MariaDB**, **MySQL**, **PostgreSQL** y **Oracle Database**.
 
-> [!NOTE] **Fuente y Contexto**
-> Esta guía sintetiza el temario oficial del curso de Docker para desarrollo y administración de sistemas (*por Juan Diego Pérez Jiménez - pekechis*).
+!!! note "Fuente y Contexto"
+    Esta guía sintetiza el temario oficial del curso de Docker para desarrollo y administración de sistemas (*por Juan Diego Pérez Jiménez - pekechis*).
 
 ---
 
@@ -198,12 +198,12 @@ Por defecto, los datos dentro de un contenedor se escriben en una **capa de escr
 ```mermaid
 flowchart TD
     subgraph Host ["💻 Máquina Anfitriona (Host)"]
-        VolPath["/var/lib/docker/volumes/datos_db/_data\n(Gestionado por Docker)"]
-        BindPath["/home/usuario/proyectos/db_data\n(Ruta arbitraria del Host)"]
+        VolPath["/var/lib/docker/volumes/datos_db/_data<br/>(Gestionado por Docker)"]
+        BindPath["/home/usuario/proyectos/db_data<br/>(Ruta arbitraria del Host)"]
     end
 
     subgraph Container ["🐳 Contenedor MariaDB"]
-        MySQLData["/var/lib/mysql\n(Directorio interno de datos)"]
+        MySQLData["/var/lib/mysql<br/>(Directorio interno de datos)"]
     end
 
     VolPath <==>|"1. Volumen Administrado (--mount type=volume)"| MySQLData
@@ -258,8 +258,8 @@ Docker permite aislar contenedores o comunicarlos de forma segura a través de r
 
 ### Redes Bridge Personalizadas y Resolución DNS Interna
 
-> [!IMPORTANT] **Regla fundamental de redes Docker**
-> En la red `bridge` por defecto de Docker, los contenedores **no** pueden resolverse mutuamente por su nombre. En una red personalizada creada por el usuario, Docker activa un **servidor DNS interno integrado** que permite que una aplicación web se conecte a su base de datos usando directamente el nombre del contenedor (ej. `host: "servidor-db"`).
+!!! info "Regla fundamental de redes Docker"
+    En la red `bridge` por defecto de Docker, los contenedores **no** pueden resolverse mutuamente por su nombre. En una red personalizada creada por el usuario, Docker activa un **servidor DNS interno integrado** que permite que una aplicación web se conecte a su base de datos usando directamente el nombre del contenedor (ej. `host: "servidor-db"`).
 
 ```bash
 # 1. Crear una red bridge personalizada
@@ -343,7 +343,7 @@ services:
       MYSQL_ROOT_PASSWORD: rootpassword
       MYSQL_DATABASE: universidad
       MYSQL_USER: alumno
-      MYSQL_PASSWORD: aluminopassword
+      MYSQL_PASSWORD: alumnopassword
     volumes:
       - db_datos:/var/lib/mysql
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
@@ -397,23 +397,30 @@ docker compose down -v
 
 1. **Principio de menor privilegio:** Evitar ejecutar motores como usuario `root`. Utilizar la directiva `USER` o banderas `--user`.
 2. **Escaneo de vulnerabilidades:** Analizar imágenes con herramientas como **Trivy** o **Docker Scout** antes de pasarlas a producción:
-   ```bash
-   trivy image mariadb:11.2
-   ```
-3. **Sistemas de ficheros de solo lectura:** Prevenir modificaciones maliciosas en el contenedor montando el sistema raíz como solo lectura con `--read-only` y asignando volúmenes solo a rutas indispensables:
-   ```bash
-   docker run -d --read-only -v vol_datos:/var/lib/mysql mariadb:11.2
-   ```
+
+    ```bash
+    trivy image mariadb:11.2
+    ```
+3. **Sistemas de ficheros de solo lectura:** Prevenir modificaciones maliciosas en el contenedor montando el sistema raíz como solo lectura con `--read-only` y asignando volúmenes o `tmpfs` solo a las rutas escribibles indispensables:
+
+    ```bash
+    docker run -d --read-only \
+      -e MARIADB_ROOT_PASSWORD=secreto \
+      --tmpfs /run/mysqld --tmpfs /tmp \
+      -v vol_datos:/var/lib/mysql mariadb:11.2
+    ```
 4. **Límites de recursos (Hardware Quotas):** Evitar que un ataque o consulta ineficiente sature la CPU o memoria del servidor:
-   ```bash
-   docker run -d --memory="2g" --cpus="2.0" mariadb:11.2
-   ```
+
+    ```bash
+    docker run -d -e MARIADB_ROOT_PASSWORD=secreto --memory="2g" --cpus="2.0" mariadb:11.2
+    ```
 
 ---
 
 ## 9. CI/CD con Jenkins y Docker
 
 En entornos DevOps para bases de datos:
+
 - Jenkins ejecuta pipelines donde levanta un contenedor efímero de base de datos (por ejemplo, MariaDB o PostgreSQL).
 - Aplica las migraciones de esquema SQL y pruebas unitarias automáticas sobre dicho contenedor.
 - Si todas las pruebas tienen éxito, destruye el entorno efímero y publica la versión probada en producción.

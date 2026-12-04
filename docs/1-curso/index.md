@@ -8,14 +8,14 @@
 ```mermaid
 flowchart TD
     subgraph Sistemas ["Sistemas y Hardware"]
-        ISO["Implantación de SO (ISO)\nLinux Debian/Ubuntu y Windows Server"]
-        FH["Fundamentos de Hardware (FH)\nArquitectura interna, RAM, CPU, BIOS"]
+        ISO["Implantación de SO (ISO)<br/>Linux Debian/Ubuntu y Windows Server"]
+        FH["Fundamentos de Hardware (FH)<br/>Arquitectura interna, RAM, CPU, BIOS"]
     end
 
     subgraph RedesWeb ["Redes y Datos"]
-        PAR["Planificación y Adm. de Redes (PAR)\nSubnetting IPv4/IPv6, VLANs, Routing"]
-        GBD["Gestión de Bases de Datos (GBD)\nModelo E/R, Normalización, SQL"]
-        LMSGI["Lenguajes de Marcas (LMSGI)\nHTML5, CSS3, XML, XSD, XPath"]
+        PAR["Planificación y Adm. de Redes (PAR)<br/>Subnetting IPv4/IPv6, VLANs, Routing"]
+        GBD["Gestión de Bases de Datos (GBD)<br/>Modelo E/R, Normalización, SQL"]
+        LMSGI["Lenguajes de Marcas (LMSGI)<br/>HTML5, CSS3, XML, XSD, XPath"]
     end
 
     ISO --- PAR
@@ -44,35 +44,35 @@ flowchart TD
       <td><span class="tag tag-purple">ISO</span></td>
       <td>Instalación de distribuciones Linux (Debian/Ubuntu) y Windows Server, sistemas de archivos, particionado LVM/GPT, gestión de usuarios, permisos y procesos.</td>
       <td><span class="tag tag-blue">Sistemas</span></td>
-      <td><a class="module-link" href="iso.md">Ver apuntes :octicons-arrow-right-16:</a></td>
+      <td markdown="span">[Ver apuntes :octicons-arrow-right-16:](iso.md){ .module-link }</td>
     </tr>
     <tr>
       <td><strong>Planificación y Administración de Redes</strong></td>
       <td><span class="tag tag-purple">PAR</span></td>
       <td>Subnetting VLSM IPv4 e IPv6, modelo OSI y TCP/IP, cableado estructurado, conmutación en switches, configuración de VLANs y enrutamiento estático/dinámico.</td>
       <td><span class="tag tag-green">Redes</span></td>
-      <td><a class="module-link" href="redes.md">Ver apuntes :octicons-arrow-right-16:</a></td>
+      <td markdown="span">[Ver apuntes :octicons-arrow-right-16:](redes.md){ .module-link }</td>
     </tr>
     <tr>
       <td><strong>Gestión de Bases de Datos</strong></td>
       <td><span class="tag tag-purple">GBD</span></td>
       <td>Modelado conceptual Entidad-Relación, reglas de normalización (1FN a 3FN), álgebra relacional, DDL y DML en lenguaje SQL relacional (MySQL/MariaDB).</td>
       <td><span class="tag tag-purple">Bases de Datos</span></td>
-      <td><a class="module-link" href="bbdd.md">Ver apuntes :octicons-arrow-right-16:</a></td>
+      <td markdown="span">[Ver apuntes :octicons-arrow-right-16:](bbdd.md){ .module-link }</td>
     </tr>
     <tr>
       <td><strong>Fundamentos de Hardware</strong></td>
       <td><span class="tag tag-purple">FH</span></td>
       <td>Arquitectura de computadores von Neumann, buses, microprocesadores multinúcleo, tecnologías de memoria RAM, fuentes de alimentación y firmware BIOS/UEFI.</td>
       <td><span class="tag tag-gray">Hardware</span></td>
-      <td><a class="module-link" href="hardware.md">Ver apuntes :octicons-arrow-right-16:</a></td>
+      <td markdown="span">[Ver apuntes :octicons-arrow-right-16:](hardware.md){ .module-link }</td>
     </tr>
     <tr>
-      <td><strong>Lenguajes de Marcas y Sistemas de Gestión</strong></td>
+      <td><strong>Lenguajes de Marcas y Sistemas de Gestión de Información</strong></td>
       <td><span class="tag tag-purple">LMSGI</span></td>
       <td>Estructura y semántica HTML5, hojas de estilo CSS3, almacenamiento estructurado con XML, validación mediante DTD y XML Schema (XSD), y consultas XPath.</td>
       <td><span class="tag tag-green">Web & Marcas</span></td>
-      <td><a class="module-link" href="marcas.md">Ver apuntes :octicons-arrow-right-16:</a></td>
+      <td markdown="span">[Ver apuntes :octicons-arrow-right-16:](marcas.md){ .module-link }</td>
     </tr>
   </tbody>
 </table>

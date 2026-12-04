@@ -56,11 +56,11 @@ Docker permite encapsular el servidor web, el intérprete PHP, la base de datos 
 flowchart LR
     subgraph Host ["Máquina Anfitriona (Host Debian)"]
         subgraph RedDocker ["Red Virtual Docker (Bridge)"]
-            WP["Contenedor: WordPress\n(Apache + PHP Engine)\nPuerto Interno: 80"]
-            DB[("Contenedor: MariaDB\n(Base de Datos Relacional)\nPuerto Interno: 3306")]
+            WP["Contenedor: WordPress<br/>(Apache + PHP Engine)<br/>Puerto Interno: 80"]
+            DB[("Contenedor: MariaDB<br/>(Base de Datos Relacional)<br/>Puerto Interno: 3306")]
         end
-        VolWP[("Volumen: wp_data\n(/var/www/html)")] <--> WP
-        VolDB[("Volumen: db_data\n(/var/lib/mysql)")] <--> DB
+        VolWP[("Volumen: wp_data<br/>(/var/www/html)")] <--> WP
+        VolDB[("Volumen: db_data<br/>(/var/lib/mysql)")] <--> DB
         HostPort["Puerto 8080 (Host)"] -->|Mapeo de puertos| WP
     end
     WP <-->|Host: db:3306| DB
@@ -73,8 +73,6 @@ flowchart LR
 A continuación se detalla la configuración del archivo `docker-compose.yml` para desplegar el gestor de contenidos WordPress conectado a una base de datos MariaDB con persistencia de datos:
 
 ```yaml
-version: '3.8'
-
 services:
   # Servicio de Base de Datos
   db:
@@ -167,11 +165,12 @@ Cuando se gestionan aplicaciones web sobre Apache/PHP (ya sea en Docker o en el 
 
 - **Usuario del servidor web**: En sistemas Debian/Ubuntu el servidor web corre bajo el usuario y grupo `www-data:www-data`.
 - **Ajuste de permisos para subida de archivos**:
-  ```bash
-  # Ajustar propiedad de los archivos:
-  sudo chown -R www-data:www-data /var/www/miapp
 
-  # Permisos recomendados: 755 para carpetas y 644 para archivos
-  sudo find /var/www/miapp -type d -exec chmod 755 {} \;
-  sudo find /var/www/miapp -type f -exec chmod 644 {} \;
-  ```
+    ```bash
+    # Ajustar propiedad de los archivos:
+    sudo chown -R www-data:www-data /var/www/miapp
+
+    # Permisos recomendados: 755 para carpetas y 644 para archivos
+    sudo find /var/www/miapp -type d -exec chmod 755 {} \;
+    sudo find /var/www/miapp -type f -exec chmod 644 {} \;
+    ```

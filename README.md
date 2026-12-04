@@ -10,7 +10,7 @@ Para ver la web en local mientras escribes tus apuntes:
 
 1. Abre una terminal dentro de esta carpeta:
    ```bash
-   cd ~/apuntes-asir
+   cd ~/apuntes_asir
    ```
 
 2. Instala MkDocs Material si aún no lo tienes:
@@ -31,12 +31,12 @@ Para ver la web en local mientras escribes tus apuntes:
 ## 🌐 Cómo publicarlo en tu cuenta de GitHub
 
 1. Entra en tu cuenta de **[GitHub](https://github.com/)** y crea un nuevo repositorio llamado:
-   `apuntes-asir` (o el nombre que prefieras). **No** marques la opción de añadir README ni .gitignore porque ya los tenemos aquí.
+   `apuntes_asir` (o el nombre que prefieras). **No** marques la opción de añadir README ni .gitignore porque ya los tenemos aquí.
 
 2. En tu terminal, conecta este proyecto a tu repositorio remoto:
    ```bash
-   cd ~/apuntes-asir
-   git remote add origin https://github.com/TU_USUARIO/apuntes-asir.git
+   cd ~/apuntes_asir
+   git remote add origin https://github.com/JohnDSil/apuntes_asir.git
    git push -u origin main
    ```
 
@@ -45,4 +45,4 @@ Para ver la web en local mientras escribes tus apuntes:
    - Selecciona la rama **gh-pages** (que se creará automáticamente gracias a GitHub Actions) y pulsa **Save**.
 
 4. ¡Listo! En 2-3 minutos tu web estará publicada en:
-   `https://TU_USUARIO.github.io/apuntes-asir/`
+   `https://johndsil.github.io/apuntes_asir/`
