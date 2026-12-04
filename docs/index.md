@@ -29,7 +29,10 @@
 <div id="asir-progress-widget" class="progress-widget">
   <div class="progress-header">
     <span id="asir-progress-text">Progreso global de estudio: 0 de 30 unidades completadas</span>
-    <span id="asir-progress-pct">0%</span>
+    <span style="display:flex;align-items:center;gap:0.75rem;">
+      <span id="asir-progress-pct">0%</span>
+      <button id="asir-progress-reset" type="button" class="study-btn" style="padding:0.25rem 0.6rem;font-size:0.76rem;background:#475569;border-color:#475569;">Reiniciar</button>
+    </span>
   </div>
   <div class="progress-track">
     <div id="asir-progress-fill" class="progress-fill"></div>

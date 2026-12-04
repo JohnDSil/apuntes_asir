@@ -123,13 +123,23 @@
     document.querySelectorAll("a.module-link").forEach((a) => {
       const href = a.getAttribute("href") || "";
       const clean = href.replace(/^\.\//, "");
-      if (STUDY_UNITS.some((u) => clean.endsWith(u) && progress[u])) {
-        if (!a.dataset.markedDone) {
-          a.dataset.markedDone = "1";
-          a.insertAdjacentHTML("beforeend", ' <span title="Estudiado">✅</span>');
-        }
+      const doneBadge = a.querySelector(".asir-done-mark");
+      const isDone = STUDY_UNITS.some((u) => clean.endsWith(u) && progress[u]);
+      if (isDone && !doneBadge) {
+        a.insertAdjacentHTML("beforeend", ' <span class="asir-done-mark" title="Estudiado">✅</span>');
+      } else if (!isDone && doneBadge) {
+        doneBadge.remove();
       }
     });
+
+    const resetBtn = document.getElementById("asir-progress-reset");
+    if (resetBtn && !resetBtn.dataset.bound) {
+      resetBtn.dataset.bound = "1";
+      resetBtn.addEventListener("click", () => {
+        saveProgress({});
+        renderDashboardProgress();
+      });
+    }
   }
 
   function init() {

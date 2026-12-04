@@ -25,7 +25,24 @@ Herramientas rápidas para comprobar ejercicios de **Subnetting IPv4**, **dimens
 
 ---
 
-## 2. Dimensionado de SAI (Vatios → Volt-Amperios)
+## 2. Calculadora VLSM Automática (Múltiples Subredes)
+
+Introduce la red base y los hosts necesarios separados por comas; se ordenarán automáticamente de mayor a menor para evitar solapamientos.
+
+<div class="calc-box">
+  <div class="calc-row">
+    <label for="calc-vlsm-net"><strong>Red base:</strong></label>
+    <input id="calc-vlsm-net" class="quiz-select" type="text" value="172.16.0.0/24" style="width:165px;">
+    <label for="calc-vlsm-hosts"><strong>Hosts por subred:</strong></label>
+    <input id="calc-vlsm-hosts" class="quiz-select" type="text" value="100, 28, 2" style="width:170px;">
+    <button id="calc-vlsm-btn" type="button" class="study-btn">Calcular VLSM</button>
+  </div>
+  <div id="calc-vlsm-out" class="calc-output"></div>
+</div>
+
+---
+
+## 3. Dimensionado de SAI (Vatios → Volt-Amperios)
 
 Aplica automáticamente el margen de seguridad del **25%** ($\times 1,25$) y divide por el factor de potencia ($\text{FP}$).
 
@@ -42,7 +59,7 @@ Aplica automáticamente el margen de seguridad del **25%** ($\times 1,25$) y div
 
 ---
 
-## 3. Calculadora de Capacidad Útil y Tolerancia RAID
+## 4. Calculadora de Capacidad Útil y Tolerancia RAID
 
 <div class="calc-box">
   <div class="calc-row">

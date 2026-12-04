@@ -166,8 +166,99 @@
     run();
   }
 
+  function initVlsmCalc() {
+    const btn = document.getElementById("calc-vlsm-btn");
+    const netEl = document.getElementById("calc-vlsm-net");
+    const hostsEl = document.getElementById("calc-vlsm-hosts");
+    const out = document.getElementById("calc-vlsm-out");
+    if (!btn || !netEl || !hostsEl || !out) return;
+
+    function run() {
+      const [ipStr, cidrStr] = netEl.value.trim().split("/");
+      const baseIp = ipToInt(ipStr || "");
+      const baseCidr = Number(cidrStr);
+      if (baseIp === null || !Number.isInteger(baseCidr) || baseCidr < 8 || baseCidr > 30) {
+        out.innerHTML = `<span style="color:#ef4444;">Red base inválida. Ejemplo: <code>172.16.0.0/24</code></span>`;
+        return;
+      }
+
+      const reqs = hostsEl.value
+        .split(",")
+        .map((x) => parseInt(x.trim(), 10))
+        .filter((x) => !Number.isNaN(x) && x > 0);
+
+      if (reqs.length === 0) {
+        out.innerHTML = `<span style="color:#ef4444;">Introduce al menos un número de hosts válido separado por comas (ej. <code>100, 28, 2</code>).</span>`;
+        return;
+      }
+
+      const baseMask = (0xffffffff << (32 - baseCidr)) >>> 0;
+      const baseStart = (baseIp & baseMask) >>> 0;
+      const baseEnd = (baseStart | (~baseMask >>> 0)) >>> 0;
+
+      const sorted = reqs
+        .map((h, i) => ({ label: `Subred ${i + 1}`, hosts: h }))
+        .sort((a, b) => b.hosts - a.hosts);
+
+      let cursor = baseStart;
+      const rows = [];
+
+      for (const item of sorted) {
+        let hostBits = 2;
+        while (Math.pow(2, hostBits) - 2 < item.hosts && hostBits <= 24) {
+          hostBits++;
+        }
+        const prefix = 32 - hostBits;
+        const blockSize = Math.pow(2, hostBits);
+        const mask = (0xffffffff << hostBits) >>> 0;
+
+        if (cursor + blockSize - 1 > baseEnd) {
+          out.innerHTML = `<span style="color:#ef4444;">Las subredes solicitadas superan la capacidad de <code>${intToIp(baseStart)}/${baseCidr}</code>.</span>`;
+          return;
+        }
+
+        const net = cursor >>> 0;
+        const bcast = (net + blockSize - 1) >>> 0;
+        const first = (net + 1) >>> 0;
+        const last = (bcast - 1) >>> 0;
+
+        rows.push(`
+          <tr>
+            <td><strong>${item.label}</strong></td>
+            <td>${item.hosts}</td>
+            <td><code>/${prefix}</code> (${intToIp(mask)})</td>
+            <td><code>${intToIp(net)}/${prefix}</code></td>
+            <td><code>${intToIp(first)} – ${intToIp(last)}</code></td>
+            <td><code>${intToIp(bcast)}</code></td>
+          </tr>
+        `);
+        cursor = (bcast + 1) >>> 0;
+      }
+
+      out.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Subred</th>
+              <th>Hosts</th>
+              <th>Prefijo / Máscara</th>
+              <th>Red</th>
+              <th>Rango útil</th>
+              <th>Broadcast</th>
+            </tr>
+          </thead>
+          <tbody>${rows.join("")}</tbody>
+        </table>
+      `;
+    }
+
+    btn.addEventListener("click", run);
+    run();
+  }
+
   function init() {
     initIpCalc();
+    initVlsmCalc();
     initSaiCalc();
     initRaidCalc();
   }
