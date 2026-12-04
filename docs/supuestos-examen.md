@@ -4,6 +4,8 @@ tags:
   - Redes
   - Oracle
   - Linux
+  - Seguridad (SAD)
+  - Web (IAW)
 ---
 
 # 🧪 Supuestos Prácticos Tipo Examen
@@ -187,4 +189,75 @@ Crea un script `/usr/local/bin/backup-web.sh` que comprima `/var/www/html` en `/
     sudo systemctl daemon-reload
     sudo systemctl enable --now backup-web.timer
     systemctl list-timers --all | grep backup-web
+    ```
+
+---
+
+## Supuesto 4: Dimensionado de SAI + RAID + Cortafuegos UFW + Brecha AEPD (SAD)
+
+### Enunciado
+Una oficina tiene un rack con **2 servidores de 350 W**, **1 NAS de 100 W** y **2 switches de 25 W** (Factor de Potencia $\text{FP} = 0,85$).
+1. Calcula los **VA mínimos** del SAI aplicando un margen de seguridad del 25%.
+2. Si el NAS monta **4 discos de 6 TB**, calcula la capacidad útil y la tolerancia a fallos en **RAID 5** frente a **RAID 6**.
+3. Configura **UFW** denegando todo el tráfico entrante por defecto y permitiendo SSH (`22/tcp`) solo desde `192.168.20.0/24` y HTTPS (`443/tcp`) desde cualquier origen.
+4. Si el NAS sufre un robo sin cifrado con datos de clientes, ¿en qué plazo máximo debe notificarse a la **AEPD**?
+
+??? success "Solución paso a paso (Supuesto 4)"
+    #### 1. Dimensionado del SAI
+    - Potencia total: $(2 \times 350) + 100 + (2 \times 25) = 700 + 100 + 50 = \mathbf{850\text{ W}}$
+    - Con margen del 25%: $850 \times 1,25 = \mathbf{1.062,5\text{ W}}$
+    - Potencia aparente en VA: $\text{VA} = \frac{1062,5}{0,85} = \mathbf{1.250\text{ VA}}$ (comercialmente elegiríamos un SAI Online de **1.500 VA**).
+
+    #### 2. Capacidad útil y tolerancia en RAID (4 discos de 6 TB)
+    - **RAID 5:** $(N - 1) \times S = (4 - 1) \times 6\text{ TB} = \mathbf{18\text{ TB}}$ útiles. Tolera el fallo de **1 disco**.
+    - **RAID 6:** $(N - 2) \times S = (4 - 2) \times 6\text{ TB} = \mathbf{12\text{ TB}}$ útiles. Tolera el fallo simultáneo de **2 discos**.
+
+    #### 3. Reglas en UFW
+
+    ```bash
+    sudo ufw default deny incoming
+    sudo ufw default allow outgoing
+    sudo ufw allow from 192.168.20.0/24 to any port 22 proto tcp
+    sudo ufw allow 443/tcp
+    sudo ufw enable
+    ```
+
+    #### 4. Notificación a la AEPD
+    - Al tratarse de una brecha de seguridad sobre datos personales sin cifrar que entraña riesgo para los derechos de los afectados, debe notificarse a la AEPD en un **plazo máximo de 72 horas** desde que se tiene constancia (Art. 33 RGPD), y comunicarse a los afectados si supone un alto riesgo (Art. 34 RGPD).
+
+---
+
+## Supuesto 5: Formulario Seguro con PHP `PDO` y MariaDB en Docker (IAW)
+
+### Enunciado
+Crea el script `guardar_contacto.php` que reciba por `POST` los campos `nombre` y `email`, valide ambos valores, los inserte de forma segura usando **consultas preparadas (`PDO`)** contra un contenedor MariaDB llamado `db` (base de datos `web_db`), y muestre una confirmación escapando la salida HTML contra XSS.
+
+??? success "Solución paso a paso (Supuesto 5)"
+    ```php
+    <?php
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        http_response_code(405);
+        exit('Método no permitido');
+    }
+
+    $nombre = trim($_POST['nombre'] ?? '');
+    $email  = filter_var(trim($_POST['email'] ?? ''), FILTER_SANITIZE_EMAIL);
+
+    if ($nombre === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        http_response_code(400);
+        exit('Datos inválidos');
+    }
+
+    $dsn = 'mysql:host=db;dbname=web_db;charset=utf8mb4';
+    $pdo = new PDO($dsn, 'wp_user', 'wp_secure_password', [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+    ]);
+
+    $stmt = $pdo->prepare('INSERT INTO contactos (nombre, email) VALUES (:nombre, :email)');
+    $stmt->execute([
+        ':nombre' => $nombre,
+        ':email'  => $email,
+    ]);
+
+    echo 'Contacto guardado para: ' . htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8');
     ```
