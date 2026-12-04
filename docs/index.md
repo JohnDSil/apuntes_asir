@@ -1,6 +1,35 @@
 <div class="hero-box">
   <h1>📖 Guía de Estudio y Apuntes ASIR</h1>
-  <p>Repositorio central de apuntes, laboratorios prácticos y preparación de exámenes para el ciclo formativo de grado superior en <strong>Administración de Sistemas Informáticos en Red</strong>. Todo el contenido está estructurado por cursos y asignaturas para facilitar el estudio progresivo.</p>
+  <p>Plataforma central de apuntes, laboratorios prácticos y preparación de exámenes para el ciclo formativo de grado superior en <strong>Administración de Sistemas Informáticos en Red</strong> (12 módulos · 30 unidades de estudio).</p>
+</div>
+
+<div class="dashboard-grid" markdown="1">
+  <a class="dash-card" href="chuleta-maestra/">
+    <span class="dash-card-title">⚡ Chuleta Maestra</span>
+    <span class="dash-card-desc">Puertos TCP/UDP, rutas Linux, códigos HTTP, errores ORA-* y fórmulas.</span>
+  </a>
+  <a class="dash-card" href="supuestos-examen/">
+    <span class="dash-card-title">🧪 Supuestos de Examen</span>
+    <span class="dash-card-desc">5 supuestos prácticos integrados resueltos paso a paso.</span>
+  </a>
+  <a class="dash-card" href="simulador-test/">
+    <span class="dash-card-title">🎯 Simulador de Test</span>
+    <span class="dash-card-desc">Test interactivo A/B/C/D con nota sobre 10 y explicaciones.</span>
+  </a>
+  <a class="dash-card" href="tags/">
+    <span class="dash-card-title">🏷️ Explorar por Etiquetas</span>
+    <span class="dash-card-desc">Filtra los apuntes por Linux, Redes, SQL, Docker o Seguridad.</span>
+  </a>
+</div>
+
+<div id="asir-progress-widget" class="progress-widget">
+  <div class="progress-header">
+    <span id="asir-progress-text">Progreso global de estudio: 0 de 30 unidades completadas</span>
+    <span id="asir-progress-pct">0%</span>
+  </div>
+  <div class="progress-track">
+    <div id="asir-progress-fill" class="progress-fill"></div>
+  </div>
 </div>
 
 ## 📘 1º Curso — Fundamentos
