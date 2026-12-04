@@ -256,11 +256,96 @@
     run();
   }
 
+  function initChmodCalc() {
+    const root = document.getElementById("calc-chmod-root");
+    if (!root) return;
+
+    root.innerHTML = `
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0.75rem;margin-bottom:0.85rem;">
+        <div>
+          <strong>Propietario (u)</strong><br>
+          <label><input type="checkbox" class="chmod-bit" data-group="u" data-val="4" checked> Lectura (r=4)</label><br>
+          <label><input type="checkbox" class="chmod-bit" data-group="u" data-val="2" checked> Escritura (w=2)</label><br>
+          <label><input type="checkbox" class="chmod-bit" data-group="u" data-val="1" checked> Ejecución (x=1)</label>
+        </div>
+        <div>
+          <strong>Grupo (g)</strong><br>
+          <label><input type="checkbox" class="chmod-bit" data-group="g" data-val="4" checked> Lectura (r=4)</label><br>
+          <label><input type="checkbox" class="chmod-bit" data-group="g" data-val="2"> Escritura (w=2)</label><br>
+          <label><input type="checkbox" class="chmod-bit" data-group="g" data-val="1" checked> Ejecución (x=1)</label>
+        </div>
+        <div>
+          <strong>Otros (o)</strong><br>
+          <label><input type="checkbox" class="chmod-bit" data-group="o" data-val="4" checked> Lectura (r=4)</label><br>
+          <label><input type="checkbox" class="chmod-bit" data-group="o" data-val="2"> Escritura (w=2)</label><br>
+          <label><input type="checkbox" class="chmod-bit" data-group="o" data-val="1" checked> Ejecución (x=1)</label>
+        </div>
+        <div>
+          <strong>Especiales</strong><br>
+          <label><input type="checkbox" class="chmod-bit" data-group="s" data-val="4"> SUID (4)</label><br>
+          <label><input type="checkbox" class="chmod-bit" data-group="s" data-val="2"> SGID (2)</label><br>
+          <label><input type="checkbox" class="chmod-bit" data-group="s" data-val="1"> Sticky (1)</label>
+        </div>
+      </div>
+      <div class="calc-row" style="margin-bottom:0.75rem;">
+        <label for="calc-umask-input"><strong>umask (octal):</strong></label>
+        <input id="calc-umask-input" class="quiz-select" type="text" value="022" maxlength="4" style="width:90px;">
+      </div>
+      <div id="calc-chmod-out" class="calc-output"></div>
+    `;
+
+    const out = document.getElementById("calc-chmod-out");
+    const umaskInp = document.getElementById("calc-umask-input");
+
+    function calc() {
+      const vals = { u: 0, g: 0, o: 0, s: 0 };
+      root.querySelectorAll(".chmod-bit:checked").forEach((cb) => {
+        vals[cb.dataset.group] += Number(cb.dataset.val);
+      });
+
+      const octal = vals.s > 0 ? `${vals.s}${vals.u}${vals.g}${vals.o}` : `${vals.u}${vals.g}${vals.o}`;
+      const symGroup = (v, sp, spCharLower, spCharUpper) => {
+        const r = v & 4 ? "r" : "-";
+        const w = v & 2 ? "w" : "-";
+        let x = v & 1 ? "x" : "-";
+        if (sp) x = v & 1 ? spCharLower : spCharUpper;
+        return r + w + x;
+      };
+      const sym =
+        symGroup(vals.u, vals.s & 4, "s", "S") +
+        symGroup(vals.g, vals.s & 2, "s", "S") +
+        symGroup(vals.o, vals.s & 1, "t", "T");
+
+      const umRaw = (umaskInp.value || "022").trim().replace(/^0+/, "") || "0";
+      let umaskInfo = "umask inválido (usa 3 dígitos octales, ej. 022 o 027).";
+      if (/^[0-7]{1,3}$/.test(umRaw)) {
+        const padded = umRaw.padStart(3, "0");
+        const u = parseInt(padded[0], 8);
+        const g = parseInt(padded[1], 8);
+        const o = parseInt(padded[2], 8);
+        const dirPerm = `${7 - u}${7 - g}${7 - o}`;
+        const filePerm = `${6 & ~u}${6 & ~g}${6 & ~o}`;
+        umaskInfo = `Con <code>umask ${padded}</code> → Directorios nuevos: <code>${dirPerm}</code> · Ficheros nuevos: <code>${filePerm}</code>`;
+      }
+
+      out.innerHTML = `
+        <div><strong>Octal:</strong> <code>${octal}</code> &nbsp;|&nbsp; <strong>Simbólico:</strong> <code>${sym}</code></div>
+        <div><strong>Comando:</strong> <code>chmod ${octal} archivo_o_directorio</code></div>
+        <div>${umaskInfo}</div>
+      `;
+    }
+
+    root.querySelectorAll(".chmod-bit").forEach((cb) => cb.addEventListener("change", calc));
+    umaskInp.addEventListener("input", calc);
+    calc();
+  }
+
   function init() {
     initIpCalc();
     initVlsmCalc();
     initSaiCalc();
     initRaidCalc();
+    initChmodCalc();
   }
 
   if (typeof document$ !== "undefined") {

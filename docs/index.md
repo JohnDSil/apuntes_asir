@@ -10,9 +10,9 @@ hide:
   <div class="hero-pills">
     <span class="hero-pill">📚 12 Módulos</span>
     <span class="hero-pill">📝 30 Unidades</span>
-    <span class="hero-pill">🎯 24 Preguntas + Flashcards</span>
-    <span class="hero-pill">🧪 5 Supuestos Resueltos</span>
-    <span class="hero-pill">🧮 4 Calculadoras</span>
+    <span class="hero-pill">🎯 60 Preguntas + 24 Flashcards</span>
+    <span class="hero-pill">🧪 8 Supuestos Resueltos</span>
+    <span class="hero-pill">🧮 5 Calculadoras</span>
   </div>
 </div>
 
@@ -39,15 +39,27 @@ hide:
   </a>
   <a class="dash-card" href="calculadoras/">
     <span class="dash-card-title">🧮 Calculadoras ASIR</span>
-    <span class="dash-card-desc">Subredes IPv4 CIDR/VLSM, dimensionado de SAI y capacidad RAID.</span>
+    <span class="dash-card-desc">Subredes IPv4 CIDR/VLSM, SAI, RAID y permisos chmod/umask.</span>
   </a>
   <a class="dash-card" href="buscador-comandos/">
     <span class="dash-card-title">🔍 Buscador de Comandos</span>
-    <span class="dash-card-desc">Filtra y copia comandos de Linux, Redes, Docker, Oracle y Git.</span>
+    <span class="dash-card-desc">Filtra y copia 46 comandos de Linux, Redes, Docker, Oracle y Git.</span>
   </a>
   <a class="dash-card" href="supuestos-examen/">
     <span class="dash-card-title">🧪 Supuestos de Examen</span>
-    <span class="dash-card-desc">5 supuestos prácticos integrados resueltos paso a paso.</span>
+    <span class="dash-card-desc">8 supuestos prácticos integrados resueltos paso a paso.</span>
+  </a>
+  <a class="dash-card" href="puertos-protocolos/">
+    <span class="dash-card-title">🌐 Puertos y Protocolos</span>
+    <span class="dash-card-desc">Tabla filtrable de puertos TCP/UDP, capa OSI y ficheros en Linux.</span>
+  </a>
+  <a class="dash-card" href="troubleshooting/">
+    <span class="dash-card-title">🩺 Troubleshooting ASIR</span>
+    <span class="dash-card-desc">Diagnóstico rápido de errores típicos (ORA-*, Bind9, SSH, Docker).</span>
+  </a>
+  <a class="dash-card" href="laboratorios/">
+    <span class="dash-card-title">🐳 Laboratorios Prácticos</span>
+    <span class="dash-card-desc">Entornos Docker Compose descargables para practicar en 1 minuto.</span>
   </a>
   <a class="dash-card" href="chuleta-maestra/">
     <span class="dash-card-title">⚡ Chuleta Maestra</span>
@@ -79,7 +91,6 @@ hide:
         <div class="course-progress-track"><div class="course-progress-fill"></div></div>
         <div class="course-card-cta">Entrar al módulo →</div>
       </a>
-
       <a class="course-card" data-module-id="aso" href="2-curso/aso/">
         <div class="course-card-top">
           <span class="tag tag-blue">ASO</span>
@@ -90,7 +101,6 @@ hide:
         <div class="course-progress-track"><div class="course-progress-fill"></div></div>
         <div class="course-card-cta">Entrar al módulo →</div>
       </a>
-
       <a class="course-card" data-module-id="asgbd" href="2-curso/asgbd/">
         <div class="course-card-top">
           <span class="tag tag-blue">ASGBD</span>
@@ -101,7 +111,6 @@ hide:
         <div class="course-progress-track"><div class="course-progress-fill"></div></div>
         <div class="course-card-cta">Entrar al módulo →</div>
       </a>
-
       <a class="course-card" data-module-id="iaw" href="2-curso/iaw/">
         <div class="course-card-top">
           <span class="tag tag-blue">IAW</span>
@@ -112,7 +121,6 @@ hide:
         <div class="course-progress-track"><div class="course-progress-fill"></div></div>
         <div class="course-card-cta">Entrar al módulo →</div>
       </a>
-
       <a class="course-card" data-module-id="devops" href="2-curso/devops/">
         <div class="course-card-top">
           <span class="tag tag-blue">DEVOPS</span>
@@ -123,7 +131,6 @@ hide:
         <div class="course-progress-track"><div class="course-progress-fill"></div></div>
         <div class="course-card-cta">Entrar al módulo →</div>
       </a>
-
       <a class="course-card" data-module-id="sri" href="2-curso/sri/">
         <div class="course-card-top">
           <span class="tag tag-blue">SRI</span>
@@ -134,7 +141,6 @@ hide:
         <div class="course-progress-track"><div class="course-progress-fill"></div></div>
         <div class="course-card-cta">Entrar al módulo →</div>
       </a>
-
       <a class="course-card" data-module-id="ingles" href="2-curso/ingles/">
         <div class="course-card-top">
           <span class="tag tag-blue">ING</span>
@@ -159,7 +165,6 @@ hide:
         <div class="course-progress-track"><div class="course-progress-fill"></div></div>
         <div class="course-card-cta">Ver apuntes →</div>
       </a>
-
       <a class="course-card" data-unit-path="1-curso/redes/" href="1-curso/redes/">
         <div class="course-card-top">
           <span class="tag tag-purple">PAR</span>
@@ -170,7 +175,6 @@ hide:
         <div class="course-progress-track"><div class="course-progress-fill"></div></div>
         <div class="course-card-cta">Ver apuntes →</div>
       </a>
-
       <a class="course-card" data-unit-path="1-curso/bbdd/" href="1-curso/bbdd/">
         <div class="course-card-top">
           <span class="tag tag-purple">GBD</span>
@@ -181,7 +185,6 @@ hide:
         <div class="course-progress-track"><div class="course-progress-fill"></div></div>
         <div class="course-card-cta">Ver apuntes →</div>
       </a>
-
       <a class="course-card" data-unit-path="1-curso/hardware/" href="1-curso/hardware/">
         <div class="course-card-top">
           <span class="tag tag-purple">FH</span>
@@ -192,7 +195,6 @@ hide:
         <div class="course-progress-track"><div class="course-progress-fill"></div></div>
         <div class="course-card-cta">Ver apuntes →</div>
       </a>
-
       <a class="course-card" data-unit-path="1-curso/marcas/" href="1-curso/marcas/">
         <div class="course-card-top">
           <span class="tag tag-purple">LMSGI</span>

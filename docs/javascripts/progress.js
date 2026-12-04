@@ -271,9 +271,89 @@
     });
   }
 
+  const POMO_KEY = "apuntes_asir_pomodoro_v1";
+  let pomoInterval = null;
+
+  function renderPomodoro(container) {
+    if (!container || container.querySelector(".asir-pomo-bar")) return;
+    const bar = document.createElement("div");
+    bar.className = "asir-pomo-bar";
+    bar.style.cssText = "display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-top:0.55rem;padding-top:0.5rem;border-top:1px dashed var(--md-default-fg-color--lighter);font-size:0.82rem;";
+    bar.innerHTML = `
+      <span>⏱️ <strong>Pomodoro:</strong></span>
+      <span class="asir-pomo-time" style="font-family:var(--md-code-font-family,monospace);font-weight:700;font-size:0.92rem;">25:00</span>
+      <span class="asir-pomo-mode" style="opacity:0.8;">(Estudio)</span>
+      <button type="button" class="study-btn asir-pomo-toggle" style="padding:0.2rem 0.55rem;font-size:0.74rem;">Iniciar</button>
+      <button type="button" class="study-btn asir-pomo-switch" style="padding:0.2rem 0.55rem;font-size:0.74rem;background:#475569;border-color:#475569;">25m / 5m</button>
+      <button type="button" class="study-btn asir-pomo-reset" style="padding:0.2rem 0.55rem;font-size:0.74rem;background:#64748b;border-color:#64748b;">Reiniciar</button>
+    `;
+    container.appendChild(bar);
+
+    const timeEl = bar.querySelector(".asir-pomo-time");
+    const modeEl = bar.querySelector(".asir-pomo-mode");
+    const toggleBtn = bar.querySelector(".asir-pomo-toggle");
+    const switchBtn = bar.querySelector(".asir-pomo-switch");
+    const resetBtn = bar.querySelector(".asir-pomo-reset");
+
+    function getState() {
+      const def = { mode: "work", remaining: 25 * 60, running: false, lastTick: Date.now() };
+      const st = Object.assign(def, loadJSON(POMO_KEY));
+      if (st.running) {
+        const elapsed = Math.floor((Date.now() - st.lastTick) / 1000);
+        st.remaining = Math.max(0, st.remaining - elapsed);
+        st.lastTick = Date.now();
+        if (st.remaining === 0) st.running = false;
+        saveJSON(POMO_KEY, st);
+      }
+      return st;
+    }
+
+    function paint() {
+      const st = getState();
+      const mm = String(Math.floor(st.remaining / 60)).padStart(2, "0");
+      const ss = String(st.remaining % 60).padStart(2, "0");
+      timeEl.textContent = `${mm}:${ss}`;
+      modeEl.textContent = st.mode === "work" ? "(Estudio)" : "(Descanso)";
+      toggleBtn.textContent = st.running ? "Pausar" : "Iniciar";
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      const st = getState();
+      st.running = !st.running;
+      st.lastTick = Date.now();
+      saveJSON(POMO_KEY, st);
+      paint();
+    });
+
+    switchBtn.addEventListener("click", () => {
+      const st = getState();
+      st.mode = st.mode === "work" ? "break" : "work";
+      st.remaining = st.mode === "work" ? 25 * 60 : 5 * 60;
+      st.running = false;
+      st.lastTick = Date.now();
+      saveJSON(POMO_KEY, st);
+      paint();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      const st = getState();
+      st.remaining = st.mode === "work" ? 25 * 60 : 5 * 60;
+      st.running = false;
+      st.lastTick = Date.now();
+      saveJSON(POMO_KEY, st);
+      paint();
+    });
+
+    if (pomoInterval) clearInterval(pomoInterval);
+    pomoInterval = setInterval(paint, 1000);
+    paint();
+  }
+
   function init() {
     renderUnitToggle();
     renderDashboardProgress();
+    const dashWidget = document.getElementById("asir-progress-widget");
+    if (dashWidget) renderPomodoro(dashWidget);
   }
 
   window.addEventListener("asir:cloud-synced", init);

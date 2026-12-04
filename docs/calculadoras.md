@@ -8,7 +8,7 @@ tags:
 
 # 🧮 Calculadoras Interactivas ASIR
 
-Herramientas rápidas para comprobar ejercicios de **Subnetting IPv4**, **dimensionado de SAI** y **capacidad útil en matrices RAID**.
+Herramientas rápidas para comprobar ejercicios de **Subnetting IPv4**, **dimensionado de SAI**, **capacidad útil en matrices RAID** y **permisos Linux (`chmod` y `umask`)**.
 
 ---
 
@@ -78,4 +78,12 @@ Aplica automáticamente el margen de seguridad del **25%** ($\times 1,25$) y div
     <button id="calc-raid-btn" type="button" class="study-btn">Calcular RAID</button>
   </div>
   <div id="calc-raid-out" class="calc-output"></div>
+</div>
+
+---
+
+## 5. Calculadora de Permisos Linux (`chmod` y `umask`)
+
+<div class="calc-box">
+  <div id="calc-chmod-root"></div>
 </div>

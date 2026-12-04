@@ -806,3 +806,97 @@
     text-decoration: underline;
   }
 }
+
+/* ============================================================================
+   Menús desplegables en la barra de navegación superior (.md-tabs)
+   ============================================================================ */
+.md-tabs {
+  overflow: visible !important;
+}
+
+.md-tabs__list {
+  overflow: visible !important;
+}
+
+.md-tabs__item.asir-has-dropdown {
+  position: relative;
+}
+
+.asir-caret {
+  font-size: 0.72rem;
+  opacity: 0.85;
+  margin-left: 0.15rem;
+}
+
+.asir-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 260px;
+  max-height: 75vh;
+  overflow-y: auto;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 10px;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
+  padding: 0.45rem;
+  z-index: 999;
+}
+
+.md-tabs__item.asir-has-dropdown:hover > .asir-dropdown-menu,
+.md-tabs__item.asir-has-dropdown:focus-within > .asir-dropdown-menu {
+  display: block;
+}
+
+.asir-dropdown-item {
+  display: block;
+  padding: 0.48rem 0.72rem;
+  border-radius: 7px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--md-default-fg-color) !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+.asir-dropdown-item:hover {
+  background: rgba(99, 102, 241, 0.12);
+  color: var(--md-primary-fg-color) !important;
+}
+
+.asir-dropdown-group {
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  padding-bottom: 0.3rem;
+  margin-bottom: 0.3rem;
+}
+
+.asir-dropdown-group:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.asir-dropdown-group-title {
+  font-weight: 700;
+}
+
+.asir-dropdown-sublist {
+  padding-left: 0.65rem;
+}
+
+.asir-dropdown-subitem {
+  display: block;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  color: var(--md-default-fg-color--light) !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+.asir-dropdown-subitem:hover {
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--md-primary-fg-color) !important;
+}
