@@ -454,6 +454,90 @@
   display: none;
 }
 
+/* Calculadoras interactivas */
+.calc-box {
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  background: var(--md-default-bg-color--light);
+  margin: 1rem 0 1.5rem;
+}
+
+.calc-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.calc-output {
+  margin-top: 0.9rem;
+}
+
+.calc-output table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.calc-output th,
+.calc-output td {
+  padding: 0.45rem 0.7rem;
+  border-bottom: 1px solid var(--md-default-bg-color--lighter);
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+/* Flashcards */
+.flashcard {
+  border: 2px solid var(--md-primary-fg-color);
+  border-radius: 12px;
+  padding: 1.5rem 1.35rem;
+  background: var(--md-default-bg-color--light);
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+.flashcard:hover {
+  transform: translateY(-2px);
+}
+
+.flashcard.flipped {
+  border-color: #10b981;
+}
+
+.flashcard-kicker {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--md-primary-fg-color);
+  margin-bottom: 0.6rem;
+}
+
+.flashcard.flipped .flashcard-kicker {
+  color: #10b981;
+}
+
+.flashcard-body {
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.45;
+  margin-bottom: 0.65rem;
+}
+
+.flashcard-hint {
+  font-size: 0.8rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.fc-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+}
+
 /* Enlaces limpios con flecha */
 .module-link {
   font-weight: 700;

@@ -13,8 +13,12 @@
     <span class="dash-card-desc">5 supuestos prácticos integrados resueltos paso a paso.</span>
   </a>
   <a class="dash-card" href="simulador-test/">
-    <span class="dash-card-title">🎯 Simulador de Test</span>
-    <span class="dash-card-desc">Test interactivo A/B/C/D con nota sobre 10 y explicaciones.</span>
+    <span class="dash-card-title">🎯 Simulador y Flashcards</span>
+    <span class="dash-card-desc">24 preguntas A/B/C/D mezclables con nota y tarjetas rápidas.</span>
+  </a>
+  <a class="dash-card" href="calculadoras/">
+    <span class="dash-card-title">🧮 Calculadoras ASIR</span>
+    <span class="dash-card-desc">Subredes IPv4 CIDR, dimensionado de SAI y capacidad RAID.</span>
   </a>
   <a class="dash-card" href="tags/">
     <span class="dash-card-title">🏷️ Explorar por Etiquetas</span>

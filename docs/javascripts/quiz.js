@@ -15,6 +15,20 @@
       exp: "El registro PTR (Pointer) resuelve direcciones IP hacia nombres de dominio en zonas in-addr.arpa."
     },
     {
+      cat: "Redes",
+      q: "¿Qué protocolo y puerto utiliza por defecto OpenVPN en el diseño estándar de laboratorio?",
+      opts: ["TCP 22", "UDP 1194", "TCP 445", "UDP 53"],
+      ans: 1,
+      exp: "OpenVPN utiliza por defecto el puerto 1194/UDP para el túnel cifrado."
+    },
+    {
+      cat: "Redes",
+      q: "¿Qué estándar etiqueta las tramas de varias VLANs sobre un enlace trunk?",
+      opts: ["IEEE 802.3af", "IEEE 802.1Q", "IEEE 802.11ax", "RFC 1918"],
+      ans: 1,
+      exp: "IEEE 802.1Q inserta una etiqueta de 4 bytes en la trama Ethernet para identificar la VLAN."
+    },
+    {
       cat: "Linux",
       q: "Un directorio compartido tiene permisos 2770. ¿Qué indica el dígito 2 inicial?",
       opts: ["Sticky Bit", "SUID", "SGID (herencia de grupo)", "Solo lectura"],
@@ -41,6 +55,25 @@
       exp: "testparm analiza /etc/samba/smb.conf e informa de errores de sintaxis y parámetros efectivos."
     },
     {
+      cat: "Linux",
+      q: "¿Qué directiva en un archivo .timer de systemd recupera ejecuciones perdidas si el equipo estuvo apagado?",
+      opts: ["Restart=always", "Persistent=true", "WantedBy=multi-user.target", "OnBootSec=0"],
+      ans: 1,
+      exp: "Persistent=true hace que systemd lance el servicio al arrancar si se perdió la última ventana programada."
+    },
+    {
+      cat: "Linux",
+      q: "¿Por qué en Bash falla 'while IFS=\":\" read -r USER UID GID'?",
+      opts: [
+        "Porque IFS no puede ser ':'",
+        "Porque UID es una variable readonly reservada de Bash",
+        "Porque read solo admite 2 variables",
+        "Porque falta sudo delante de read"
+      ],
+      ans: 1,
+      exp: "UID es una variable de solo lectura en Bash; debe usarse otro nombre como USER_ID."
+    },
+    {
       cat: "Bases de Datos",
       q: "En Oracle, ¿qué error indica que una subconsulta escalar con '=' ha devuelto más de una fila?",
       opts: ["ORA-00937", "ORA-01403", "ORA-01427", "ORA-01950"],
@@ -58,6 +91,30 @@
       ],
       ans: 1,
       exp: "Cualquier comparación con NULL evalúa a UNKNOWN. Con NOT IN conviene filtrar IS NOT NULL o usar NOT EXISTS."
+    },
+    {
+      cat: "Bases de Datos",
+      q: "Tras crear un usuario en Oracle con GRANT connect, resource, recibe ORA-01950 al crear tablas. ¿Qué falta?",
+      opts: [
+        "GRANT SYSDBA",
+        "ALTER USER ... QUOTA UNLIMITED ON USERS",
+        "SET SERVEROUTPUT ON",
+        "COMMIT"
+      ],
+      ans: 1,
+      exp: "El rol RESOURCE no otorga cuota automática en el tablespace USERS; hay que asignarla con ALTER USER ... QUOTA."
+    },
+    {
+      cat: "Bases de Datos",
+      q: "¿Qué diferencia hay entre DELETE y TRUNCATE respecto a las transacciones?",
+      opts: [
+        "TRUNCATE es DML y admite ROLLBACK siempre",
+        "DELETE es DML (permite ROLLBACK); TRUNCATE es DDL (COMMIT implícito)",
+        "Ambos son idénticos internamente",
+        "DELETE borra la estructura de la tabla"
+      ],
+      ans: 1,
+      exp: "DELETE registra fila a fila y permite ROLLBACK; TRUNCATE desasigna páginas de golpe como DDL."
     },
     {
       cat: "Seguridad",
@@ -91,6 +148,20 @@
       exp: "Un IDS es pasivo (monitoriza y genera alertas), mientras que un IPS actúa en línea bloqueando conexiones maliciosas."
     },
     {
+      cat: "Seguridad",
+      q: "¿Qué tipo de SAI garantiza 0 ms de tiempo de transferencia en caso de corte eléctrico?",
+      opts: ["SAI Offline / Standby", "SAI Line-Interactive", "SAI Online de doble conversión", "Regleta con fusible"],
+      ans: 2,
+      exp: "El SAI Online de doble conversión (VFI) alimenta continuamente la carga desde el inversor (0 ms de conmutación)."
+    },
+    {
+      cat: "Seguridad",
+      q: "¿Qué registro DNS firma criptográficamente los correos salientes para demostrar integridad y origen?",
+      opts: ["PTR", "DKIM", "CNAME", "SRV"],
+      ans: 1,
+      exp: "DKIM firma el correo con clave privada y publica la clave pública en un registro TXT del DNS."
+    },
+    {
       cat: "Web y DevOps",
       q: "¿Qué código HTTP se recomienda devolver tras procesar un POST para evitar reenvíos duplicados al pulsar F5 (patrón PRG)?",
       opts: ["200 OK", "302 Found (redirección a GET)", "405 Method Not Allowed", "502 Bad Gateway"],
@@ -103,8 +174,63 @@
       opts: ["git pull", "git fetch", "git merge", "git checkout"],
       ans: 1,
       exp: "git fetch actualiza las referencias remotas en .git sin tocar tus archivos ni hacer merge; git pull sí fusiona en el directorio de trabajo."
+    },
+    {
+      cat: "Web y DevOps",
+      q: "En un formulario HTML, ¿qué atributo de <input> es obligatorio para que el navegador envíe el campo al servidor PHP?",
+      opts: ["id", "class", "name", "placeholder"],
+      ans: 2,
+      exp: "El atributo id sirve para CSS/JS/<label>, pero el servidor solo recibe los campos que tienen atributo name."
+    },
+    {
+      cat: "Web y DevOps",
+      q: "En Docker Compose, ¿qué diferencia hay entre 'docker compose down' y 'docker compose down -v'?",
+      opts: [
+        "No hay ninguna diferencia",
+        "down conserva los volúmenes de datos; down -v los elimina",
+        "down -v solo reinicia la red",
+        "down borra las imágenes descargadas"
+      ],
+      ans: 1,
+      exp: "Añadir -v elimina los volúmenes nombrados declarados en el compose, borrando los datos persistentes."
+    },
+    {
+      cat: "Web y DevOps",
+      q: "¿Qué función de PHP debes usar al imprimir datos de usuario en HTML para prevenir ataques XSS?",
+      opts: ["trim()", "stripslashes()", "htmlspecialchars()", "var_dump()"],
+      ans: 2,
+      exp: "htmlspecialchars($texto, ENT_QUOTES, 'UTF-8') convierte <, >, ', \" y & en entidades HTML seguras."
+    },
+    {
+      cat: "Web y DevOps",
+      q: "¿Qué herramienta de monitorización recolecta métricas mediante scraping (pull) y las consulta con PromQL?",
+      opts: ["Nagios", "Prometheus", "Grafana", "Zenity"],
+      ans: 1,
+      exp: "Prometheus almacena series temporales mediante scraping periódico y usa PromQL; Grafana es la capa visual."
     }
   ];
+
+  const FLASHCARDS = [
+    { front: "Puerto DNS (consultas y transferencias)", back: "53/UDP (consultas) y 53/TCP (transferencias de zona)" },
+    { front: "Puertos DHCP (Servidor / Cliente)", back: "67/UDP (Servidor) y 68/UDP (Cliente) — Ciclo DORA" },
+    { front: "Validar sintaxis de Bind9", back: "named-checkconf y named-checkzone <zona> <fichero>" },
+    { front: "Error ORA-01950 en Oracle", back: "Usuario sin cuota en tablespace USERS (ALTER USER ... QUOTA UNLIMITED ON USERS)" },
+    { front: "Error ORA-00934 vs ORA-00937", back: "00934: función de grupo en WHERE (usar HAVING) | 00937: falta columna en GROUP BY" },
+    { front: "Capacidad útil RAID 5 vs RAID 6", back: "RAID 5: (N - 1) × S (tolera 1 fallo) | RAID 6: (N - 2) × S (tolera 2 fallos)" },
+    { front: "Regla 3-2-1 de Backups", back: "3 copias · 2 soportes físicos distintos · 1 copia externa cifrada" },
+    { front: "Plazo máximo brecha AEPD (RGPD)", back: "72 horas desde que se tiene constancia (Art. 33 RGPD)" },
+    { front: "Validar Samba / Apache / Nginx / SSH", back: "testparm · apache2ctl configtest · nginx -t · sshd -t" },
+    { front: "Diferencia git fetch vs git pull", back: "git fetch descarga sin tocar tu carpeta; git pull descarga y fusiona en tu rama" }
+  ];
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
 
   function renderQuiz() {
     const root = document.getElementById("asir-quiz-root");
@@ -112,16 +238,22 @@
 
     const cats = ["Todas", ...new Set(QUESTIONS.map((q) => q.cat))];
     let currentCat = "Todas";
+    let currentList = QUESTIONS.slice();
+
+    function setCategory(cat) {
+      currentCat = cat;
+      currentList = cat === "Todas" ? QUESTIONS.slice() : QUESTIONS.filter((q) => q.cat === cat);
+    }
 
     function draw() {
-      const list = currentCat === "Todas" ? QUESTIONS : QUESTIONS.filter((q) => q.cat === currentCat);
+      const list = currentList;
       root.innerHTML = "";
 
       const toolbar = document.createElement("div");
       toolbar.className = "quiz-toolbar";
 
       const left = document.createElement("div");
-      left.innerHTML = `<label for="quiz-cat"><strong>Filtrar por área:</strong> </label>`;
+      left.innerHTML = `<label for="quiz-cat"><strong>Área (${list.length} preguntas):</strong> </label>`;
       const select = document.createElement("select");
       select.id = "quiz-cat";
       select.className = "quiz-select";
@@ -133,14 +265,22 @@
         select.appendChild(opt);
       });
       select.addEventListener("change", () => {
-        currentCat = select.value;
+        setCategory(select.value);
         draw();
       });
       left.appendChild(select);
 
       const right = document.createElement("div");
       right.style.display = "flex";
+      right.style.flexWrap = "wrap";
       right.style.gap = "0.5rem";
+
+      const shuffleBtn = document.createElement("button");
+      shuffleBtn.type = "button";
+      shuffleBtn.className = "study-btn";
+      shuffleBtn.style.background = "#0284c7";
+      shuffleBtn.style.borderColor = "#0284c7";
+      shuffleBtn.textContent = "🔀 Mezclar";
 
       const checkBtn = document.createElement("button");
       checkBtn.type = "button";
@@ -154,6 +294,7 @@
       resetBtn.style.borderColor = "#475569";
       resetBtn.textContent = "Reiniciar";
 
+      right.appendChild(shuffleBtn);
       right.appendChild(checkBtn);
       right.appendChild(resetBtn);
       toolbar.appendChild(left);
@@ -190,12 +331,17 @@
         card.appendChild(optsDiv);
         card.appendChild(fb);
         root.appendChild(card);
-        cards.push({ item, card, optsDiv, fb });
+        cards.push({ item, optsDiv, fb });
       });
 
       const banner = document.createElement("div");
       banner.className = "quiz-result-banner";
       root.appendChild(banner);
+
+      shuffleBtn.addEventListener("click", () => {
+        currentList = shuffleArray(currentList);
+        draw();
+      });
 
       checkBtn.addEventListener("click", () => {
         let hits = 0;
@@ -221,15 +367,68 @@
         banner.style.display = "block";
       });
 
-      resetBtn.addEventListener("click", draw);
+      resetBtn.addEventListener("click", () => {
+        setCategory(currentCat);
+        draw();
+      });
     }
 
     draw();
   }
 
+  function renderFlashcards() {
+    const fcRoot = document.getElementById("asir-flashcards-root");
+    if (!fcRoot) return;
+
+    let idx = 0;
+    let flipped = false;
+
+    function drawCard() {
+      const item = FLASHCARDS[idx];
+      fcRoot.innerHTML = `
+        <div class="flashcard ${flipped ? "flipped" : ""}" id="fc-card" title="Haz clic para voltear">
+          <div class="flashcard-kicker">${flipped ? "RESPUESTA" : "CONCEPTO / PREGUNTA"} (${idx + 1} / ${FLASHCARDS.length})</div>
+          <div class="flashcard-body">${flipped ? item.back : item.front}</div>
+          <div class="flashcard-hint">Haz clic en la tarjeta para ${flipped ? "ver la pregunta" : "ver la respuesta"}</div>
+        </div>
+        <div class="fc-controls">
+          <button type="button" class="study-btn" id="fc-prev" style="background:#475569;border-color:#475569;">← Anterior</button>
+          <button type="button" class="study-btn" id="fc-flip">🔄 Voltear</button>
+          <button type="button" class="study-btn" id="fc-next">Siguiente →</button>
+        </div>
+      `;
+
+      document.getElementById("fc-card").addEventListener("click", () => {
+        flipped = !flipped;
+        drawCard();
+      });
+      document.getElementById("fc-flip").addEventListener("click", () => {
+        flipped = !flipped;
+        drawCard();
+      });
+      document.getElementById("fc-prev").addEventListener("click", () => {
+        idx = (idx - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+        flipped = false;
+        drawCard();
+      });
+      document.getElementById("fc-next").addEventListener("click", () => {
+        idx = (idx + 1) % FLASHCARDS.length;
+        flipped = false;
+        drawCard();
+      });
+    }
+
+    drawCard();
+  }
+
+  function init() {
+    renderQuiz();
+    renderFlashcards();
+  }
+
   if (typeof document$ !== "undefined") {
-    document$.subscribe(renderQuiz);
+    document$.subscribe(init);
   } else {
-    document.addEventListener("DOMContentLoaded", renderQuiz);
+    document.addEventListener("DOMContentLoaded", init);
   }
 })();
