@@ -260,8 +260,11 @@
     });
   });
 
+  let sessionBootstrapped = false;
+
   async function init() {
-    if (isConfigured()) {
+    if (!sessionBootstrapped && isConfigured()) {
+      sessionBootstrapped = true;
       const sb = getClient();
       const { data } = await sb.auth.getSession();
       currentUser = data?.session?.user || null;
@@ -269,7 +272,9 @@
         await loadProfile();
       }
     }
-    renderAccountPage();
+    if (document.getElementById("asir-account-root")) {
+      renderAccountPage();
+    }
   }
 
   if (typeof document$ !== "undefined") {

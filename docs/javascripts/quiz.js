@@ -559,7 +559,14 @@
       }
     }
 
-    function formatTime(sec) {
+    function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function formatTime(sec) {
       const m = String(Math.floor(sec / 60)).padStart(2, "0");
       const s = String(sec % 60).padStart(2, "0");
       return `${m}:${s}`;
@@ -702,11 +709,11 @@
           labels[item.ans].classList.add("correct");
           if (chosenIdx === item.ans) {
             hits++;
-            fb.innerHTML = `✅ <strong>Correcto.</strong> ${item.exp}`;
+            fb.innerHTML = `✅ <strong>Correcto.</strong> ${escapeHtml(item.exp)}`;
           } else {
             wrongItems.push(item);
             if (chosenIdx >= 0) labels[chosenIdx].classList.add("wrong");
-            fb.innerHTML = `❌ <strong>Incorrecto.</strong> ${item.exp}`;
+            fb.innerHTML = `❌ <strong>Incorrecto.</strong> ${escapeHtml(item.exp)}`;
           }
           fb.style.display = "block";
         });
@@ -775,7 +782,7 @@
       fcRoot.innerHTML = `
         <div class="flashcard ${flipped ? "flipped" : ""}" id="fc-card" title="Haz clic para voltear">
           <div class="flashcard-kicker">${flipped ? "RESPUESTA" : "CONCEPTO / PREGUNTA"} (${idx + 1} / ${FLASHCARDS.length})</div>
-          <div class="flashcard-body">${flipped ? item.back : item.front}</div>
+          <div class="flashcard-body">${escapeHtml(flipped ? item.back : item.front)}</div>
           <div class="flashcard-hint">Haz clic en la tarjeta para ${flipped ? "ver la pregunta" : "ver la respuesta"}</div>
         </div>
         <div class="fc-controls">
@@ -809,6 +816,10 @@
   }
 
   function init() {
+    if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+    }
     renderQuiz();
     renderFlashcards();
   }
