@@ -736,3 +736,73 @@
   color: var(--md-default-fg-color--light);
   line-height: 1.5;
 }
+
+/* ============================================================================
+   Modo Impresión / Exportación a PDF limpio (@media print)
+   ============================================================================ */
+@media print {
+  @page {
+    margin: 14mm 12mm;
+  }
+
+  /* Ocultar navegación, barras laterales, buscador y controles interactivos */
+  .md-header,
+  .md-tabs,
+  .md-sidebar,
+  .md-footer,
+  .md-top,
+  .md-source,
+  .md-search,
+  .md-clipboard,
+  a.headerlink,
+  .unit-study-bar,
+  .quiz-toolbar,
+  .cmd-copy-btn,
+  .asir-auth-bar {
+    display: none !important;
+  }
+
+  /* Aprovechar todo el ancho de la hoja */
+  .md-main,
+  .md-main__inner,
+  .md-grid,
+  .md-content,
+  .md-content__inner {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  body,
+  .md-typeset {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.45 !important;
+  }
+
+  /* Evitar cortes de página dentro de bloques clave */
+  pre,
+  blockquote,
+  table,
+  .admonition,
+  details,
+  .info-card,
+  .module-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  pre,
+  code {
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    border: 1px solid #d1d5db !important;
+  }
+
+  a {
+    color: #111827 !important;
+    text-decoration: underline;
+  }
+}

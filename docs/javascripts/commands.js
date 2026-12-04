@@ -26,7 +26,26 @@
     { cat: "Oracle", cmd: "ALTER USER alumno QUOTA UNLIMITED ON USERS;", desc: "Asignar cuota en tablespace USERS (evita ORA-01950)" },
     { cat: "Oracle", cmd: "SET SERVEROUTPUT ON;", desc: "Activar salida por consola para DBMS_OUTPUT en SQL*Plus" },
     { cat: "Git", cmd: "git fetch origin && git status", desc: "Descargar cambios remotos sin tocar el directorio de trabajo" },
-    { cat: "Git", cmd: "git restore --staged archivo.txt", desc: "Sacar un archivo del Staging Area sin perder cambios locales" }
+    { cat: "Git", cmd: "git restore --staged archivo.txt", desc: "Sacar un archivo del Staging Area sin perder cambios locales" },
+    { cat: "Git", cmd: "git log --oneline --graph --decorate -n 15", desc: "Ver historial compacto de commits y ramas en consola" },
+    { cat: "Git", cmd: "git switch -c feature/nueva-unidad", desc: "Crear y cambiar a una nueva rama de trabajo" },
+    { cat: "Redes", cmd: "ip -br a && ip r", desc: "Ver interfaces de red con sus IPs de forma resumida y tabla de rutas" },
+    { cat: "Redes", cmd: "sudo tcpdump -i eth0 port 53 -nn", desc: "Capturar tráfico DNS en tiempo real sin resolver nombres" },
+    { cat: "Redes", cmd: "sudo a2ensite web.conf && sudo a2enmod ssl rewrite", desc: "Habilitar VirtualHost y módulos SSL/Rewrite en Apache2" },
+    { cat: "Redes", cmd: "curl -I https://midominio.lan", desc: "Comprobar cabeceras HTTP y código de respuesta de un servidor web" },
+    { cat: "Linux", cmd: "sudo rsync -avz --delete /srv/datos/ /mnt/backup/", desc: "Sincronizar copia incremental local o remota conservando permisos" },
+    { cat: "Linux", cmd: "tar -czvf backup_$(date +%F).tar.gz /etc/nginx /var/www", desc: "Empaquetar y comprimir en .tar.gz con la fecha actual" },
+    { cat: "Linux", cmd: "sudo visudo", desc: "Editar /etc/sudoers comprobando errores de sintaxis antes de guardar" },
+    { cat: "Linux", cmd: "sudo ldapsearch -x -b 'dc=empresa,dc=lan'", desc: "Consultar entradas en un directorio OpenLDAP mediante búsqueda simple" },
+    { cat: "Linux", cmd: "sudo repquota -a", desc: "Mostrar resumen de cuotas de disco usadas por usuarios y grupos" },
+    { cat: "Seguridad", cmd: "sudo ufw status numbered", desc: "Listar reglas del cortafuegos UFW numeradas para poder borrar por índice" },
+    { cat: "Seguridad", cmd: "sudo fail2ban-client status sshd", desc: "Ver IPs baneadas y estado de la jaula SSH en Fail2Ban" },
+    { cat: "Seguridad", cmd: "openssl x509 -in cert.crt -text -noout", desc: "Inspeccionar fechas de validez, emisor y SAN de un certificado X.509" },
+    { cat: "Docker", cmd: "docker compose up -d --build", desc: "Reconstruir imágenes desde Dockerfile y levantar contenedores" },
+    { cat: "Docker", cmd: "docker exec -it contenedor bash", desc: "Abrir una shell interactiva dentro de un contenedor en ejecución" },
+    { cat: "Docker", cmd: "docker system df && docker image prune -f", desc: "Revisar espacio usado por Docker y limpiar imágenes huérfanas" },
+    { cat: "Oracle", cmd: "SELECT tablespace_name, status FROM dba_tablespaces;", desc: "Listar tablespaces existentes y su estado en Oracle" },
+    { cat: "Oracle", cmd: "CREATE USER alumno IDENTIFIED BY \"Clave#2026\" DEFAULT TABLESPACE USERS;", desc: "Crear usuario nuevo en Oracle asignando tablespace por defecto" }
   ];
 
   function renderCommandFinder() {

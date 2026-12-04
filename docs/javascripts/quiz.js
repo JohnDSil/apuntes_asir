@@ -207,6 +207,288 @@
       opts: ["Nagios", "Prometheus", "Grafana", "Zenity"],
       ans: 1,
       exp: "Prometheus almacena series temporales mediante scraping periódico y usa PromQL; Grafana es la capa visual."
+    },
+    // --- Ampliación Redes (8 nuevas -> 12 total) ---
+    {
+      cat: "Redes",
+      q: "¿Cuál es la dirección de broadcast de la subred 192.168.10.64/26?",
+      opts: ["192.168.10.95", "192.168.10.127", "192.168.10.128", "192.168.10.255"],
+      ans: 1,
+      exp: "Una máscara /26 tiene salto de 64 en el último octeto: red .64, rango útil .65-.126 y broadcast .127."
+    },
+    {
+      cat: "Redes",
+      q: "En el ciclo DHCP (DORA), ¿qué mensaje envía el cliente para aceptar formalmente la IP ofrecida?",
+      opts: ["DHCPDISCOVER", "DHCPOFFER", "DHCPREQUEST", "DHCPACK"],
+      ans: 2,
+      exp: "El orden del ciclo DORA es: Discover (cliente), Offer (servidor), Request (cliente) y Ack (servidor)."
+    },
+    {
+      cat: "Redes",
+      q: "¿Qué comando comprueba únicamente la sintaxis de un fichero de zona directa o inversa en Bind9?",
+      opts: ["named-checkconf", "named-checkzone", "dig +trace", "rndc reload"],
+      ans: 1,
+      exp: "named-checkconf valida named.conf y sus opciones; named-checkzone valida los registros SOA, NS, A, PTR de una zona."
+    },
+    {
+      cat: "Redes",
+      q: "¿Qué rango pertenece a las direcciones privadas RFC 1918 de clase B?",
+      opts: ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "169.254.0.0/16"],
+      ans: 1,
+      exp: "Las tres redes privadas RFC 1918 son 10.0.0.0/8, 172.16.0.0/12 (172.16.0.0 - 172.31.255.255) y 192.168.0.0/16."
+    },
+    {
+      cat: "Redes",
+      q: "¿Qué registro DNS indica qué servidores de correo reciben emails para un dominio y con qué prioridad?",
+      opts: ["A", "TXT", "MX", "NS"],
+      ans: 2,
+      exp: "El registro MX (Mail Exchanger) define los servidores de correo entrante y su prioridad (menor número = mayor prioridad)."
+    },
+    {
+      cat: "Redes",
+      q: "En Apache2 sobre Debian, ¿qué comando habilita un VirtualHost definido en /etc/apache2/sites-available/web.conf?",
+      opts: ["a2enmod web.conf", "a2ensite web.conf", "systemctl enable web.conf", "apache2ctl enable web.conf"],
+      ans: 1,
+      exp: "a2ensite crea el enlace simbólico en sites-enabled/; a2enmod habilita módulos."
+    },
+    {
+      cat: "Redes",
+      q: "¿Qué dirección IPv4 indica que un equipo Windows/Linux no obtuvo respuesta de un servidor DHCP (APIPA)?",
+      opts: ["127.0.0.1", "169.254.x.x", "192.0.2.x", "0.0.0.0"],
+      ans: 1,
+      exp: "El bloque 169.254.0.0/16 corresponde a APIPA (Automatic Private IP Addressing) cuando falla DHCP."
+    },
+    {
+      cat: "Redes",
+      q: "¿En qué capa del modelo OSI opera un switch gestionable estándar (sin routing L3) utilizando tablas MAC?",
+      opts: ["Capa 1 (Física)", "Capa 2 (Enlace de datos)", "Capa 3 (Red)", "Capa 4 (Transporte)"],
+      ans: 1,
+      exp: "Un switch clásico conmuta tramas Ethernet basándose en direcciones MAC en Capa 2 (Enlace)."
+    },
+    // --- Ampliación Linux (7 nuevas -> 12 total) ---
+    {
+      cat: "Linux",
+      q: "¿Qué valor octal de chmod asigna permisos rwxr-x--- a un archivo o directorio?",
+      opts: ["755", "750", "640", "770"],
+      ans: 1,
+      exp: "rwx = 4+2+1 = 7, r-x = 4+0+1 = 5, --- = 0 -> 750."
+    },
+    {
+      cat: "Linux",
+      q: "En Bash, ¿qué variable especial contiene el código de salida (exit status) del último comando ejecutado?",
+      opts: ["$0", "$#", "$?", "$$"],
+      ans: 2,
+      exp: "$? devuelve 0 si el comando anterior terminó con éxito o un código distinto de 0 si falló."
+    },
+    {
+      cat: "Linux",
+      q: "¿Qué utilidad permite editar el archivo /etc/sudoers verificando la sintaxis antes de guardar?",
+      opts: ["nano /etc/sudoers", "visudo", "usermod -aG sudo", "sudocheck"],
+      ans: 1,
+      exp: "visudo bloquea el archivo y comprueba errores de sintaxis antes de aplicarlo, evitando dejar el sistema sin sudo."
+    },
+    {
+      cat: "Linux",
+      q: "¿Qué expresión cron ejecuta un script todos los lunes a las 03:30 de la madrugada?",
+      opts: ["30 3 * * 1", "3 30 * * 1", "30 3 1 * *", "* 30 3 * 1"],
+      ans: 0,
+      exp: "El formato cron es: minuto(30) hora(3) día_mes(*) mes(*) día_semana(1 = lunes)."
+    },
+    {
+      cat: "Linux",
+      q: "¿Qué servicio complementario de cron ejecuta tareas periódicas atrasadas cuando el equipo ha estado apagado?",
+      opts: ["atd", "anacron", "rsyslog", "udev"],
+      ans: 1,
+      exp: "anacron comprueba marcas de tiempo y lanza tareas diarias/semanales/mensuales pendientes tras un apagado."
+    },
+    {
+      cat: "Linux",
+      q: "En NFS, ¿qué opción en /etc/exports evita que el root del cliente tenga privilegios de root en el recurso compartido?",
+      opts: ["no_root_squash", "root_squash", "sync", "ro"],
+      ans: 1,
+      exp: "root_squash (activa por defecto) mapea el UID 0 del cliente al usuario anónimo nobody en el servidor."
+    },
+    {
+      cat: "Linux",
+      q: "¿Qué comando muestra en tiempo real las últimas líneas del log de un servicio systemd como ssh?",
+      opts: ["dmesg -u ssh", "journalctl -u ssh -f", "systemctl status --tail ssh", "cat /var/log/systemd"],
+      ans: 1,
+      exp: "journalctl -u <unidad> -f sigue en directo los registros del servicio en systemd."
+    },
+    // --- Ampliación Bases de Datos (8 nuevas -> 12 total) ---
+    {
+      cat: "Bases de Datos",
+      q: "En SQL, ¿qué cláusula permite filtrar grupos ya agregados por funciones como COUNT() o SUM()?",
+      opts: ["WHERE", "ORDER BY", "HAVING", "DISTINCT"],
+      ans: 2,
+      exp: "WHERE filtra filas antes de agrupar; HAVING filtra grupos después de GROUP BY."
+    },
+    {
+      cat: "Bases de Datos",
+      q: "¿Qué propiedad ACID garantiza que una transacción se ejecute por completo o no se aplique nada en absoluto?",
+      opts: ["Consistencia (Consistency)", "Atomicidad (Atomicity)", "Aislamiento (Isolation)", "Durabilidad (Durability)"],
+      ans: 1,
+      exp: "La Atomicidad ('todo o nada') asegura que si falla un paso se hace ROLLBACK completo."
+    },
+    {
+      cat: "Bases de Datos",
+      q: "En Oracle, ¿qué error aparece si seleccionamos una columna no agregada junto a COUNT(*) sin incluirla en GROUP BY?",
+      opts: ["ORA-00937", "ORA-01403", "ORA-01722", "ORA-00001"],
+      ans: 0,
+      exp: "ORA-00937: not a single-group group function. Toda columna no agregada del SELECT debe ir en GROUP BY."
+    },
+    {
+      cat: "Bases de Datos",
+      q: "¿Qué tipo de JOIN devuelve todas las filas de la tabla izquierda y las coincidentes de la derecha (o NULL si no hay)?",
+      opts: ["INNER JOIN", "LEFT OUTER JOIN", "CROSS JOIN", "NATURAL JOIN"],
+      ans: 1,
+      exp: "LEFT JOIN conserva todas las filas de la tabla izquierda aunque no tengan correspondencia en la derecha."
+    },
+    {
+      cat: "Bases de Datos",
+      q: "En PL/SQL, ¿qué instrucción se necesita en SQL*Plus para ver en pantalla la salida de DBMS_OUTPUT.PUT_LINE?",
+      opts: ["SET ECHO ON", "SET SERVEROUTPUT ON", "ENABLE DBMS_OUTPUT", "COMMIT OUTPUT"],
+      ans: 1,
+      exp: "Por defecto SQL*Plus tiene desactivada la impresión del buffer de DBMS_OUTPUT hasta ejecutar SET SERVEROUTPUT ON."
+    },
+    {
+      cat: "Bases de Datos",
+      q: "En diseño relacional, ¿qué forma normal elimina las dependencias transitivas entre atributos no clave?",
+      opts: ["1FN", "2FN", "3FN", "FNBC"],
+      ans: 2,
+      exp: "La Tercera Forma Normal (3FN) exige que ningún atributo no clave dependa transitivamente de la clave primaria."
+    },
+    {
+      cat: "Bases de Datos",
+      q: "¿Qué sentencia SQL en Oracle crea una vista lógica de solo lectura para restringir qué columnas ve un usuario?",
+      opts: ["CREATE TABLE ... READ ONLY", "CREATE VIEW ... WITH READ ONLY", "CREATE INDEX ... READ ONLY", "GRANT SELECT ONLY"],
+      ans: 1,
+      exp: "WITH READ ONLY impide operaciones DML (INSERT/UPDATE/DELETE) a través de la vista."
+    },
+    {
+      cat: "Bases de Datos",
+      q: "En Oracle PL/SQL, ¿qué excepción predefinida salta cuando un SELECT ... INTO no encuentra ninguna fila?",
+      opts: ["TOO_MANY_ROWS", "NO_DATA_FOUND", "ZERO_DIVIDE", "DUP_VAL_ON_INDEX"],
+      ans: 1,
+      exp: "NO_DATA_FOUND (ORA-01403) se lanza cuando SELECT INTO devuelve 0 filas; TOO_MANY_ROWS si devuelve más de 1."
+    },
+    // --- Ampliación Seguridad (7 nuevas -> 12 total) ---
+    {
+      cat: "Seguridad",
+      q: "En la regla de backups 3-2-1, ¿qué significa el número 2?",
+      opts: [
+        "2 copias diarias",
+        "Almacenar las copias en al menos 2 tipos de soporte distintos",
+        "Usar 2 contraseñas diferentes",
+        "Conservar backups durante 2 años"
+      ],
+      ans: 1,
+      exp: "3-2-1: 3 copias totales, en 2 soportes/medios distintos (ej. NAS + disco externo/cinta), y 1 fuera de la sede (off-site)."
+    },
+    {
+      cat: "Seguridad",
+      q: "¿Qué tipo de copia de seguridad respalda únicamente los datos modificados desde la última copia completa (Full)?",
+      opts: ["Incremental", "Diferencial", "Espejo (Mirror)", "Instantánea (Snapshot)"],
+      ans: 1,
+      exp: "La diferencial copia todo lo cambiado desde el último Full (restauración rápida: Full + última Diferencial); la incremental desde el último backup cualquiera."
+    },
+    {
+      cat: "Seguridad",
+      q: "¿Qué algoritmo asimétrico es el estándar actual recomendado en ssh-keygen frente a claves RSA antiguas?",
+      opts: ["MD5", "DES", "Ed25519", "RC4"],
+      ans: 2,
+      exp: "Ed25519 ofrece alta seguridad con claves cortas y gran rendimiento frente a RSA-2048 o DSA (obsoleto)."
+    },
+    {
+      cat: "Seguridad",
+      q: "¿Para qué sirve un archivo de hash SHA-256 en informática forense al adquirir un disco?",
+      opts: [
+        "Para comprimir la imagen del disco",
+        "Para demostrar integridad y que la evidencia no fue alterada (cadena de custodia)",
+        "Para cifrar la partición",
+        "Para recuperar sectores dañados"
+      ],
+      ans: 1,
+      exp: "El hash criptográfico verifica bit a bit que la copia forense es idéntica al original durante todo el proceso."
+    },
+    {
+      cat: "Seguridad",
+      q: "¿Qué mecanismo de correo publica qué direcciones IP tienen permiso para enviar emails en nombre de un dominio?",
+      opts: ["SPF", "PTR", "ARP", "SNMP"],
+      ans: 0,
+      exp: "SPF (Sender Policy Framework) se publica en un registro TXT DNS listando los servidores autorizados para enviar correo."
+    },
+    {
+      cat: "Seguridad",
+      q: "¿Cuál es la principal diferencia entre hashing (ej. SHA-256 / Argon2) y cifrado simétrico (ej. AES-256)?",
+      opts: [
+        "El hashing es irreversible; el cifrado permite recuperar el texto original con la clave",
+        "El cifrado no usa clave",
+        "El hashing sirve para enviar archivos grandes",
+        "Son exactamente lo mismo"
+      ],
+      ans: 0,
+      exp: "Una función hash es unidireccional (ideal para contraseñas e integridad), mientras que el cifrado es reversible."
+    },
+    {
+      cat: "Seguridad",
+      q: "Según el RGPD, ¿qué principio obliga a recopilar únicamente los datos estrictamente necesarios para la finalidad declarada?",
+      opts: ["Portabilidad", "Minimización de datos", "Disponibilidad", "No repudio"],
+      ans: 1,
+      exp: "El principio de minimización (Art. 5.1.c RGPD) exige que los datos sean adecuados, pertinentes y limitados a lo necesario."
+    },
+    // --- Ampliación Web y DevOps (6 nuevas -> 12 total) ---
+    {
+      cat: "Web y DevOps",
+      q: "En un contenedor Docker, ¿qué instrucción del Dockerfile ejecuta un comando durante la construcción de la imagen?",
+      opts: ["CMD", "RUN", "ENTRYPOINT", "EXPOSE"],
+      ans: 1,
+      exp: "RUN ejecuta comandos al construir la imagen (docker build); CMD/ENTRYPOINT definen qué se ejecuta al iniciar el contenedor."
+    },
+    {
+      cat: "Web y DevOps",
+      q: "En Arquitectura Hardware (1º FH), ¿qué memoria es volátil, más rápida que la RAM principal y reside dentro de la CPU?",
+      opts: ["EEPROM", "Caché (L1/L2/L3)", "NVMe", "Swap"],
+      ans: 1,
+      exp: "La memoria caché SRAM integrada en el procesador (L1/L2/L3) reduce la latencia frente a la DRAM principal."
+    },
+    {
+      cat: "Web y DevOps",
+      q: "En PHP con PDO, ¿por qué se utilizan consultas preparadas (prepare + execute) en lugar de concatenar variables en el SQL?",
+      opts: [
+        "Para que el código sea más corto",
+        "Para prevenir ataques de Inyección SQL (SQLi)",
+        "Para activar HTTPS automáticamente",
+        "Para comprimir la respuesta JSON"
+      ],
+      ans: 1,
+      exp: "Las consultas preparadas separan la estructura SQL de los datos del usuario, neutralizando la Inyección SQL."
+    },
+    {
+      cat: "Web y DevOps",
+      q: "En Git, ¿qué comando deshace el añadido al Staging Area (git add) de un fichero sin perder los cambios en tu disco?",
+      opts: ["git reset --hard", "git restore --staged <fichero>", "git rm -f <fichero>", "git clean -fd"],
+      ans: 1,
+      exp: "git restore --staged saca el archivo del índice (staging) manteniendo intactas las modificaciones locales."
+    },
+    {
+      cat: "Web y DevOps",
+      q: "En Markdown / LMSGI, ¿qué etiqueta HTML5 semántica representa la barra de navegación principal de un sitio web?",
+      opts: ["<div id='menu'>", "<nav>", "<aside>", "<section>"],
+      ans: 1,
+      exp: "<nav> identifica bloques principales de enlaces de navegación, mejorando accesibilidad y SEO."
+    },
+    {
+      cat: "Web y DevOps",
+      q: "En inglés técnico IT (ticketing), ¿qué significa 'escalate a ticket to Tier 2'?",
+      opts: [
+        "Cerrar la incidencia por duplicada",
+        "Derivar la incidencia a un nivel técnico superior (Nivel 2)",
+        "Reiniciar el servidor de correo",
+        "Cambiar la prioridad a baja"
+      ],
+      ans: 1,
+      exp: "Escalar un ticket significa pasarlo a un equipo especializado o de mayor nivel técnico cuando Tier 1 no puede resolverlo."
     }
   ];
 
@@ -220,7 +502,21 @@
     { front: "Regla 3-2-1 de Backups", back: "3 copias · 2 soportes físicos distintos · 1 copia externa cifrada" },
     { front: "Plazo máximo brecha AEPD (RGPD)", back: "72 horas desde que se tiene constancia (Art. 33 RGPD)" },
     { front: "Validar Samba / Apache / Nginx / SSH", back: "testparm · apache2ctl configtest · nginx -t · sshd -t" },
-    { front: "Diferencia git fetch vs git pull", back: "git fetch descarga sin tocar tu carpeta; git pull descarga y fusiona en tu rama" }
+    { front: "Diferencia git fetch vs git pull", back: "git fetch descarga sin tocar tu carpeta; git pull descarga y fusiona en tu rama" },
+    { front: "Puertos estándar HTTP / HTTPS / SSH / RDP", back: "HTTP: 80/TCP · HTTPS: 443/TCP · SSH: 22/TCP · RDP: 3389/TCP" },
+    { front: "Puertos correo: SMTP / SMTPS / IMAPS", back: "SMTP: 25 o 587 (Submission) · SMTPS: 465 · IMAPS: 993/TCP" },
+    { front: "Permisos especiales: SUID / SGID / Sticky", back: "SUID (4xxx): ejecuta como dueño · SGID (2xxx): hereda grupo · Sticky (1xxx): solo borra el dueño" },
+    { front: "DELETE vs TRUNCATE en SQL", back: "DELETE es DML (permite ROLLBACK y WHERE); TRUNCATE es DDL (COMMIT implícito, vacía toda la tabla)" },
+    { front: "Error ORA-01427 en subconsultas", back: "Subconsulta de una sola fila (=, >, <) devuelve varias filas. Usar IN, ANY/ALL o filtrar" },
+    { front: "Diferencial vs Incremental (Backups)", back: "Diferencial: cambios desde último Full (Full + última Dif.) | Incremental: cambios desde el último backup" },
+    { front: "Fórmula VA mínimos de un SAI", back: "VA = (Vatios totales × Margen seguridad) / Factor de Potencia (FP)" },
+    { front: "Prevención SQLi y XSS en PHP", back: "SQLi: consultas preparadas PDO (prepare/execute) | XSS: htmlspecialchars($var, ENT_QUOTES, 'UTF-8')" },
+    { front: "Patrón PRG en formularios web", back: "Post / Redirect / Get: responder al POST con HTTP 302 hacia una vista GET para evitar duplicados al pulsar F5" },
+    { front: "SPF vs DKIM vs DMARC", back: "SPF: IPs autorizadas (TXT) · DKIM: firma criptográfica · DMARC: política qué hacer si fallan SPF/DKIM" },
+    { front: "docker compose down vs down -v", back: "down elimina contenedores y redes manteniendo volúmenes; down -v borra también los volúmenes" },
+    { front: "Persistent=true en systemd .timer", back: "Ejecuta al arrancar las tareas programadas que se perdieron mientras el equipo estuvo apagado" },
+    { front: "Rangos IP privados RFC 1918", back: "10.0.0.0/8 · 172.16.0.0/12 (172.16–172.31) · 192.168.0.0/16" },
+    { front: "Tipos de SAI (Offline / Line-Int / Online)", back: "Offline: básico con corte (4-10 ms) · Line-Int: regula tensión AVR · Online doble conversión: 0 ms" }
   ];
 
   function shuffleArray(arr) {

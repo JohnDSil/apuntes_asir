@@ -261,3 +261,150 @@ Crea el script `guardar_contacto.php` que reciba por `POST` los campos `nombre` 
 
     echo 'Contacto guardado para: ' . htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8');
     ```
+
+---
+
+## Supuesto 6: Bind9 + VirtualHost HTTPS con redirección en Apache2 (SRI)
+
+### Enunciado
+En la red `192.168.10.0/24`, el servidor `192.168.10.20` aloja el servicio DNS (Bind9) y la web corporativa `portal.empresa.lan`.
+1. Escribe los registros mínimos necesarios en la zona directa `db.empresa.lan` y en la zona inversa `db.10.168.192` para `portal.empresa.lan` (`192.168.10.20`).
+2. Configura un VirtualHost en Apache2 que escuche en el puerto `80` para `portal.empresa.lan` y redirija todo el tráfico de forma permanente (`301`) a `https://portal.empresa.lan/`.
+3. Indica los comandos para validar tanto Bind9 como Apache2 antes de recargar los servicios.
+
+??? success "Solución paso a paso (Supuesto 6)"
+    #### 1. Registros en Bind9
+    En `/etc/bind/db.empresa.lan`:
+
+    ```bind
+    @       IN  NS      ns1.empresa.lan.
+    ns1     IN  A       192.168.10.20
+    portal  IN  A       192.168.10.20
+    www     IN  CNAME   portal.empresa.lan.
+    ```
+
+    En `/etc/bind/db.10.168.192`:
+
+    ```bind
+    @   IN  NS   ns1.empresa.lan.
+    20  IN  PTR  portal.empresa.lan.
+    ```
+
+    #### 2. VirtualHost HTTP con redirección permanente a HTTPS
+
+    ```apache
+    <VirtualHost *:80>
+        ServerName portal.empresa.lan
+        Redirect permanent / https://portal.empresa.lan/
+    </VirtualHost>
+    ```
+
+    #### 3. Validación y recarga segura
+
+    ```bash
+    sudo named-checkconf
+    sudo named-checkzone empresa.lan /etc/bind/db.empresa.lan
+    sudo named-checkzone 10.168.192.in-addr.arpa /etc/bind/db.10.168.192
+    sudo apache2ctl configtest
+    sudo systemctl reload bind9 apache2
+    ```
+
+---
+
+## Supuesto 7: Consultas Agregadas y Bloque PL/SQL con Excepciones en Oracle (ASGBD)
+
+### Enunciado
+Dadas las tablas `DEPARTAMENTOS(dept_no, dnombre)` y `EMPLEADOS(emp_no, nombre, salario, dept_no)`:
+1. Muestra el nombre de cada departamento y su salario medio, **únicamente** para los departamentos con **más de 3 empleados** y salario medio superior a `1800 €`, ordenados de mayor a menor media.
+2. Escribe un bloque anónimo **PL/SQL** que busque el salario del empleado `emp_no = 7788`, lo imprima por pantalla y controle las excepciones `NO_DATA_FOUND` y `OTHERS`.
+
+??? success "Solución paso a paso (Supuesto 7)"
+    #### 1. Consulta SQL con `JOIN`, `GROUP BY` y `HAVING`
+
+    ```sql
+    SELECT d.dnombre,
+           ROUND(AVG(e.salario), 2) AS salario_medio
+    FROM departamentos d
+    JOIN empleados e ON d.dept_no = e.dept_no
+    GROUP BY d.dept_no, d.dnombre
+    HAVING COUNT(e.emp_no) > 3
+       AND AVG(e.salario) > 1800
+    ORDER BY salario_medio DESC;
+    ```
+
+    #### 2. Bloque PL/SQL con control de excepciones
+
+    ```sql
+    SET SERVEROUTPUT ON;
+    DECLARE
+        v_nombre  empleados.nombre%TYPE;
+        v_salario empleados.salario%TYPE;
+    BEGIN
+        SELECT nombre, salario
+        INTO v_nombre, v_salario
+        FROM empleados
+        WHERE emp_no = 7788;
+
+        DBMS_OUTPUT.PUT_LINE('Empleado: ' || v_nombre || ' - Salario: ' || v_salario);
+    EXCEPTION
+        WHEN NO_DATA_FOUND THEN
+            DBMS_OUTPUT.PUT_LINE('Error: No existe el empleado 7788.');
+        WHEN OTHERS THEN
+            DBMS_OUTPUT.PUT_LINE('Error inesperado: ' || SQLERRM);
+    END;
+    /
+    ```
+
+---
+
+## Supuesto 8: Stack Docker Compose Persistente + Verificación (IAW / DevOps)
+
+### Enunciado
+Diseña un fichero `compose.yaml` con dos servicios conectados en una red interna `app_net`:
+- `db`: imagen `mariadb:11`, con base de datos `tienda`, usuario `appuser`, contraseña mediante variable de entorno y volumen persistente `db_data` montado en `/var/lib/mysql`.
+- `web`: imagen `nginx:alpine`, exponiendo el puerto `8080:80` y dependiendo de `db`.
+Indica además los comandos para levantarlo en segundo plano y comprobar que los datos sobreviven a un reinicio.
+
+??? success "Solución paso a paso (Supuesto 8)"
+    #### 1. Archivo `compose.yaml`
+
+    ```yaml
+    services:
+      db:
+        image: mariadb:11
+        restart: unless-stopped
+        environment:
+          MARIADB_DATABASE: tienda
+          MARIADB_USER: appuser
+          MARIADB_PASSWORD: AppPassword#2026
+          MARIADB_ROOT_PASSWORD: RootPassword#2026
+        volumes:
+          - db_data:/var/lib/mysql
+        networks:
+          - app_net
+
+      web:
+        image: nginx:alpine
+        restart: unless-stopped
+        ports:
+          - "8080:80"
+        depends_on:
+          - db
+        networks:
+          - app_net
+
+    volumes:
+      db_data:
+
+    networks:
+      app_net:
+    ```
+
+    #### 2. Despliegue y comprobación de persistencia
+
+    ```bash
+    docker compose up -d
+    docker compose ps
+    docker compose down        # Elimina contenedores y red, CONSERVA el volumen db_data
+    docker compose up -d       # Al levantar de nuevo, la BD sigue intacta
+    ```
