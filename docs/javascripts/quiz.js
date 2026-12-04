@@ -417,6 +417,9 @@
 
         const nota = (hits / cards.length) * 10;
         saveQuizStats(nota);
+        window.dispatchEvent(new CustomEvent("asir:quiz-graded", {
+          detail: { area: currentCat, score: nota.toFixed(1), hits, total: cards.length }
+        }));
         banner.textContent = `Resultado: ${hits} / ${cards.length} aciertos — Nota: ${nota.toFixed(1)} / 10`;
         banner.style.display = "block";
 

@@ -55,6 +55,9 @@ extra_css:
   - stylesheets/extra.css
 
 extra_javascript:
+  - https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2
+  - javascripts/supabase-config.js
+  - javascripts/auth.js
   - javascripts/mathjax.js
   - javascripts/progress.js
   - javascripts/quiz.js
@@ -148,3 +151,4 @@ nav:
       - '🧪 Supuestos de Examen': supuestos-examen.md
       - '🎯 Simulador de Test': simulador-test.md
       - '🏷️ Etiquetas': tags.md
+      - '👤 Mi Cuenta': cuenta.md

@@ -57,6 +57,10 @@ hide:
     <span class="dash-card-title">🏷️ Explorar por Etiquetas</span>
     <span class="dash-card-desc">Filtra los apuntes por Linux, Redes, SQL, Docker o Seguridad.</span>
   </a>
+  <a class="dash-card" href="cuenta/">
+    <span class="dash-card-title">👤 Mi Cuenta / Sync</span>
+    <span class="dash-card-desc">Acceso de alumnos, progreso en la nube y panel administrador.</span>
+  </a>
 </div>
 
 ---

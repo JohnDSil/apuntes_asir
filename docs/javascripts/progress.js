@@ -147,12 +147,15 @@
 
     btn.addEventListener("click", () => {
       const current = loadJSON(STORAGE_KEY);
+      let action = "set";
       if (current[unit]) {
         delete current[unit];
+        action = "unset";
       } else {
         current[unit] = true;
       }
       saveJSON(STORAGE_KEY, current);
+      window.dispatchEvent(new CustomEvent("asir:progress-changed", { detail: { action, unit } }));
       renderUnitToggle();
     });
 
@@ -198,6 +201,7 @@
         resetBtn.dataset.bound = "1";
         resetBtn.addEventListener("click", () => {
           saveJSON(STORAGE_KEY, {});
+          window.dispatchEvent(new CustomEvent("asir:progress-changed", { detail: { action: "reset" } }));
           renderDashboardProgress();
         });
       }
@@ -271,6 +275,8 @@
     renderUnitToggle();
     renderDashboardProgress();
   }
+
+  window.addEventListener("asir:cloud-synced", init);
 
   if (typeof document$ !== "undefined") {
     document$.subscribe(init);
