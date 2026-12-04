@@ -130,4 +130,5 @@ En segundo curso se abordan las materias de especialización técnica: administr
 ## 💡 Cómo Navegar por los Apuntes
 
 - **Búsqueda global**: En cualquier momento puedes pulsar la tecla <kbd>S</kbd> o <kbd>/</kbd> para abrir el buscador y localizar comandos, conceptos o ficheros de configuración.
+- **Repaso exprés antes de un examen**: Consulta la [⚡ Chuleta Maestra](chuleta-maestra.md) (puertos, rutas de Linux, códigos HTTP, errores `ORA-*` y fórmulas) o filtra por temática en [🏷️ Etiquetas](tags.md).
 - **Estructura de cada tema**: Cada unidad contiene objetivos de estudio, explicaciones teóricas con diagramas, bloques de comandos listos para copiar, avisos de examen y un test de autoevaluación final con soluciones desplegables.

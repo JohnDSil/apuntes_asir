@@ -1,3 +1,10 @@
+---
+tags:
+  - Seguridad (SAD)
+  - Redes
+  - Forense
+---
+
 # UT4: Amenazas, Vulnerabilidades y Análisis Forense
 
 <span class="badge badge-exam">Seguridad Ofensiva y Defensiva</span>

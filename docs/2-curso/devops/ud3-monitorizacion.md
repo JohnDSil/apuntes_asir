@@ -1,3 +1,10 @@
+---
+tags:
+  - DevOps
+  - Linux
+  - Monitorización
+---
+
 # UD3: Monitorización de Sistemas y Métricas
 
 La monitorización es el conjunto de prácticas y herramientas destinadas a supervisar el comportamiento, disponibilidad y rendimiento de los sistemas informáticos, garantizando una postura proactiva frente a cualquier incidente.

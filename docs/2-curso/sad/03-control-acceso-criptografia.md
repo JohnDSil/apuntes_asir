@@ -1,3 +1,10 @@
+---
+tags:
+  - Seguridad (SAD)
+  - Criptografía
+  - Linux
+---
+
 # UT3: Control de Acceso, Criptografía y PKI
 
 <span class="badge badge-key">Criptografía Fundamental</span>

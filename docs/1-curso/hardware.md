@@ -1,3 +1,10 @@
+---
+tags:
+  - 1º Curso
+  - Hardware
+  - RAID
+---
+
 # Fundamentos de Hardware (FH)
 
 <span class="badge badge-theory">Base de 1º ASIR</span>

@@ -1,3 +1,9 @@
+---
+tags:
+  - Web (IAW)
+  - Redes
+---
+
 # Fundamentos de la Web y Arquitectura Cliente-Servidor
 
 Para comprender cómo se implantan y administran las aplicaciones web en entornos de producción, es imprescindible analizar la infraestructura subyacente que permite la comunicación entre el navegador de un usuario y los servidores web en Internet.

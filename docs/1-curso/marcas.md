@@ -1,3 +1,10 @@
+---
+tags:
+  - 1º Curso
+  - Web
+  - XML
+---
+
 # Lenguajes de Marcas y Sistemas de Gestión de Información (LMSGI)
 
 <span class="badge badge-theory">Base de 1º ASIR</span>

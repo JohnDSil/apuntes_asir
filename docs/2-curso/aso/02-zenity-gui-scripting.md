@@ -1,3 +1,10 @@
+---
+tags:
+  - Sistemas (ASO)
+  - Linux
+  - Bash
+---
+
 # Scripting Gráfico con Zenity
 
 En entornos de administración donde las estaciones de trabajo o servidores disponen de servidor gráfico (X11 o Wayland con entornos como GNOME, KDE o XFCE), **Zenity** es la herramienta estándar para interactuar visualmente con el usuario desde scripts de Bash.

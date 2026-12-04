@@ -1,3 +1,10 @@
+---
+tags:
+  - Web (IAW)
+  - Docker
+  - Linux
+---
+
 # Despliegue de Servidores Web y Contenedores Docker
 
 En la administración de sistemas moderna, el despliegue de aplicaciones web ha evolucionado desde la instalación manual en servidores físicos (*bare metal*) hacia el empaquetado en **contenedores Docker** y la orquestación mediante **Docker Compose**.

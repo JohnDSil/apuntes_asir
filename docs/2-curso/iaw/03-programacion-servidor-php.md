@@ -1,3 +1,10 @@
+---
+tags:
+  - Web (IAW)
+  - PHP
+  - Seguridad
+---
+
 # Programación del Lado del Servidor con PHP
 
 **PHP** (*PHP: Hypertext Preprocessor*) es el lenguaje de programación del lado del servidor (*backend*) más extendido en la Web, responsable de impulsar plataformas y gestores de contenidos como WordPress, Drupal, Moodle o Laravel.

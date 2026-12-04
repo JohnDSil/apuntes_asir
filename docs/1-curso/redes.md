@@ -1,3 +1,10 @@
+---
+tags:
+  - 1º Curso
+  - Redes
+  - Subnetting
+---
+
 # Planificación y Administración de Redes (PAR)
 
 <span class="badge badge-theory">Base de 1º ASIR</span>

@@ -1,3 +1,10 @@
+---
+tags:
+  - 1º Curso
+  - Bases de Datos
+  - SQL
+---
+
 # Gestión de Bases de Datos (GBD)
 
 <span class="badge badge-theory">Base de 1º ASIR</span>

@@ -1,3 +1,10 @@
+---
+tags:
+  - Bases de Datos (ASGBD)
+  - Oracle
+  - SQL
+---
+
 # 2. Diseño Físico, DDL y Restricciones en Oracle Database
 
 El diseño físico de bases de datos traduce el modelo lógico en estructuras de almacenamiento concretas utilizando el **Lenguaje de Definición de Datos (DDL - Data Definition Language)**. En Oracle Database, el diseño físico contempla esquemas de usuario, tipos de datos nativos, funciones escalares de sistema, restricciones de integridad (*constraints*), vistas del diccionario de datos y sinónimos.

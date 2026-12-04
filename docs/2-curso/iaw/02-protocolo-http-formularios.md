@@ -1,3 +1,9 @@
+---
+tags:
+  - Web (IAW)
+  - HTTP
+---
+
 # Protocolo HTTP y Formularios Web
 
 En el desarrollo y la administración de aplicaciones web, la interacción bidireccional entre el cliente y el servidor depende de dos piezas complementarias: los **formularios HTML**, que recopilan la información del usuario en el navegador, y el **protocolo HTTP**, que transporta dichos datos a través de la red.

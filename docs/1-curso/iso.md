@@ -1,3 +1,11 @@
+---
+tags:
+  - 1º Curso
+  - Sistemas
+  - Linux
+  - Windows Server
+---
+
 # Implantación de Sistemas Operativos (ISO)
 
 <span class="badge badge-theory">Base de 1º ASIR</span>

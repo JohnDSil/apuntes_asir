@@ -1,3 +1,10 @@
+---
+tags:
+  - Bases de Datos (ASGBD)
+  - Oracle
+  - SQL
+---
+
 # 3. Consultas Multitabla y Combinaciones (JOINs)
 
 En los sistemas gestores de bases de datos relacionales (**SGBD**), la información se normaliza en múltiples tablas para evitar redundancias e inconsistencias. Las **combinaciones (*JOINs*)** permiten recomponer y relacionar estos datos en una única consulta.

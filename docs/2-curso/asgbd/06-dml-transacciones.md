@@ -1,3 +1,10 @@
+---
+tags:
+  - Bases de Datos (ASGBD)
+  - Oracle
+  - SQL
+---
+
 # 6. Manipulación de Datos (DML) y Transacciones ACID
 
 El lenguaje de manipulación de datos (**DML - Data Manipulation Language**) comprende las sentencias destinadas a alterar el estado de la información almacenada en una base de datos: inserción (**`INSERT`**), actualización (**`UPDATE`**) y eliminación (**`DELETE`**), bajo el control de transacciones seguras (**`COMMIT`** y **`ROLLBACK`**).

@@ -1,3 +1,10 @@
+---
+tags:
+  - Sistemas (ASO)
+  - Linux
+  - Automatización
+---
+
 # Programación de Tareas: at, cron, anacron y systemd timers
 
 La automatización de tareas en Linux permite delegar en el sistema operativo la ejecución desatendida de copias de seguridad, rotación de logs, sincronización de bases de datos, generación de informes y labores de mantenimiento predictivo.

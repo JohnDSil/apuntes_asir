@@ -1,3 +1,10 @@
+---
+tags:
+  - Bases de Datos (ASGBD)
+  - Oracle
+  - PL/SQL
+---
+
 # 7. Administración de Oracle Database y Programación PL/SQL
 
 En entornos empresariales, **Oracle Database** es uno de los motores relacionales más robustos. En ASGBD se aborda tanto la administración de instancias y usuarios multitenant (CDB/PDB) como la programación de lógica de negocio en servidor mediante **PL/SQL**.

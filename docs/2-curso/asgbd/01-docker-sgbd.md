@@ -1,3 +1,9 @@
+---
+tags:
+  - Bases de Datos (ASGBD)
+  - Docker
+---
+
 # 1. Docker y Contenedores para Sistemas Gestores de BBDD
 
 En los entornos modernos de administración de bases de datos (**ASGBD**), la virtualización ligera basada en contenedores (**Docker**) se ha convertido en el estándar para aprovisionar, aislar, replicar y orquestar servidores como **MariaDB**, **MySQL**, **PostgreSQL** y **Oracle Database**.

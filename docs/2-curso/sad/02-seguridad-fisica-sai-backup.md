@@ -1,3 +1,10 @@
+---
+tags:
+  - Seguridad (SAD)
+  - RAID
+  - Examen
+---
+
 # UT2: Seguridad Física, SAI y Copias de Seguridad
 
 <span class="badge badge-practice">Laboratorio & Cálculo</span>

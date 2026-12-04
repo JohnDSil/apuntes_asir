@@ -2,6 +2,7 @@ site_name: Apuntes ASIR
 site_url: https://johndsil.github.io/apuntes_asir/
 site_description: Repositorio estructurado de apuntes, laboratorios prácticos y preparación de exámenes para el CFGS ASIR
 site_author: Daniel Silva
+copyright: Copyright &copy; 2026 Daniel Silva — CFGS ASIR
 repo_name: JohnDSil/apuntes_asir
 repo_url: https://github.com/JohnDSil/apuntes_asir
 edit_uri: ""
@@ -54,6 +55,10 @@ extra_css:
 extra_javascript:
   - javascripts/mathjax.js
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+plugins:
+  - search
+  - tags
 
 markdown_extensions:
   - admonition
@@ -130,3 +135,5 @@ nav:
   - '📂 Otros':
       - 'Servicios de Red (SRI)': 2-curso/sri.md
       - 'Inglés Profesional': 2-curso/ingles.md
+      - '⚡ Chuleta Maestra': chuleta-maestra.md
+      - '🏷️ Etiquetas': tags.md

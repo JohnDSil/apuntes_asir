@@ -1,3 +1,10 @@
+---
+tags:
+  - Bases de Datos (ASGBD)
+  - Oracle
+  - SQL
+---
+
 # 4. Funciones de Grupo y Agrupamiento (GROUP BY / HAVING)
 
 Las **funciones de grupo o de agregación** operan sobre conjuntos de filas para calcular un único valor representativo por conjunto (totales, medias, máximos o recuentos).

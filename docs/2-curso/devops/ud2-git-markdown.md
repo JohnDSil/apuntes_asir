@@ -1,3 +1,9 @@
+---
+tags:
+  - DevOps
+  - Git
+---
+
 # UD2: Control de Versiones con Git, Markdown y GitHub
 
 La producción de documentación técnica fiable y el desarrollo de software colaborativo requieren tres herramientas complementarias: un sistema de control de versiones (**Git**), un lenguaje ligero de redacción (**Markdown**) y una plataforma colaborativa en la nube (**GitHub**).

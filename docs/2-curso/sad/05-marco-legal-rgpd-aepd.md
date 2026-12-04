@@ -1,3 +1,10 @@
+---
+tags:
+  - Seguridad (SAD)
+  - Legislación
+  - Examen
+---
+
 # UT5: Marco Legal — RGPD, LOPDGDD y AEPD
 
 <span class="badge badge-exam">Marco Legal y Normativo</span>

@@ -1,3 +1,9 @@
+---
+tags:
+  - DevOps
+  - CI/CD
+---
+
 # UD1: Introducción a DevOps, CI/CD y Automatización
 
 Esta unidad introduce los fundamentos metodológicos y culturales de **DevOps**, analizando la evolución del papel del administrador de sistemas tradicional, la colaboración con los equipos de desarrollo y control de calidad (QA), las etapas del ciclo de vida del software y las prácticas de integración y despliegue continuo (CI/CD).

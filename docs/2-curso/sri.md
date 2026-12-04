@@ -1,3 +1,10 @@
+---
+tags:
+  - Redes
+  - Linux
+  - Servicios (SRI)
+---
+
 # Servicios de Red e Internet (SRI)
 
 <span class="badge badge-theory">Infraestructura de Red</span>
@@ -32,16 +39,65 @@ flowchart LR
     - `named.conf.local`: Declaración de zonas directas e inversas (`type master; file "...";`).
     - `/etc/bind/db.midominio.lan`: Registros de zona (`SOA`, `NS`, `A`, `AAAA`, `CNAME`, `MX`, `TXT`).
 
+=== "Declaración (`/etc/bind/named.conf.local`)"
+    ```text
+    zone "midominio.lan" {
+        type master;
+        file "/etc/bind/db.midominio.lan";
+    };
+
+    zone "10.168.192.in-addr.arpa" {
+        type master;
+        file "/etc/bind/db.10.168.192";
+    };
+    ```
+
+=== "Zona Directa (`db.midominio.lan`)"
+    ```text
+    $TTL 86400
+    @   IN  SOA ns1.midominio.lan. admin.midominio.lan. (
+            2026120401 ; Serial (YYYYMMDDNN)
+            3600       ; Refresh
+            900        ; Retry
+            604800     ; Expire
+            86400 )    ; Negative Cache TTL
+
+    @       IN  NS      ns1.midominio.lan.
+    @       IN  MX  10  mail.midominio.lan.
+
+    ns1     IN  A       192.168.10.10
+    srvweb  IN  A       192.168.10.20
+    mail    IN  A       192.168.10.30
+    www     IN  CNAME   srvweb.midominio.lan.
+    ```
+
+=== "Zona Inversa (`db.10.168.192`)"
+    ```text
+    $TTL 86400
+    @   IN  SOA ns1.midominio.lan. admin.midominio.lan. (
+            2026120401
+            3600
+            900
+            604800
+            86400 )
+
+    @       IN  NS      ns1.midominio.lan.
+    10      IN  PTR     ns1.midominio.lan.
+    20      IN  PTR     srvweb.midominio.lan.
+    30      IN  PTR     mail.midominio.lan.
+    ```
+
 ### Comprobación obligatoria antes de reiniciar Bind9
 
 ```bash
 # Comprobación de sintaxis de configuración y zonas
 sudo named-checkconf
 sudo named-checkzone midominio.lan /etc/bind/db.midominio.lan
+sudo named-checkzone 10.168.192.in-addr.arpa /etc/bind/db.10.168.192
 sudo systemctl reload bind9
 
 # Pruebas de resolución desde cliente o servidor
-dig @127.0.0.1 web.midominio.lan A
+dig @127.0.0.1 srvweb.midominio.lan A
 dig @127.0.0.1 -x 192.168.10.20   # Consulta inversa (PTR)
 ```
 
@@ -84,12 +140,47 @@ host impresora-taller {
 
 Permiten alojar múltiples dominios en una misma IP mediante **Virtual Hosts** (Apache) o **Server Blocks** (Nginx), publicando contenido en HTTP (**80/TCP**) y HTTPS (**443/TCP**).
 
+=== "Apache2 (`/etc/apache2/sites-available/miweb.conf`)"
+    ```apache
+    <VirtualHost *:80>
+        ServerName www.midominio.lan
+        Redirect permanent / https://www.midominio.lan/
+    </VirtualHost>
+
+    <VirtualHost *:443>
+        ServerName www.midominio.lan
+        DocumentRoot /var/www/miweb
+
+        SSLEngine on
+        SSLCertificateFile    /etc/ssl/certs/miweb.crt
+        SSLCertificateKeyFile /etc/ssl/private/miweb.key
+    </VirtualHost>
+    ```
+
+=== "Nginx (`/etc/nginx/sites-available/miweb`)"
+    ```nginx
+    server {
+        listen 80;
+        server_name www.midominio.lan;
+        return 301 https://$host$request_uri;
+    }
+
+    server {
+        listen 443 ssl;
+        server_name www.midominio.lan;
+        root /var/www/miweb;
+        index index.html index.php;
+
+        ssl_certificate     /etc/ssl/certs/miweb.crt;
+        ssl_certificate_key /etc/ssl/private/miweb.key;
+    }
+    ```
+
 ```bash
-# Flujo estándar en Debian/Ubuntu con Apache2
-sudo a2ensite miweb.conf       # Habilitar VirtualHost
-sudo a2enmod ssl rewrite       # Activar módulos SSL y reescritura
-sudo apache2ctl configtest     # Validar sintaxis antes de recargar
-sudo systemctl reload apache2
+# Flujo estándar en Debian/Ubuntu con Apache2 / Nginx
+sudo a2ensite miweb.conf && sudo a2enmod ssl rewrite
+sudo apache2ctl configtest && sudo systemctl reload apache2
+sudo nginx -t && sudo systemctl reload nginx
 ```
 
 ---

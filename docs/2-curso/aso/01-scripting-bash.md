@@ -1,3 +1,10 @@
+---
+tags:
+  - Sistemas (ASO)
+  - Linux
+  - Bash
+---
+
 # Scripting en Bash y Automatización CLI
 
 En la administración de sistemas operativos Linux/UNIX, el **Shell Scripting** con GNU Bash es la habilidad fundamental para automatizar tareas repetitivas, gestionar configuraciones, monitorizar servicios y crear herramientas operativas robustas y seguras.
