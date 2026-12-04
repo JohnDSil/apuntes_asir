@@ -1,51 +1,98 @@
 (function () {
   const STORAGE_KEY = "apuntes_asir_progress_v1";
+  const QUIZ_STATS_KEY = "apuntes_asir_quiz_stats_v1";
 
-  const STUDY_UNITS = [
-    "1-curso/iso/",
-    "1-curso/redes/",
-    "1-curso/bbdd/",
-    "1-curso/hardware/",
-    "1-curso/marcas/",
-    "2-curso/sad/01-fundamentos-seguridad/",
-    "2-curso/sad/02-seguridad-fisica-sai-backup/",
-    "2-curso/sad/03-control-acceso-criptografia/",
-    "2-curso/sad/04-amenazas-vulnerabilidades-forense/",
-    "2-curso/sad/05-marco-legal-rgpd-aepd/",
-    "2-curso/aso/01-scripting-bash/",
-    "2-curso/aso/02-zenity-gui-scripting/",
-    "2-curso/aso/03-programacion-tareas-cron-systemd/",
-    "2-curso/aso/04-directorio-ldap-samba-nfs/",
-    "2-curso/asgbd/01-docker-sgbd/",
-    "2-curso/asgbd/02-diseno-fisico-ddl-oracle/",
-    "2-curso/asgbd/03-consultas-avanzadas-joins/",
-    "2-curso/asgbd/04-agrupamiento-funciones-grupo/",
-    "2-curso/asgbd/05-subconsultas/",
-    "2-curso/asgbd/06-dml-transacciones/",
-    "2-curso/asgbd/07-administracion-oracle-plsql/",
-    "2-curso/iaw/01-fundamentos-web-arquitectura-cliente-servidor/",
-    "2-curso/iaw/02-protocolo-http-formularios/",
-    "2-curso/iaw/03-programacion-servidor-php/",
-    "2-curso/iaw/04-despliegue-servidores-web-docker/",
-    "2-curso/devops/ud1-introduccion/",
-    "2-curso/devops/ud2-git-markdown/",
-    "2-curso/devops/ud3-monitorizacion/",
-    "2-curso/sri/",
-    "2-curso/ingles/"
+  const MODULES = [
+    {
+      id: "1-curso",
+      label: "1º Curso",
+      units: [
+        "1-curso/iso/",
+        "1-curso/redes/",
+        "1-curso/bbdd/",
+        "1-curso/hardware/",
+        "1-curso/marcas/"
+      ]
+    },
+    {
+      id: "sad",
+      label: "SAD",
+      units: [
+        "2-curso/sad/01-fundamentos-seguridad/",
+        "2-curso/sad/02-seguridad-fisica-sai-backup/",
+        "2-curso/sad/03-control-acceso-criptografia/",
+        "2-curso/sad/04-amenazas-vulnerabilidades-forense/",
+        "2-curso/sad/05-marco-legal-rgpd-aepd/"
+      ]
+    },
+    {
+      id: "aso",
+      label: "ASO",
+      units: [
+        "2-curso/aso/01-scripting-bash/",
+        "2-curso/aso/02-zenity-gui-scripting/",
+        "2-curso/aso/03-programacion-tareas-cron-systemd/",
+        "2-curso/aso/04-directorio-ldap-samba-nfs/"
+      ]
+    },
+    {
+      id: "asgbd",
+      label: "ASGBD",
+      units: [
+        "2-curso/asgbd/01-docker-sgbd/",
+        "2-curso/asgbd/02-diseno-fisico-ddl-oracle/",
+        "2-curso/asgbd/03-consultas-avanzadas-joins/",
+        "2-curso/asgbd/04-agrupamiento-funciones-grupo/",
+        "2-curso/asgbd/05-subconsultas/",
+        "2-curso/asgbd/06-dml-transacciones/",
+        "2-curso/asgbd/07-administracion-oracle-plsql/"
+      ]
+    },
+    {
+      id: "iaw",
+      label: "IAW",
+      units: [
+        "2-curso/iaw/01-fundamentos-web-arquitectura-cliente-servidor/",
+        "2-curso/iaw/02-protocolo-http-formularios/",
+        "2-curso/iaw/03-programacion-servidor-php/",
+        "2-curso/iaw/04-despliegue-servidores-web-docker/"
+      ]
+    },
+    {
+      id: "devops",
+      label: "DevOps",
+      units: [
+        "2-curso/devops/ud1-introduccion/",
+        "2-curso/devops/ud2-git-markdown/",
+        "2-curso/devops/ud3-monitorizacion/"
+      ]
+    },
+    {
+      id: "sri",
+      label: "SRI",
+      units: ["2-curso/sri/"]
+    },
+    {
+      id: "ingles",
+      label: "Inglés",
+      units: ["2-curso/ingles/"]
+    }
   ];
 
-  function loadProgress() {
+  const STUDY_UNITS = MODULES.flatMap((m) => m.units);
+
+  function loadJSON(key) {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(key);
       return raw ? JSON.parse(raw) : {};
     } catch {
       return {};
     }
   }
 
-  function saveProgress(data) {
+  function saveJSON(key, data) {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      localStorage.setItem(key, JSON.stringify(data));
     } catch {
       // ignore storage errors
     }
@@ -61,6 +108,18 @@
     return null;
   }
 
+  function getCurrentModuleHub() {
+    const p = window.location.pathname;
+    if (p.endsWith("/1-curso/") || p.endsWith("/1-curso/index.html")) return "1-curso";
+    for (const mod of MODULES) {
+      if (mod.id === "1-curso") continue;
+      if (p.endsWith(`/2-curso/${mod.id}/`) || p.endsWith(`/2-curso/${mod.id}/index.html`)) {
+        return mod.id;
+      }
+    }
+    return null;
+  }
+
   function renderUnitToggle() {
     const unit = getCurrentUnit();
     const article = document.querySelector(".md-content__inner");
@@ -69,7 +128,7 @@
     const existing = document.getElementById("asir-study-toggle");
     if (existing) existing.remove();
 
-    const progress = loadProgress();
+    const progress = loadJSON(STORAGE_KEY);
     const isDone = Boolean(progress[unit]);
 
     const box = document.createElement("div");
@@ -87,13 +146,13 @@
     btn.textContent = isDone ? "Tema completado (desmarcar)" : "Marcar como estudiado";
 
     btn.addEventListener("click", () => {
-      const current = loadProgress();
+      const current = loadJSON(STORAGE_KEY);
       if (current[unit]) {
         delete current[unit];
       } else {
         current[unit] = true;
       }
-      saveProgress(current);
+      saveJSON(STORAGE_KEY, current);
       renderUnitToggle();
     });
 
@@ -103,23 +162,75 @@
   }
 
   function renderDashboardProgress() {
+    const progress = loadJSON(STORAGE_KEY);
+    const quizStats = loadJSON(QUIZ_STATS_KEY);
+
+    // 1. Home dashboard global progress + stats
     const widget = document.getElementById("asir-progress-widget");
-    if (!widget) return;
+    if (widget) {
+      const completed = STUDY_UNITS.filter((u) => progress[u]).length;
+      const total = STUDY_UNITS.length;
+      const pct = Math.round((completed / total) * 100);
 
-    const progress = loadProgress();
-    const completed = STUDY_UNITS.filter((u) => progress[u]).length;
-    const total = STUDY_UNITS.length;
-    const pct = Math.round((completed / total) * 100);
+      const textEl = document.getElementById("asir-progress-text");
+      const pctEl = document.getElementById("asir-progress-pct");
+      const fillEl = document.getElementById("asir-progress-fill");
+      const statsEl = document.getElementById("asir-student-stats");
 
-    const textEl = document.getElementById("asir-progress-text");
-    const pctEl = document.getElementById("asir-progress-pct");
-    const fillEl = document.getElementById("asir-progress-fill");
+      if (textEl) textEl.textContent = `Progreso global de estudio: ${completed} de ${total} unidades completadas`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
 
-    if (textEl) textEl.textContent = `Progreso global de estudio: ${completed} de ${total} unidades completadas`;
-    if (pctEl) pctEl.textContent = `${pct}%`;
-    if (fillEl) fillEl.style.width = `${pct}%`;
+      if (statsEl) {
+        const best = quizStats.best !== undefined ? `${quizStats.best}/10` : "Sin intentos";
+        const last = quizStats.last !== undefined ? `${quizStats.last}/10` : "—";
+        const modBadges = MODULES.filter((m) => m.units.length > 1)
+          .map((m) => {
+            const done = m.units.filter((u) => progress[u]).length;
+            return `<span class="stat-pill">${m.label}: <strong>${done}/${m.units.length}</strong></span>`;
+          })
+          .join("");
+        statsEl.innerHTML = `${modBadges}<span class="stat-pill">🏆 Mejor test: <strong>${best}</strong></span><span class="stat-pill">🕒 Último test: <strong>${last}</strong></span>`;
+      }
 
-    // Mark completed module links in syllabus tables
+      const resetBtn = document.getElementById("asir-progress-reset");
+      if (resetBtn && !resetBtn.dataset.bound) {
+        resetBtn.dataset.bound = "1";
+        resetBtn.addEventListener("click", () => {
+          saveJSON(STORAGE_KEY, {});
+          renderDashboardProgress();
+        });
+      }
+    }
+
+    // 2. Module hub progress banner (inside 1-curso, sad, aso, asgbd, iaw, devops index)
+    const modId = getCurrentModuleHub();
+    const article = document.querySelector(".md-content__inner");
+    if (modId && article) {
+      const mod = MODULES.find((m) => m.id === modId);
+      if (mod) {
+        const prev = document.getElementById("asir-mod-progress");
+        if (prev) prev.remove();
+        const done = mod.units.filter((u) => progress[u]).length;
+        const pct = Math.round((done / mod.units.length) * 100);
+        const div = document.createElement("div");
+        div.id = "asir-mod-progress";
+        div.className = "progress-widget";
+        div.innerHTML = `
+          <div class="progress-header">
+            <span>Progreso en ${mod.label}: ${done} de ${mod.units.length} unidades completadas</span>
+            <span>${pct}%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        `;
+        const hero = article.querySelector(".hero-box");
+        if (hero && hero.nextSibling) {
+          article.insertBefore(div, hero.nextSibling);
+        }
+      }
+    }
+
+    // 3. Mark completed unit links in syllabus tables
     document.querySelectorAll("a.module-link").forEach((a) => {
       const href = a.getAttribute("href") || "";
       const clean = href.replace(/^\.\//, "");
@@ -131,15 +242,6 @@
         doneBadge.remove();
       }
     });
-
-    const resetBtn = document.getElementById("asir-progress-reset");
-    if (resetBtn && !resetBtn.dataset.bound) {
-      resetBtn.dataset.bound = "1";
-      resetBtn.addEventListener("click", () => {
-        saveProgress({});
-        renderDashboardProgress();
-      });
-    }
   }
 
   function init() {

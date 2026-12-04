@@ -59,6 +59,7 @@ extra_javascript:
   - javascripts/progress.js
   - javascripts/quiz.js
   - javascripts/calculators.js
+  - javascripts/commands.js
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 
 plugins:
@@ -142,6 +143,7 @@ nav:
       - 'Servicios de Red (SRI)': 2-curso/sri.md
       - 'Inglés Profesional': 2-curso/ingles.md
       - '⚡ Chuleta Maestra': chuleta-maestra.md
+      - '🔍 Buscador de Comandos': buscador-comandos.md
       - '🧮 Calculadoras ASIR': calculadoras.md
       - '🧪 Supuestos de Examen': supuestos-examen.md
       - '🎯 Simulador de Test': simulador-test.md

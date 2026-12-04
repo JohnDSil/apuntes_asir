@@ -232,6 +232,20 @@
     return copy;
   }
 
+  function saveQuizStats(notaNum) {
+    const KEY = "apuntes_asir_quiz_stats_v1";
+    try {
+      const raw = localStorage.getItem(KEY);
+      const data = raw ? JSON.parse(raw) : {};
+      const n = Number(notaNum);
+      data.last = n.toFixed(1);
+      data.best = data.best !== undefined ? Math.max(Number(data.best), n).toFixed(1) : n.toFixed(1);
+      localStorage.setItem(KEY, JSON.stringify(data));
+    } catch {
+      // ignore storage errors
+    }
+  }
+
   function renderQuiz() {
     const root = document.getElementById("asir-quiz-root");
     if (!root) return;
@@ -239,6 +253,21 @@
     const cats = ["Todas", ...new Set(QUESTIONS.map((q) => q.cat))];
     let currentCat = "Todas";
     let currentList = QUESTIONS.slice();
+    let timerId = null;
+    let remainingSec = 0;
+
+    function stopTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
 
     function setCategory(cat) {
       currentCat = cat;
@@ -246,6 +275,7 @@
     }
 
     function draw() {
+      stopTimer();
       const list = currentList;
       root.innerHTML = "";
 
@@ -253,7 +283,11 @@
       toolbar.className = "quiz-toolbar";
 
       const left = document.createElement("div");
-      left.innerHTML = `<label for="quiz-cat"><strong>Área (${list.length} preguntas):</strong> </label>`;
+      left.style.display = "flex";
+      left.style.flexWrap = "wrap";
+      left.style.alignItems = "center";
+      left.style.gap = "0.5rem";
+      left.innerHTML = `<label for="quiz-cat"><strong>Área (${list.length} preg.):</strong></label>`;
       const select = document.createElement("select");
       select.id = "quiz-cat";
       select.className = "quiz-select";
@@ -270,10 +304,22 @@
       });
       left.appendChild(select);
 
+      const timerBadge = document.createElement("span");
+      timerBadge.className = "stat-pill";
+      timerBadge.style.display = "none";
+      left.appendChild(timerBadge);
+
       const right = document.createElement("div");
       right.style.display = "flex";
       right.style.flexWrap = "wrap";
-      right.style.gap = "0.5rem";
+      right.style.gap = "0.45rem";
+
+      const timerBtn = document.createElement("button");
+      timerBtn.type = "button";
+      timerBtn.className = "study-btn";
+      timerBtn.style.background = "#7c3aed";
+      timerBtn.style.borderColor = "#7c3aed";
+      timerBtn.textContent = "⏱️ Simulacro 15:00";
 
       const shuffleBtn = document.createElement("button");
       shuffleBtn.type = "button";
@@ -287,6 +333,13 @@
       checkBtn.className = "study-btn";
       checkBtn.textContent = "Corregir Test";
 
+      const retryWrongBtn = document.createElement("button");
+      retryWrongBtn.type = "button";
+      retryWrongBtn.className = "study-btn";
+      retryWrongBtn.style.background = "#d97706";
+      retryWrongBtn.style.borderColor = "#d97706";
+      retryWrongBtn.style.display = "none";
+
       const resetBtn = document.createElement("button");
       resetBtn.type = "button";
       resetBtn.className = "study-btn";
@@ -294,8 +347,10 @@
       resetBtn.style.borderColor = "#475569";
       resetBtn.textContent = "Reiniciar";
 
+      right.appendChild(timerBtn);
       right.appendChild(shuffleBtn);
       right.appendChild(checkBtn);
+      right.appendChild(retryWrongBtn);
       right.appendChild(resetBtn);
       toolbar.appendChild(left);
       toolbar.appendChild(right);
@@ -338,13 +393,10 @@
       banner.className = "quiz-result-banner";
       root.appendChild(banner);
 
-      shuffleBtn.addEventListener("click", () => {
-        currentList = shuffleArray(currentList);
-        draw();
-      });
-
-      checkBtn.addEventListener("click", () => {
+      function gradeAll() {
+        stopTimer();
         let hits = 0;
+        const wrongItems = [];
         cards.forEach(({ item, optsDiv, fb }, idx) => {
           const labels = optsDiv.querySelectorAll("label.quiz-option");
           labels.forEach((l) => l.classList.remove("correct", "wrong"));
@@ -356,16 +408,52 @@
             hits++;
             fb.innerHTML = `✅ <strong>Correcto.</strong> ${item.exp}`;
           } else {
+            wrongItems.push(item);
             if (chosenIdx >= 0) labels[chosenIdx].classList.add("wrong");
             fb.innerHTML = `❌ <strong>Incorrecto.</strong> ${item.exp}`;
           }
           fb.style.display = "block";
         });
 
-        const nota = ((hits / cards.length) * 10).toFixed(1);
-        banner.textContent = `Resultado: ${hits} / ${cards.length} aciertos — Nota: ${nota} / 10`;
+        const nota = (hits / cards.length) * 10;
+        saveQuizStats(nota);
+        banner.textContent = `Resultado: ${hits} / ${cards.length} aciertos — Nota: ${nota.toFixed(1)} / 10`;
         banner.style.display = "block";
+
+        if (wrongItems.length > 0) {
+          retryWrongBtn.textContent = `🔁 Repasar fallos (${wrongItems.length})`;
+          retryWrongBtn.style.display = "inline-block";
+          retryWrongBtn.onclick = () => {
+            currentList = wrongItems;
+            draw();
+          };
+        } else {
+          retryWrongBtn.style.display = "none";
+        }
+      }
+
+      timerBtn.addEventListener("click", () => {
+        stopTimer();
+        remainingSec = 15 * 60;
+        timerBadge.style.display = "inline-block";
+        timerBadge.textContent = `⏱️ ${formatTime(remainingSec)}`;
+        timerBtn.disabled = true;
+        timerBtn.style.opacity = "0.6";
+        timerId = setInterval(() => {
+          remainingSec--;
+          timerBadge.textContent = `⏱️ ${formatTime(Math.max(0, remainingSec))}`;
+          if (remainingSec <= 0) {
+            gradeAll();
+          }
+        }, 1000);
       });
+
+      shuffleBtn.addEventListener("click", () => {
+        currentList = shuffleArray(currentList);
+        draw();
+      });
+
+      checkBtn.addEventListener("click", gradeAll);
 
       resetBtn.addEventListener("click", () => {
         setCategory(currentCat);

@@ -18,7 +18,11 @@
   </a>
   <a class="dash-card" href="calculadoras/">
     <span class="dash-card-title">🧮 Calculadoras ASIR</span>
-    <span class="dash-card-desc">Subredes IPv4 CIDR, dimensionado de SAI y capacidad RAID.</span>
+    <span class="dash-card-desc">Subredes IPv4 CIDR/VLSM, dimensionado de SAI y capacidad RAID.</span>
+  </a>
+  <a class="dash-card" href="buscador-comandos/">
+    <span class="dash-card-title">🔍 Buscador de Comandos</span>
+    <span class="dash-card-desc">Filtra y copia comandos de Linux, Redes, Docker, Oracle y Git.</span>
   </a>
   <a class="dash-card" href="tags/">
     <span class="dash-card-title">🏷️ Explorar por Etiquetas</span>
@@ -37,6 +41,24 @@
   <div class="progress-track">
     <div id="asir-progress-fill" class="progress-fill"></div>
   </div>
+  <div id="asir-student-stats" class="student-stats"></div>
+</div>
+
+## 🧭 Rutas de Aprendizaje Recomendadas
+
+<div class="dashboard-grid" markdown="1">
+  <a class="dash-card" href="2-curso/aso/">
+    <span class="dash-card-title">🐧 Ruta Sysadmin Linux</span>
+    <span class="dash-card-desc">ISO → Bash Scripting → Zenity → Cron/Systemd → LDAP, Samba y NFS.</span>
+  </a>
+  <a class="dash-card" href="2-curso/sad/">
+    <span class="dash-card-title">🛡️ Ruta Redes y Ciberseguridad</span>
+    <span class="dash-card-desc">PAR/VLSM → SRI (DNS/DHCP/HTTPS/SSH) → SAD (CIDAN, SAI, RAID, RGPD).</span>
+  </a>
+  <a class="dash-card" href="2-curso/asgbd/">
+    <span class="dash-card-title">🗄️ Ruta Datos, Web y DevOps</span>
+    <span class="dash-card-desc">GBD → ASGBD (Docker/Oracle/PL-SQL) → IAW (HTTP/PHP) → Git y Prometheus.</span>
+  </a>
 </div>
 
 ## 📘 1º Curso — Fundamentos
