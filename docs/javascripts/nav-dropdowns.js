@@ -106,9 +106,37 @@
     activeMenu = menu;
   }
 
+  function resolveNavUrlsOnce() {
+    if (window.__asirNavResolved || !Array.isArray(window.ASIR_NAV_TREE)) return;
+    window.__asirNavResolved = true;
+    const base = window.location.href;
+    const toAbs = (u) => {
+      if (!u) return u;
+      try {
+        return new URL(u, base).href;
+      } catch {
+        return u;
+      }
+    };
+    window.ASIR_NAV_TREE.forEach((item) => {
+      item.url = toAbs(item.url);
+      if (Array.isArray(item.children)) {
+        item.children.forEach((child) => {
+          child.url = toAbs(child.url);
+          if (Array.isArray(child.children)) {
+            child.children.forEach((sub) => {
+              sub.url = toAbs(sub.url);
+            });
+          }
+        });
+      }
+    });
+  }
+
   function attachNavDropdowns() {
     closeMenuNow();
     if (!Array.isArray(window.ASIR_NAV_TREE)) return;
+    resolveNavUrlsOnce();
 
     const tabItems = document.querySelectorAll(".md-tabs__list > .md-tabs__item");
     if (!tabItems.length) return;
@@ -146,7 +174,10 @@
     });
   }
 
-  window.addEventListener("scroll", closeMenuNow, { passive: true });
+  window.addEventListener("scroll", (e) => {
+    if (activeMenu && activeMenu.contains(e.target)) return;
+    closeMenuNow();
+  }, { passive: true, capture: true });
   window.addEventListener("resize", closeMenuNow);
 
   if (typeof document$ !== "undefined") {

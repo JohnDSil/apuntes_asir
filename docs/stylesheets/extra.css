@@ -756,6 +756,9 @@
   .md-clipboard,
   a.headerlink,
   .unit-study-bar,
+  .study-complete-box,
+  .asir-pomo-bar,
+  .asir-dropdown-portal,
   .quiz-toolbar,
   .cmd-copy-btn,
   .asir-auth-bar {
@@ -836,6 +839,13 @@
   grid-template-columns: repeat(2, minmax(230px, 1fr));
   gap: 0.45rem 0.75rem;
   min-width: 520px;
+}
+
+@media (max-width: 768px) {
+  .asir-dropdown-wide {
+    grid-template-columns: 1fr;
+    min-width: 240px;
+  }
 }
 
 .asir-dropdown-item {
